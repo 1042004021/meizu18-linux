@@ -82,3 +82,9 @@ Provision an SSH public key for the local account before boot. Generate fresh SS
 - Check `phosh-test.service`, the Phosh pull-down brightness slider and the touch power menu. The brightness bridge coalesces writes over 250 ms and uses the kernel cap `0x07ff`. Check physical brightness at several steps, flicker and touch in the former dead zone. Check repeated wake within the same boot and record the boot ID. The daily DCS path and the experimental early-power DPMS path have different power sequences.
 - Audio overlays are experimental. Keep the matching Flyme ADSP firmware and the loudspeaker CS35L45 protection program and coefficients local. The tested protected route carries playback and amplifier feedback, but output power stayed zero and loudspeaker playback was inaudible. General microphone capture remains unverified.
 - If Docker is installed, the verified settings are `overlay2`, `"iptables": false` and `--network host`. Bridge internet access and port publishing still need a NAT-enabled kernel and a handset test.
+
+## Experimental audio firmware
+
+The ADSP overlay requests `qcom/meizu/m2181/adsp.mdt`. The Flyme reference supplies `adsp.mdt` and `adsp.b00` through `adsp.b25` under `/vendor/firmware_mnt/image/`. Keep the split files together. The reference `adsp.mdt` SHA-256 is `a0c4768c2544d6ebe9565ae68d7816e273689b38be0c12626e4394300d1eba85`.
+
+For the loudspeaker trial, the Flyme `SPK-cs35l45-dsp1-spk-prot.bin` coefficient file was staged as `cs35l45-dsp1-spk-prot.bin`. Its SHA-256 is `4072b6b95214269a303a33c8ce5f4ee3e93001f721c1ea7e4ebc574ba7ae11a9`. The corresponding `cs35l45-dsp1-spk-prot.wmfw` SHA-256 is `64614f4876fd7378032497b18ce809923e6cc053ab5f73451c164a8a0a388fc5`. The trial retains the protected `DSP_TX1` → `DACPCM` route and uses separate `MultiMedia1` playback and `MultiMedia2` feedback capture. Keep receiver firmware and handset-specific calibration separate from these files.

@@ -14,7 +14,7 @@ git -C sources/linux-6.18 apply --check "$PWD/kernel/patches/0001-m2181-developm
 git -C sources/linux-6.18 apply "$PWD/kernel/patches/0001-m2181-development-tree.patch"
 ```
 
-For the panel driver, the generator requires a local copy of the matching Flyme live FDT. Its SHA-256 is `2fdf09ca69cf256198b7ba601955b7c6fe0f94b233a31a609d48b9ad6e358446`. It creates the command table from the selected panel timing.
+For the panel driver, the generator requires a local copy of the matching Flyme live FDT. Collect it from `/sys/firmware/fdt` on a matching Flyme system with existing read access, or use your retained FDT backup. Its SHA-256 is `2fdf09ca69cf256198b7ba601955b7c6fe0f94b233a31a609d48b9ad6e358446`. It creates the command table from the selected panel timing.
 
 ```sh
 python3 tools/generate_meizu_panel_header.py \
