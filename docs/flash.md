@@ -2,7 +2,12 @@
 
 [简体中文](flash.zh-CN.md) · [Project home](../README.md)
 
-The tested procedure assumes an **unlocked M2181 with slot A active and an existing Mobian ext4 root on `/dev/sda22`**. It writes only `boot_a`. Installing Mobian over stock Flyme requires a root filesystem deployment. The clean root filesystem has been built on the host and still needs handset deployment testing. [Mobian root filesystem guide](mobian.md)
+| Current handset state | What to deploy |
+| --- | --- |
+| Unlocked M2181 with slot A active and an existing compatible Mobian root filesystem | Flash only `boot_a` and retain the existing `userdata`. The tested procedure below applies. |
+| Stock Flyme, first Mobian installation | Deploy the boot image and the Mobian ext4 root filesystem. This project's initramfs mounts `/dev/sda22`, labeled `userdata`, as root. Overwriting that partition erases Flyme user data. Back it up offline first. |
+
+The daily `boot.img` contains the kernel, device tree and initramfs. Prepare the Mobian root filesystem separately. Flashing `boot_a` alone or erasing `userdata` does not complete a first installation. The clean root filesystem has been built on the host. Deploying that build to the handset's `userdata` and booting it still needs end-to-end validation. [Mobian root filesystem guide](mobian.md)
 
 ## Prepare images and a recovery backup
 

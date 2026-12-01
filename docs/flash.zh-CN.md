@@ -2,7 +2,12 @@
 
 [English](flash.md) · [项目首页](../README.zh-CN.md)
 
-实测流程适用于 **已解锁、当前活动槽为 A、`/dev/sda22` 已有 Mobian ext4 根文件系统**的 M2181。此流程只写 `boot_a`。仅刷启动镜像无法在原厂 Flyme 上安装 Mobian。全新根文件系统已完成主机端构建，实机部署仍待验证。 [Mobian 根文件系统手册](mobian.zh-CN.md)
+| 手机当前状态 | 需要部署的内容 |
+| --- | --- |
+| 已解锁、活动槽为 A，且已有兼容的 Mobian 根文件系统 | 只刷 `boot_a`，保留现有 `userdata`。下文实测流程适用。 |
+| 仍在运行原厂 Flyme，准备首次安装 Mobian | 需要部署启动镜像和 Mobian ext4 根文件系统。本项目的 initramfs 会从名为 `userdata` 的 `/dev/sda22` 挂载根文件系统。覆盖该分区会清除 Flyme 用户数据，先离线备份。 |
+
+日用 `boot.img` 包含内核、设备树和 initramfs，Mobian 根文件系统需要单独准备。仅刷 `boot_a` 或清空 `userdata` 都无法完成首装。全新根文件系统已在主机上构建，向手机 `userdata` 部署该产物并启动的完整流程仍待实机验证。[Mobian 根文件系统手册](mobian.zh-CN.md)
 
 ## 准备镜像和恢复备份
 
