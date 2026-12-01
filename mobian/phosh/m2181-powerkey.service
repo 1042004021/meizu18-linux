@@ -1,0 +1,13 @@
+[Unit]
+Description=M2181 power key (short press blanks, long press opens power menu)
+After=m2181-panel-backlight.service
+Wants=m2181-panel-backlight.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/m2181-powerkey
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

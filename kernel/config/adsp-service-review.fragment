@@ -1,0 +1,35 @@
+# Host-only service integration review; NOT a hardware boot authorization.
+# Apply to a COPY of the USB build configuration, never to review-01 in place.
+# Built-ins avoid a missing-module/udev dependency in the RAM-only environment.
+# SM8350 adsp-pas binds QCOM_Q6V5_PAS, NOT QCOM_Q6V5_ADSP.
+CONFIG_NET=y
+CONFIG_QRTR=y
+CONFIG_QRTR_SMD=y
+CONFIG_REMOTEPROC=y
+CONFIG_RPMSG=y
+CONFIG_RPMSG_QCOM_SMD=y
+CONFIG_RPMSG_QCOM_GLINK=y
+CONFIG_RPMSG_QCOM_GLINK_SMEM=y
+CONFIG_QCOM_SCM=y
+CONFIG_QCOM_SMEM=y
+CONFIG_QCOM_SMP2P=y
+CONFIG_QCOM_IPCC=y
+CONFIG_QCOM_AOSS_QMP=y
+CONFIG_QCOM_Q6V5_PAS=y
+CONFIG_QCOM_SYSMON=y
+CONFIG_QCOM_PD_MAPPER=y
+CONFIG_QCOM_PMIC_GLINK=y
+CONFIG_TYPEC=y
+CONFIG_TYPEC_UCSI=y
+CONFIG_UCSI_PMIC_GLINK=y
+CONFIG_USB_ROLE_SWITCH=y
+CONFIG_POWER_SUPPLY=y
+CONFIG_BATTERY_QCOM_BATTMGR=y
+# PMIC_GLINK requires DRM and selects its AUX HPD bridge even for USB2 review.
+# This does not enable the board's display controller in the device tree.
+CONFIG_DRM=y
+CONFIG_FW_LOADER=y
+# No Android userspace fallback or embedded proprietary firmware in vmlinux.
+# Firmware is staged separately under lib/firmware in an inert review archive.
+# CONFIG_FW_LOADER_USER_HELPER is not set
+CONFIG_EXTRA_FIRMWARE=""

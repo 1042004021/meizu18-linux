@@ -1,0 +1,21 @@
+[Unit]
+Description=Phosh on DRM (M2181)
+After=seatd.service
+Wants=seatd.service
+
+[Service]
+Type=simple
+Environment=LIBSEAT_BACKEND=seatd
+Environment=GSK_RENDERER=gl
+Environment=WLR_RENDERER=gles2
+Environment=WLR_BACKENDS=drm,libinput
+Environment=WLR_LIBINPUT_NO_DEVICES=1
+Environment=WLR_DRM_DEVICES=/dev/dri/card0
+Environment=XDG_RUNTIME_DIR=/run/phosh
+RuntimeDirectory=phosh
+RuntimeDirectoryMode=0700
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 60); do [ -e /dev/dri/card0 ] && [ -e /dev/input/event0 ] && exit 0; sleep 0.5; done; exit 0'
+ExecStart=/usr/bin/dbus-run-session -- /usr/bin/phoc -S -E /usr/libexec/phosh
+
+[Install]
+WantedBy=multi-user.target

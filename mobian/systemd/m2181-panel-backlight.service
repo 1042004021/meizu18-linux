@@ -1,0 +1,13 @@
+[Unit]
+Description=M2181 handoff panel DCS module
+After=phosh-test.service
+Wants=phosh-test.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'grep -q "^m2181_panel_backlight " /proc/modules || insmod /usr/local/lib/m2181/m2181_panel_backlight.ko'
+ExecStop=/bin/sh -c 'grep -q "^m2181_panel_backlight " /proc/modules && rmmod m2181_panel_backlight || true'
+
+[Install]
+WantedBy=multi-user.target

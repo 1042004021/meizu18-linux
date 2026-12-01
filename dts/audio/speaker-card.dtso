@@ -1,0 +1,60 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	fragment@0 {
+		target-path = "/soc@0/pinctrl@f100000";
+		__overlay__ {
+			mi2s: speaker-mi2s-state {
+				clock-pins { pins = "gpio125"; function = "mi2s0_sck"; };
+				word-pins { pins = "gpio128"; function = "mi2s0_ws"; };
+				data-pins { pins = "gpio127"; function = "mi2s0_data1"; };
+				config {
+					pins = "gpio125", "gpio127", "gpio128";
+					drive-strength = <8>;
+					bias-disable;
+					/* Match the Flyme active pin state, including TLMM OE. */
+					output-high;
+				};
+			};
+		};
+	};
+	fragment@1 {
+		target-path = "/soc@0/remoteproc@3000000/glink-edge/apr/service@4/dais";
+		audio_afe: __overlay__ {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			#sound-dai-cells = <1>;
+			dai@10 { reg = <16>; qcom,sd-lines = <1>; };
+		};
+	};
+	fragment@2 {
+		target-path = "/soc@0/remoteproc@3000000/glink-edge/apr/service@7/dais";
+		audio_asm: __overlay__ { #sound-dai-cells = <1>; };
+	};
+	fragment@3 {
+		target-path = "/soc@0/remoteproc@3000000/glink-edge/apr/service@8/routing";
+		audio_routing: __overlay__ { #sound-dai-cells = <0>; };
+	};
+	fragment@4 {
+		target-path = "/";
+		__overlay__ {
+			sound {
+				compatible = "qcom,sm8250-sndcard";
+				model = "M2181";
+				pinctrl-names = "default";
+				pinctrl-0 = <&mi2s>;
+				mm1-dai-link {
+					link-name = "MultiMedia1";
+				cpu { sound-dai = <&audio_asm 0>; };
+				};
+				speaker-dai-link {
+					link-name = "Speaker Playback";
+				cpu { sound-dai = <&audio_afe 16>; };
+				platform { sound-dai = <&audio_routing>; };
+					codec { sound-dai = <&speaker_amp 0>; };
+				};
+			};
+		};
+	};
+};

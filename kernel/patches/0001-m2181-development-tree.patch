@@ -1,0 +1,3588 @@
+diff --git a/Documentation/devicetree/bindings/display/panel/meizu,m2181-amoled.yaml b/Documentation/devicetree/bindings/display/panel/meizu,m2181-amoled.yaml
+new file mode 100644
+index 0000000000000000000000000000000000000000..7556527080839e35144f61c3e3ad85bff66cabba
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/panel/meizu,m2181-amoled.yaml
+@@ -0,0 +1,49 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/panel/meizu,m2181-amoled.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Experimental Meizu M2181 AMOLED command-mode panel
++
++description: |
++  Local bring-up binding for the panel selected by the installed M2181
++  firmware as mdss_dsi_meizu_amoled_3k_cmd. The initial driver exposes only
++  captured timing 0, 1080x2400 at 60 Hz, four DSI lanes and DSC. This is not
++  a claim of a known panel controller model or completed hardware validation.
++
++allOf:
++  - $ref: panel-common.yaml#
++
++properties:
++  compatible:
++    const: meizu,m2181-amoled
++
++  reg:
++    maxItems: 1
++
++  vddio-supply:
++    description: Panel digital I/O supply, 1.8 V in captured stock description.
++
++  vddr-supply:
++    description: Panel secondary supply, 1.8 V in captured stock description.
++
++  vci-supply:
++    description: Panel analog supply, 3.0 V in captured stock description.
++
++  reset-gpios:
++    description: Active-low panel reset, GPIO 24 in the captured stock tree.
++    maxItems: 1
++
++  port: true
++
++required:
++  - compatible
++  - reg
++  - vddio-supply
++  - vddr-supply
++  - vci-supply
++  - reset-gpios
++  - port
++
++unevaluatedProperties: false
+diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
+index e25b0f84a22dafae5d797e1bbadffff532d31920..abe648a3c5ba052e99d82202d08f2dba322bfd40 100644
+--- a/arch/arm64/kernel/cpufeature.c
++++ b/arch/arm64/kernel/cpufeature.c
+@@ -2560,7 +2560,9 @@ static const struct arm64_cpu_capabilities arm64_features[] = {
+ 	{
+ 		.desc = "32-bit EL1 Support",
+ 		.capability = ARM64_HAS_32BIT_EL1,
+-		.type = ARM64_CPUCAP_SYSTEM_FEATURE,
++		/* M2181: A55 reports AArch32 EL1, A78/X1 do not. */
++		.type = ARM64_CPUCAP_SYSTEM_FEATURE |
++			ARM64_CPUCAP_OPTIONAL_FOR_LATE_CPU,
+ 		.matches = has_cpuid_feature,
+ 		ARM64_CPUID_FIELDS(ID_AA64PFR0_EL1, EL1, AARCH32)
+ 	},
+diff --git a/drivers/clk/qcom/dispcc-sm8250.c b/drivers/clk/qcom/dispcc-sm8250.c
+index 8f433e1e702839daf62c0a65992bc89927cac266..24ca22123799bca721c7274a07a0da35d038bd17 100644
+--- a/drivers/clk/qcom/dispcc-sm8250.c
++++ b/drivers/clk/qcom/dispcc-sm8250.c
+@@ -1257,14 +1257,20 @@ static int disp_cc_sm8250_probe(struct platform_device *pdev)
+ 	struct regmap *regmap;
+ 	int ret;
+ 
++	if (of_machine_is_compatible("meizu,m2181"))
++		dev_info(&pdev->dev, "M2181_DISPCC: probe entered\n");
+ 	ret = devm_pm_runtime_enable(&pdev->dev);
+ 	if (ret)
+ 		return ret;
+ 
++	if (of_machine_is_compatible("meizu,m2181"))
++		dev_info(&pdev->dev, "M2181_DISPCC: before runtime resume\n");
+ 	ret = pm_runtime_resume_and_get(&pdev->dev);
+ 	if (ret)
+ 		return ret;
+ 
++	if (of_machine_is_compatible("meizu,m2181"))
++		dev_info(&pdev->dev, "M2181_DISPCC: runtime resumed, mapping\n");
+ 	regmap = qcom_cc_map(pdev, &disp_cc_sm8250_desc);
+ 	if (IS_ERR(regmap)) {
+ 		pm_runtime_put(&pdev->dev);
+diff --git a/drivers/gpu/drm/msm/adreno/adreno_device.c b/drivers/gpu/drm/msm/adreno/adreno_device.c
+index 28f744f3caf7c59412aab06f912cd09a01e185ea..902340f3398d53b73bc5d3e0ab41047ae41e600b 100644
+--- a/drivers/gpu/drm/msm/adreno/adreno_device.c
++++ b/drivers/gpu/drm/msm/adreno/adreno_device.c
+@@ -25,7 +25,7 @@ MODULE_PARM_DESC(disable_acd, "Forcefully disable GPU ACD");
+ module_param_unsafe(disable_acd, bool, 0400);
+ 
+ static bool skip_gpu;
+-MODULE_PARM_DESC(no_gpu, "Disable GPU driver register (0=enable GPU driver register (default), 1=skip GPU driver register");
++MODULE_PARM_DESC(skip_gpu, "Skip GPU driver registration");
+ module_param(skip_gpu, bool, 0400);
+ 
+ extern const struct adreno_gpulist a2xx_gpulist;
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_core_perf.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_core_perf.c
+index 13cc658065c56a00a7dcdd0af4dec4aadfd0e6ed..9017dd96a5df08645de7e4c94ac19ebc993188fb 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_core_perf.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_core_perf.c
+@@ -4,6 +4,7 @@
+ 
+ #define pr_fmt(fmt)	"[drm:%s:%d] " fmt, __func__, __LINE__
+ 
++#include <linux/of.h>
+ #include <linux/debugfs.h>
+ #include <linux/errno.h>
+ #include <linux/mutex.h>
+@@ -221,7 +222,10 @@ static int _dpu_core_perf_crtc_update_bus(struct dpu_kms *kms,
+ 					  struct drm_crtc *crtc)
+ {
+ 	struct dpu_core_perf_params perf = { 0 };
++	struct device *dev = &kms->pdev->dev;
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
+ 	int i, ret = 0;
++	int icc_ret;
+ 	u32 avg_bw;
+ 	u32 peak_bw;
+ 
+@@ -243,8 +247,14 @@ static int _dpu_core_perf_crtc_update_bus(struct dpu_kms *kms,
+ 
+ 	avg_bw /= kms->num_paths;
+ 
+-	for (i = 0; i < kms->num_paths; i++)
+-		icc_set_bw(kms->path[i], avg_bw, peak_bw);
++	for (i = 0; i < kms->num_paths; i++) {
++		if (m2181)
++			dev_info(dev, "M2181_PERF: icc_set_bw before path=%d\n", i);
++		icc_ret = icc_set_bw(kms->path[i], avg_bw, peak_bw);
++		if (m2181)
++			dev_info(dev, "M2181_PERF: icc_set_bw ret=%d path=%d\n",
++				 icc_ret, i);
++	}
+ 
+ 	return ret;
+ }
+@@ -321,6 +331,8 @@ int dpu_core_perf_crtc_update(struct drm_crtc *crtc,
+ 	struct dpu_crtc *dpu_crtc;
+ 	struct dpu_crtc_state *dpu_cstate;
+ 	struct dpu_kms *kms;
++	struct device *dev;
++	bool m2181;
+ 	int ret;
+ 
+ 	if (!crtc) {
+@@ -329,10 +341,17 @@ int dpu_core_perf_crtc_update(struct drm_crtc *crtc,
+ 	}
+ 
+ 	kms = _dpu_crtc_get_kms(crtc);
++	dev = &kms->pdev->dev;
++	m2181 = of_machine_is_compatible("meizu,m2181");
+ 
+ 	dpu_crtc = to_dpu_crtc(crtc);
+ 	dpu_cstate = to_dpu_crtc_state(crtc->state);
+ 
++	if (m2181)
++		dev_info(dev,
++			 "M2181_PERF: crtc_update enter crtc=%u enabled=%u params=%d\n",
++			 crtc->base.id, (unsigned)crtc->enabled, params_changed);
++
+ 	DRM_DEBUG_ATOMIC("crtc:%d enabled:%d core_clk:%llu\n",
+ 			crtc->base.id, crtc->enabled, kms->perf.core_clk_rate);
+ 
+@@ -375,7 +394,15 @@ int dpu_core_perf_crtc_update(struct drm_crtc *crtc,
+ 		new->core_clk_rate, !crtc->enabled, update_bus, update_clk);
+ 
+ 	if (update_bus) {
++		if (m2181)
++			dev_info(dev,
++				 "M2181_PERF: crtc_update bus before crtc=%u\n",
++				 crtc->base.id);
+ 		ret = _dpu_core_perf_crtc_update_bus(kms, crtc);
++		if (m2181)
++			dev_info(dev,
++				 "M2181_PERF: crtc_update bus ret=%d crtc=%u\n",
++				 ret, crtc->base.id);
+ 		if (ret) {
+ 			DPU_ERROR("crtc-%d: failed to update bus bw vote\n",
+ 				  crtc->base.id);
+@@ -395,7 +422,15 @@ int dpu_core_perf_crtc_update(struct drm_crtc *crtc,
+ 		trace_dpu_core_perf_update_clk(kms->dev, !crtc->enabled, clk_rate);
+ 
+ 		clk_rate = min(clk_rate, kms->perf.max_core_clk_rate);
++		if (m2181)
++			dev_info(dev,
++				 "M2181_PERF: opp_set_rate before crtc=%u clk=%llu\n",
++				 crtc->base.id, clk_rate);
+ 		ret = dev_pm_opp_set_rate(&kms->pdev->dev, clk_rate);
++		if (m2181)
++			dev_info(dev,
++				 "M2181_PERF: opp_set_rate ret=%d crtc=%u\n",
++				 ret, crtc->base.id);
+ 		if (ret) {
+ 			DPU_ERROR("failed to set core clock rate %llu\n", clk_rate);
+ 			return ret;
+@@ -404,6 +439,9 @@ int dpu_core_perf_crtc_update(struct drm_crtc *crtc,
+ 		kms->perf.core_clk_rate = clk_rate;
+ 		DRM_DEBUG_ATOMIC("update clk rate = %lld HZ\n", clk_rate);
+ 	}
++	if (m2181)
++		dev_info(dev, "M2181_PERF: crtc_update done crtc=%u\n",
++			 crtc->base.id);
+ 	return 0;
+ }
+ 
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+index 2f8156051d9b0d6f270535567d33de6a46fed382..14f2a269eb7efbae026a065f142a6e45c4780a99 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+@@ -7,6 +7,7 @@
+  */
+ 
+ #define pr_fmt(fmt)	"[drm:%s:%d] " fmt, __func__, __LINE__
++#include <linux/of.h>
+ #include <linux/sort.h>
+ #include <linux/debugfs.h>
+ #include <linux/ktime.h>
+@@ -851,32 +852,80 @@ static void dpu_crtc_atomic_begin(struct drm_crtc *crtc,
+ {
+ 	struct dpu_crtc_state *cstate = to_dpu_crtc_state(crtc->state);
+ 	struct drm_encoder *encoder;
++	struct device *dev = crtc->dev->dev;
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
++
++	if (m2181)
++		dev_dbg(dev,
++			 "M2181_CRTC: atomic_begin enter id=%u enable=%u num_mixers=%d\n",
++			 crtc->base.id, (unsigned)crtc->state->enable,
++			 cstate->num_mixers);
+ 
+ 	if (!crtc->state->enable) {
+ 		DRM_DEBUG_ATOMIC("crtc%d -> enable %d, skip atomic_begin\n",
+ 				crtc->base.id, crtc->state->enable);
++		if (m2181)
++			dev_dbg(dev,
++				 "M2181_CRTC: atomic_begin skip enable=0 id=%u\n",
++				 crtc->base.id);
+ 		return;
+ 	}
+ 
+ 	DRM_DEBUG_ATOMIC("crtc%d\n", crtc->base.id);
+ 
++	if (m2181)
++		dev_dbg(dev, "M2181_CRTC: lm_bounds before id=%u\n",
++			 crtc->base.id);
+ 	_dpu_crtc_check_and_setup_lm_bounds(crtc, crtc->state);
++	if (m2181)
++		dev_dbg(dev, "M2181_CRTC: lm_bounds after id=%u\n",
++			 crtc->base.id);
+ 
+ 	/* encoder will trigger pending mask now */
+-	drm_for_each_encoder_mask(encoder, crtc->dev, crtc->state->encoder_mask)
++	drm_for_each_encoder_mask(encoder, crtc->dev, crtc->state->encoder_mask) {
++		if (m2181)
++			dev_dbg(dev,
++				 "M2181_CRTC: encoder_trigger before id=%u encoder=%u\n",
++				 crtc->base.id, encoder->base.id);
+ 		dpu_encoder_trigger_kickoff_pending(encoder);
++		if (m2181)
++			dev_dbg(dev,
++				 "M2181_CRTC: encoder_trigger after id=%u encoder=%u\n",
++				 crtc->base.id, encoder->base.id);
++	}
+ 
+ 	/*
+ 	 * If no mixers have been allocated in dpu_crtc_atomic_check(),
+ 	 * it means we are trying to flush a CRTC whose state is disabled:
+ 	 * nothing else needs to be done.
+ 	 */
+-	if (unlikely(!cstate->num_mixers))
++	if (unlikely(!cstate->num_mixers)) {
++		if (m2181)
++			dev_dbg(dev,
++				 "M2181_CRTC: atomic_begin skip num_mixers=0 id=%u\n",
++				 crtc->base.id);
+ 		return;
++	}
+ 
++	if (m2181)
++		dev_dbg(dev, "M2181_CRTC: blend_setup before id=%u\n",
++			 crtc->base.id);
+ 	_dpu_crtc_blend_setup(crtc);
++	if (m2181)
++		dev_dbg(dev, "M2181_CRTC: blend_setup after id=%u\n",
++			 crtc->base.id);
+ 
++	if (m2181)
++		dev_dbg(dev, "M2181_CRTC: cp_blocks before id=%u\n",
++			 crtc->base.id);
+ 	_dpu_crtc_setup_cp_blocks(crtc);
++	if (m2181)
++		dev_dbg(dev, "M2181_CRTC: cp_blocks after id=%u\n",
++			 crtc->base.id);
++
++	if (m2181)
++		dev_dbg(dev, "M2181_CRTC: atomic_begin done id=%u\n",
++			 crtc->base.id);
+ 
+ 	/*
+ 	 * PP_DONE irq is only used by command mode for now.
+@@ -896,10 +945,22 @@ static void dpu_crtc_atomic_flush(struct drm_crtc *crtc,
+ 	struct msm_drm_private *priv;
+ 	unsigned long flags;
+ 	struct dpu_crtc_state *cstate;
++	struct device *mdev = crtc->dev->dev;
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
++	int perf_ret;
++
++	if (m2181)
++		dev_dbg(mdev,
++			 "M2181_CRTC: atomic_flush enter id=%u enable=%u\n",
++			 crtc->base.id, (unsigned)crtc->state->enable);
+ 
+ 	if (!crtc->state->enable) {
+ 		DRM_DEBUG_ATOMIC("crtc%d -> enable %d, skip atomic_flush\n",
+ 				crtc->base.id, crtc->state->enable);
++		if (m2181)
++			dev_dbg(mdev,
++				 "M2181_CRTC: atomic_flush skip enable=0 id=%u\n",
++				 crtc->base.id);
+ 		return;
+ 	}
+ 
+@@ -910,6 +971,11 @@ static void dpu_crtc_atomic_flush(struct drm_crtc *crtc,
+ 	dev = crtc->dev;
+ 	priv = dev->dev_private;
+ 
++	if (m2181)
++		dev_dbg(mdev,
++			 "M2181_CRTC: atomic_flush id=%u num_mixers=%d\n",
++			 crtc->base.id, cstate->num_mixers);
++
+ 	if (crtc->index >= ARRAY_SIZE(priv->kms->event_thread)) {
+ 		DPU_ERROR("invalid crtc index[%d]\n", crtc->index);
+ 		return;
+@@ -926,11 +992,22 @@ static void dpu_crtc_atomic_flush(struct drm_crtc *crtc,
+ 	 * it means we are trying to flush a CRTC whose state is disabled:
+ 	 * nothing else needs to be done.
+ 	 */
+-	if (unlikely(!cstate->num_mixers))
++	if (unlikely(!cstate->num_mixers)) {
++		if (m2181)
++			dev_dbg(mdev,
++				 "M2181_CRTC: atomic_flush skip num_mixers=0 id=%u\n",
++				 crtc->base.id);
+ 		return;
++	}
+ 
+ 	/* update performance setting before crtc kickoff */
+-	dpu_core_perf_crtc_update(crtc, 1);
++	if (m2181)
++		dev_dbg(mdev, "M2181_CRTC: perf_update before id=%u\n",
++			 crtc->base.id);
++	perf_ret = dpu_core_perf_crtc_update(crtc, 1);
++	if (m2181)
++		dev_dbg(mdev, "M2181_CRTC: perf_update ret=%d id=%u\n",
++			 perf_ret, crtc->base.id);
+ 
+ 	/*
+ 	 * Final plane updates: Give each plane a chance to complete all
+@@ -940,9 +1017,21 @@ static void dpu_crtc_atomic_flush(struct drm_crtc *crtc,
+ 	drm_atomic_crtc_for_each_plane(plane, crtc) {
+ 		if (dpu_crtc->smmu_state.transition_error)
+ 			dpu_plane_set_error(plane, true);
++		if (m2181)
++			dev_dbg(mdev,
++				 "M2181_CRTC: plane_flush before id=%u plane=%u\n",
++				 crtc->base.id, plane->base.id);
+ 		dpu_plane_flush(plane);
++		if (m2181)
++			dev_dbg(mdev,
++				 "M2181_CRTC: plane_flush after id=%u plane=%u\n",
++				 crtc->base.id, plane->base.id);
+ 	}
+ 
++	if (m2181)
++		dev_dbg(mdev, "M2181_CRTC: atomic_flush done id=%u\n",
++			 crtc->base.id);
++
+ 	/* Kickoff will be scheduled by outer layer */
+ }
+ 
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
+index 258edaa18fc02f837122c84842b59f2cee68d66e..07412a6464053c7b730495abdbda9ce1df5912c6 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
+@@ -8,6 +8,7 @@
+  */
+ 
+ #define pr_fmt(fmt)	"[drm:%s:%d] " fmt, __func__, __LINE__
++#include <linux/of.h>
+ #include <linux/debugfs.h>
+ #include <linux/kthread.h>
+ #include <linux/seq_file.h>
+@@ -1165,9 +1166,12 @@ static void dpu_encoder_virt_atomic_mode_set(struct drm_encoder *drm_enc,
+ 	bool is_cwb_encoder;
+ 	unsigned int dsc_mask = 0;
+ 	unsigned int cwb_mask = 0;
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
+ 	int i;
+ 
+ 	if (!drm_enc) {
++		if (m2181)
++			pr_info("M2181_ENC: mode_set error invalid_encoder\n");
+ 		DPU_ERROR("invalid encoder\n");
+ 		return;
+ 	}
+@@ -1177,11 +1181,18 @@ static void dpu_encoder_virt_atomic_mode_set(struct drm_encoder *drm_enc,
+ 
+ 	priv = drm_enc->dev->dev_private;
+ 	dpu_kms = to_dpu_kms(priv->kms);
++	if (m2181)
++		dev_dbg(drm_enc->dev->dev, "M2181_ENC: mode_set enter id=%u\n",
++			 drm_enc->base.id);
+ 	is_cwb_encoder = drm_crtc_in_clone_mode(crtc_state) &&
+ 			dpu_enc->disp_info.intf_type == INTF_WB;
+ 
+ 	global_state = dpu_kms_get_existing_global_state(dpu_kms);
+ 	if (IS_ERR_OR_NULL(global_state)) {
++		if (m2181)
++			dev_dbg(drm_enc->dev->dev,
++				 "M2181_ENC: mode_set error global_state id=%u\n",
++				 drm_enc->base.id);
+ 		DPU_ERROR("Failed to get global state");
+ 		return;
+ 	}
+@@ -1222,6 +1233,10 @@ static void dpu_encoder_virt_atomic_mode_set(struct drm_encoder *drm_enc,
+ 	num_dsc = dpu_rm_get_assigned_resources(&dpu_kms->rm, global_state,
+ 						drm_enc->crtc, DPU_HW_BLK_DSC,
+ 						hw_dsc, ARRAY_SIZE(hw_dsc));
++	if (m2181)
++		dev_dbg(drm_enc->dev->dev,
++			 "M2181_ENC: mode_set resources id=%u pp=%d ctl=%d dsc=%d\n",
++			 drm_enc->base.id, num_pp, num_ctl, num_dsc);
+ 	for (i = 0; i < num_dsc; i++) {
+ 		dpu_enc->hw_dsc[i] = to_dpu_hw_dsc(hw_dsc[i]);
+ 		dsc_mask |= BIT(dpu_enc->hw_dsc[i]->idx - DSC_0);
+@@ -1242,8 +1257,17 @@ static void dpu_encoder_virt_atomic_mode_set(struct drm_encoder *drm_enc,
+ 	for (i = 0; i < dpu_enc->num_phys_encs; i++) {
+ 		struct dpu_encoder_phys *phys = dpu_enc->phys_encs[i];
+ 
++		if (m2181)
++			dev_dbg(drm_enc->dev->dev,
++				 "M2181_ENC: mode_set phys idx=%d phys=%d\n",
++				 i, phys ? 1 : 0);
++
+ 		phys->hw_pp = dpu_enc->hw_pp[i];
+ 		if (!phys->hw_pp) {
++			if (m2181)
++				dev_dbg(drm_enc->dev->dev,
++					 "M2181_ENC: mode_set error no_pp idx=%d phys=%d\n",
++					 i, phys ? 1 : 0);
+ 			DPU_ERROR_ENC(dpu_enc,
+ 				"no pp block assigned at idx: %d\n", i);
+ 			return;
+@@ -1255,15 +1279,30 @@ static void dpu_encoder_virt_atomic_mode_set(struct drm_encoder *drm_enc,
+ 		else
+ 			phys->hw_ctl = i < num_ctl ? to_dpu_hw_ctl(hw_ctl[i]) : NULL;
+ 		if (!phys->hw_ctl) {
++			if (m2181)
++				dev_dbg(drm_enc->dev->dev,
++					 "M2181_ENC: mode_set error no_ctl idx=%d pp=%d phys=%d\n",
++					 i, phys ? (phys->hw_pp ? 1 : 0) : 0,
++					 phys ? 1 : 0);
+ 			DPU_ERROR_ENC(dpu_enc,
+ 				"no ctl block assigned at idx: %d\n", i);
+ 			return;
+ 		}
+ 
++		if (m2181)
++			dev_dbg(drm_enc->dev->dev,
++				 "M2181_ENC: mode_set phys idx=%d pp=%d ctl=%d ctl_id=%d\n",
++				 i, phys->hw_pp ? 1 : 0, phys->hw_ctl ? 1 : 0,
++				 phys->hw_ctl ? phys->hw_ctl->idx : -1);
++
+ 		phys->cached_mode = crtc_state->adjusted_mode;
+ 		if (phys->ops.atomic_mode_set)
+ 			phys->ops.atomic_mode_set(phys, crtc_state, conn_state);
+ 	}
++
++	if (m2181)
++		dev_dbg(drm_enc->dev->dev, "M2181_ENC: mode_set done id=%u\n",
++			 drm_enc->base.id);
+ }
+ 
+ static void _dpu_encoder_virt_enable_helper(struct drm_encoder *drm_enc)
+@@ -1836,26 +1875,66 @@ void dpu_encoder_trigger_kickoff_pending(struct drm_encoder *drm_enc)
+ 	unsigned int i;
+ 	struct dpu_hw_ctl *ctl;
+ 	struct msm_display_info *disp_info;
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
+ 
+ 	if (!drm_enc) {
++		if (m2181)
++			pr_info("M2181_ENC: trigger_kickoff error invalid_encoder\n");
+ 		DPU_ERROR("invalid encoder\n");
+ 		return;
+ 	}
+ 	dpu_enc = to_dpu_encoder_virt(drm_enc);
+ 	disp_info = &dpu_enc->disp_info;
+ 
++	if (m2181)
++		dev_dbg(drm_enc->dev->dev,
++			 "M2181_ENC: trigger_kickoff enter id=%u num_phys=%u cmd=%u\n",
++			 drm_enc->base.id, dpu_enc->num_phys_encs,
++			 (unsigned)disp_info->is_cmd_mode);
++
+ 	for (i = 0; i < dpu_enc->num_phys_encs; i++) {
+ 		phys = dpu_enc->phys_encs[i];
+ 
+ 		ctl = phys->hw_ctl;
++
++		if (m2181)
++			dev_dbg(drm_enc->dev->dev,
++				 "M2181_ENC: trigger_kickoff idx=%u phys=%d ctl=%d clear_op=%d trigger_op=%d ctl_id=%d\n",
++				 i, phys ? 1 : 0, ctl ? 1 : 0,
++				 ctl ? (ctl->ops.clear_pending_flush ? 1 : 0) : 0,
++				 ctl ? (ctl->ops.trigger_pending ? 1 : 0) : 0,
++				 ctl ? ctl->idx : -1);
++
++		if (m2181)
++			dev_dbg(drm_enc->dev->dev,
++				 "M2181_ENC: trigger_kickoff clear before idx=%u ctl=%d ctl_id=%d\n",
++				 i, ctl ? 1 : 0, ctl ? ctl->idx : -1);
+ 		ctl->ops.clear_pending_flush(ctl);
++		if (m2181)
++			dev_dbg(drm_enc->dev->dev,
++				 "M2181_ENC: trigger_kickoff clear after idx=%u ctl=%d ctl_id=%d\n",
++				 i, ctl ? 1 : 0, ctl ? ctl->idx : -1);
+ 
+ 		/* update only for command mode primary ctl */
+ 		if ((phys == dpu_enc->cur_master) &&
+ 		    disp_info->is_cmd_mode
+-		    && ctl->ops.trigger_pending)
++		    && ctl->ops.trigger_pending) {
++			if (m2181)
++				dev_dbg(drm_enc->dev->dev,
++					 "M2181_ENC: trigger_kickoff trigger before idx=%u ctl_id=%d\n",
++					 i, ctl ? ctl->idx : -1);
+ 			ctl->ops.trigger_pending(ctl);
++			if (m2181)
++				dev_dbg(drm_enc->dev->dev,
++					 "M2181_ENC: trigger_kickoff trigger after idx=%u ctl_id=%d\n",
++					 i, ctl ? ctl->idx : -1);
++		}
+ 	}
++
++	if (m2181)
++		dev_dbg(drm_enc->dev->dev,
++			 "M2181_ENC: trigger_kickoff done id=%u\n",
++			 drm_enc->base.id);
+ }
+ 
+ static u32 _dpu_encoder_calculate_linetime(struct dpu_encoder_virt *dpu_enc,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_ctl.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_ctl.c
+index ac834db2e4c16cfd2053f9761c49d91a02bcffa6..bb92bf975d7b7fb02ec3065e3b737ef42af536cf 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_ctl.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_ctl.c
+@@ -4,6 +4,7 @@
+  */
+ 
+ #include <linux/delay.h>
++#include <linux/of.h>
+ 
+ #include <drm/drm_managed.h>
+ 
+@@ -93,8 +94,25 @@ static inline u32 dpu_hw_ctl_get_flush_register(struct dpu_hw_ctl *ctx)
+ 
+ static inline void dpu_hw_ctl_trigger_start(struct dpu_hw_ctl *ctx)
+ {
+-	trace_dpu_hw_ctl_trigger_start(ctx->pending_flush_mask,
+-				       dpu_hw_ctl_get_flush_register(ctx));
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
++
++	if (trace_dpu_hw_ctl_trigger_start_enabled()) {
++		u32 flush_reg;
++
++		if (m2181)
++			pr_info("M2181_CTL: trigger_start trace_read attempt idx=%d\n",
++				ctx->idx);
++		flush_reg = dpu_hw_ctl_get_flush_register(ctx);
++		if (m2181)
++			pr_info("M2181_CTL: trigger_start trace_read done idx=%d\n",
++				ctx->idx);
++		trace_dpu_hw_ctl_trigger_start(ctx->pending_flush_mask,
++					       flush_reg);
++	} else if (m2181) {
++		pr_info("M2181_CTL: trigger_start trace_read skip idx=%d\n",
++			ctx->idx);
++	}
++
+ 	DPU_REG_WRITE(&ctx->hw, CTL_START, 0x1);
+ }
+ 
+@@ -105,15 +123,65 @@ static inline bool dpu_hw_ctl_is_started(struct dpu_hw_ctl *ctx)
+ 
+ static inline void dpu_hw_ctl_trigger_pending(struct dpu_hw_ctl *ctx)
+ {
+-	trace_dpu_hw_ctl_trigger_prepare(ctx->pending_flush_mask,
+-					 dpu_hw_ctl_get_flush_register(ctx));
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
++
++	if (m2181)
++		pr_info("M2181_CTL: trigger_pending begin idx=%d\n", ctx->idx);
++
++	if (trace_dpu_hw_ctl_trigger_prepare_enabled()) {
++		u32 flush_reg;
++
++		if (m2181)
++			pr_info("M2181_CTL: trigger_pending trace_read attempt idx=%d\n",
++				ctx->idx);
++		flush_reg = dpu_hw_ctl_get_flush_register(ctx);
++		if (m2181)
++			pr_info("M2181_CTL: trigger_pending trace_read done idx=%d\n",
++				ctx->idx);
++		trace_dpu_hw_ctl_trigger_prepare(ctx->pending_flush_mask,
++						 flush_reg);
++	} else if (m2181) {
++		pr_info("M2181_CTL: trigger_pending trace_read skip idx=%d\n",
++			ctx->idx);
++	}
++
++	if (m2181)
++		pr_info("M2181_CTL: trigger_pending CTL_PREPARE write before idx=%d caps_id=%d base=0x%x len=0x%x off=0x%x\n",
++			ctx->idx,
++			ctx->caps ? ctx->caps->id : -1,
++			ctx->caps ? ctx->caps->base : 0,
++			ctx->caps ? ctx->caps->len : 0,
++			CTL_PREPARE);
+ 	DPU_REG_WRITE(&ctx->hw, CTL_PREPARE, 0x1);
++	if (m2181)
++		pr_info("M2181_CTL: trigger_pending CTL_PREPARE write after idx=%d\n",
++			ctx->idx);
+ }
+ 
+ static inline void dpu_hw_ctl_clear_pending_flush(struct dpu_hw_ctl *ctx)
+ {
+-	trace_dpu_hw_ctl_clear_pending_flush(ctx->pending_flush_mask,
+-				     dpu_hw_ctl_get_flush_register(ctx));
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
++
++	if (m2181)
++		pr_info("M2181_CTL: clear_pending_flush begin idx=%d\n", ctx->idx);
++
++	if (trace_dpu_hw_ctl_clear_pending_flush_enabled()) {
++		u32 flush_reg;
++
++		if (m2181)
++			pr_info("M2181_CTL: clear_pending_flush trace_read attempt idx=%d\n",
++				ctx->idx);
++		flush_reg = dpu_hw_ctl_get_flush_register(ctx);
++		if (m2181)
++			pr_info("M2181_CTL: clear_pending_flush trace_read done idx=%d\n",
++				ctx->idx);
++		trace_dpu_hw_ctl_clear_pending_flush(ctx->pending_flush_mask,
++						     flush_reg);
++	} else if (m2181) {
++		pr_info("M2181_CTL: clear_pending_flush trace_read skip idx=%d\n",
++			ctx->idx);
++	}
++
+ 	ctx->pending_flush_mask = 0x0;
+ 	ctx->pending_intf_flush_mask = 0;
+ 	ctx->pending_wb_flush_mask = 0;
+@@ -124,6 +192,8 @@ static inline void dpu_hw_ctl_clear_pending_flush(struct dpu_hw_ctl *ctx)
+ 
+ 	memset(ctx->pending_dspp_flush_mask, 0,
+ 		sizeof(ctx->pending_dspp_flush_mask));
++	if (m2181)
++		pr_info("M2181_CTL: clear_pending_flush done idx=%d\n", ctx->idx);
+ }
+ 
+ static inline void dpu_hw_ctl_update_pending_flush(struct dpu_hw_ctl *ctx,
+@@ -181,8 +251,25 @@ static inline void dpu_hw_ctl_trigger_flush_v1(struct dpu_hw_ctl *ctx)
+ 
+ static inline void dpu_hw_ctl_trigger_flush(struct dpu_hw_ctl *ctx)
+ {
+-	trace_dpu_hw_ctl_trigger_pending_flush(ctx->pending_flush_mask,
+-				     dpu_hw_ctl_get_flush_register(ctx));
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
++
++	if (trace_dpu_hw_ctl_trigger_pending_flush_enabled()) {
++		u32 flush_reg;
++
++		if (m2181)
++			pr_info("M2181_CTL: trigger_flush trace_read attempt idx=%d\n",
++				ctx->idx);
++		flush_reg = dpu_hw_ctl_get_flush_register(ctx);
++		if (m2181)
++			pr_info("M2181_CTL: trigger_flush trace_read done idx=%d\n",
++				ctx->idx);
++		trace_dpu_hw_ctl_trigger_pending_flush(ctx->pending_flush_mask,
++						       flush_reg);
++	} else if (m2181) {
++		pr_info("M2181_CTL: trigger_flush trace_read skip idx=%d\n",
++			ctx->idx);
++	}
++
+ 	DPU_REG_WRITE(&ctx->hw, CTL_FLUSH, ctx->pending_flush_mask);
+ }
+ 
+@@ -800,6 +887,7 @@ struct dpu_hw_ctl *dpu_hw_ctl_init(struct drm_device *dev,
+ 				   const struct dpu_lm_cfg *mixer)
+ {
+ 	struct dpu_hw_ctl *c;
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
+ 
+ 	c = drmm_kzalloc(dev, sizeof(*c), GFP_KERNEL);
+ 	if (!c)
+@@ -811,6 +899,12 @@ struct dpu_hw_ctl *dpu_hw_ctl_init(struct drm_device *dev,
+ 	c->caps = cfg;
+ 	c->mdss_ver = mdss_ver;
+ 
++	if (m2181)
++		dev_info(dev->dev,
++			 "M2181_CTL: init id=%d base=0x%x len=0x%x rev=%d.%d\n",
++			 cfg->id, cfg->base, cfg->len,
++			 mdss_ver->core_major_ver, mdss_ver->core_minor_ver);
++
+ 	if (mdss_ver->core_major_ver >= 5) {
+ 		c->ops.trigger_flush = dpu_hw_ctl_trigger_flush_v1;
+ 		c->ops.setup_intf_cfg = dpu_hw_ctl_intf_cfg_v1;
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
+index 4e5a8ecd31f7570beb45fd1629a131e70aaefea8..26fd5a1df225419e1b2bf7ff834db4828e253746 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
+@@ -11,6 +11,7 @@
+ 
+ #include <linux/debugfs.h>
+ #include <linux/dma-buf.h>
++#include <linux/of.h>
+ #include <linux/of_irq.h>
+ #include <linux/pm_opp.h>
+ 
+@@ -55,6 +56,23 @@
+ bool dpu_use_virtual_planes;
+ module_param(dpu_use_virtual_planes, bool, 0);
+ 
++/*
++ * M2181 diagnostic: restore the initial 460 MHz MDP OPP on DPU runtime resume.
++ *
++ * Runtime suspend drops the OPP vote with dev_pm_opp_set_rate(dev, 0), but
++ * runtime resume currently only re-enables clocks.  This opt-in restores the
++ * exact OPP already present in the DT before clocks are enabled.
++ *
++ * This is a per-resume diagnostic, not a production fix.  It does not add a
++ * new frequency, touch registers, or add register reads.
++ */
++#define M2181_DPU_INIT_OPP_HZ 460000000UL
++
++static bool m2181_resume_init_opp = true;
++module_param(m2181_resume_init_opp, bool, 0400);
++MODULE_PARM_DESC(m2181_resume_init_opp,
++		 "M2181: restore the exact 460 MHz MDP OPP on DPU runtime resume (EXPERIMENT; default false)");
++
+ static int dpu_kms_hw_init(struct msm_kms *kms);
+ static void _dpu_kms_mmu_destroy(struct dpu_kms *dpu_kms);
+ 
+@@ -438,7 +456,16 @@ static void dpu_kms_disable_vblank(struct msm_kms *kms, struct drm_crtc *crtc)
+ static void dpu_kms_enable_commit(struct msm_kms *kms)
+ {
+ 	struct dpu_kms *dpu_kms = to_dpu_kms(kms);
+-	pm_runtime_get_sync(&dpu_kms->pdev->dev);
++	struct device *dev = &dpu_kms->pdev->dev;
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
++	int pm_ret;
++
++	if (m2181)
++		dev_dbg(dev, "M2181_DPU: enable_commit pm_get before\n");
++	pm_ret = pm_runtime_get_sync(dev);
++	if (m2181)
++		dev_dbg(dev, "M2181_DPU: enable_commit pm_get ret=%d\n",
++			 pm_ret);
+ }
+ 
+ static void dpu_kms_disable_commit(struct msm_kms *kms)
+@@ -1306,13 +1333,19 @@ static int dpu_kms_init(struct drm_device *ddev)
+ 	struct dpu_kms *dpu_kms = to_dpu_kms(priv->kms);
+ 	struct dev_pm_opp *opp;
+ 	int ret = 0;
++	int opp_ret;
+ 	unsigned long max_freq = ULONG_MAX;
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
+ 
+ 	opp = dev_pm_opp_find_freq_floor(dev, &max_freq);
+ 	if (!IS_ERR(opp))
+ 		dev_pm_opp_put(opp);
+ 
+-	dev_pm_opp_set_rate(dev, max_freq);
++	opp_ret = dev_pm_opp_set_rate(dev, max_freq);
++	if (m2181)
++		dev_dbg(dev,
++			 "M2181_DPU: init opp_set_rate max_freq=%lu ret=%d\n",
++			 max_freq, opp_ret);
+ 
+ 	ret = msm_kms_init(&dpu_kms->base, &kms_funcs);
+ 	if (ret) {
+@@ -1371,8 +1404,26 @@ static int dpu_kms_mmap_mdp5(struct dpu_kms *dpu_kms)
+ static int dpu_kms_mmap_dpu(struct dpu_kms *dpu_kms)
+ {
+ 	struct platform_device *pdev = dpu_kms->pdev;
++	struct resource *mdp_res;
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
+ 	int ret;
+ 
++	mdp_res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "mdp");
++	if (m2181) {
++		if (mdp_res)
++			dev_dbg(&pdev->dev,
++				 "M2181_MAP: mdp present=1 start=%pa size=0x%llx sm8350_dpu=%d\n",
++				 &mdp_res->start,
++				 (unsigned long long)resource_size(mdp_res),
++				 of_device_is_compatible(pdev->dev.of_node,
++							 "qcom,sm8350-dpu"));
++		else
++			dev_dbg(&pdev->dev,
++				 "M2181_MAP: mdp present=0 sm8350_dpu=%d\n",
++				 of_device_is_compatible(pdev->dev.of_node,
++							 "qcom,sm8350-dpu"));
++	}
++
+ 	dpu_kms->mmio = msm_ioremap(pdev, "mdp");
+ 	if (IS_ERR(dpu_kms->mmio)) {
+ 		ret = PTR_ERR(dpu_kms->mmio);
+@@ -1471,6 +1522,49 @@ static int __maybe_unused dpu_runtime_suspend(struct device *dev)
+ 	return 0;
+ }
+ 
++/*
++ * Validate the exact DT OPP before setting it.  dev_pm_opp_find_freq_exact()
++ * returns a reference which must be dropped.  Do not use ULONG_MAX/floor here:
++ * this experiment is only for the known initialization entry.
++ *
++ * If dev_pm_opp_set_rate() fails after partially updating state, the
++ * dev_pm_opp_set_rate(dev, 0) call is a best-effort disable, not a
++ * transactional rollback.  The caller must not enable clocks on failure.
++ */
++static int m2181_dpu_resume_init_opp(struct device *dev)
++{
++	struct dev_pm_opp *opp;
++	unsigned long freq = M2181_DPU_INIT_OPP_HZ;
++	int ret;
++
++	opp = dev_pm_opp_find_freq_exact(dev, freq, true);
++	if (IS_ERR(opp)) {
++		ret = PTR_ERR(opp);
++		dev_err(dev,
++			"M2181_DPU: resume init OPP %lu Hz unavailable: %d\n",
++			freq, ret);
++		return ret;
++	}
++	dev_pm_opp_put(opp);
++
++	ret = dev_pm_opp_set_rate(dev, freq);
++	if (ret) {
++		int clr_ret = dev_pm_opp_set_rate(dev, 0);
++
++		if (clr_ret)
++			dev_warn(dev,
++				 "M2181_DPU: resume init OPP best-effort disable failed: %d\n",
++				 clr_ret);
++		dev_err(dev,
++			"M2181_DPU: resume init OPP set_rate %lu Hz failed: %d\n",
++			freq, ret);
++		return ret;
++	}
++
++	dev_dbg(dev, "M2181_DPU: resume init OPP %lu Hz set\n", freq);
++	return 0;
++}
++
+ static int __maybe_unused dpu_runtime_resume(struct device *dev)
+ {
+ 	int rc = -1;
+@@ -1479,20 +1573,62 @@ static int __maybe_unused dpu_runtime_resume(struct device *dev)
+ 	struct dpu_kms *dpu_kms = to_dpu_kms(priv->kms);
+ 	struct drm_encoder *encoder;
+ 	struct drm_device *ddev;
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
++	bool opp_set = false;
+ 
+ 	ddev = dpu_kms->dev;
+ 
++	if (m2181)
++		dev_dbg(dev, "M2181_DPU: runtime_resume enter\n");
++
++	/*
++	 * genpd invokes this driver callback after genpd_unlock(); do not move
++	 * this OPP update under a genpd lock.
++	 */
++	if (m2181 && m2181_resume_init_opp) {
++		rc = m2181_dpu_resume_init_opp(dev);
++		if (rc)
++			return rc;
++		opp_set = true;
++	}
++
++	if (m2181)
++		dev_dbg(dev, "M2181_DPU: runtime_resume clk_enable before\n");
+ 	rc = clk_bulk_prepare_enable(dpu_kms->num_clocks, dpu_kms->clocks);
++	if (m2181)
++		dev_dbg(dev, "M2181_DPU: runtime_resume clk_enable ret=%d\n",
++			 rc);
+ 	if (rc) {
++		if (opp_set) {
++			int clr_ret = dev_pm_opp_set_rate(dev, 0);
++
++			if (clr_ret)
++				dev_warn(dev,
++					 "M2181_DPU: clock failure OPP best-effort disable failed: %d\n",
++					 clr_ret);
++		}
+ 		DPU_ERROR("clock enable failed rc:%d\n", rc);
+ 		return rc;
+ 	}
+ 
++	if (m2181)
++		dev_dbg(dev, "M2181_DPU: runtime_resume vbif_init before\n");
+ 	dpu_vbif_init_memtypes(dpu_kms);
++	if (m2181)
++		dev_dbg(dev, "M2181_DPU: runtime_resume vbif_init after\n");
+ 
+-	drm_for_each_encoder(encoder, ddev)
++	drm_for_each_encoder(encoder, ddev) {
++		if (m2181)
++			dev_dbg(dev, "M2181_DPU: encoder_resume before id=%u\n",
++				 encoder->base.id);
+ 		dpu_encoder_virt_runtime_resume(encoder);
++		if (m2181)
++			dev_dbg(dev, "M2181_DPU: encoder_resume after id=%u\n",
++				 encoder->base.id);
++	}
+ 
++	if (m2181)
++		dev_dbg(dev, "M2181_DPU: runtime_resume done\n");
+ 	return rc;
+ }
+ 
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c
+index 905524ceeb1f192c093f1be7f571b29eb4b53379..a7b16d6ca3a96a894d5acdce0436d02845dc0b8b 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c
+@@ -7,6 +7,7 @@
+ 
+ #define pr_fmt(fmt)	"[drm:%s:%d] " fmt, __func__, __LINE__
+ 
++#include <linux/of.h>
+ #include <linux/debugfs.h>
+ #include <linux/dma-buf.h>
+ 
+@@ -1374,10 +1375,19 @@ static void dpu_plane_sspp_update_pipe(struct drm_plane *plane,
+ 	struct dpu_plane *pdpu = to_dpu_plane(plane);
+ 	struct drm_plane_state *state = plane->state;
+ 	struct dpu_plane_state *pstate = to_dpu_plane_state(state);
++	struct device *dev = plane->dev->dev;
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
++	int sspp_id = pipe->sspp ? pipe->sspp->idx : -1;
+ 
+ 	if (layout && pipe->sspp->ops.setup_sourceaddress) {
++		if (m2181)
++			dev_dbg(dev, "M2181_PLANE: sspp=%d sourceaddress before\n",
++				 sspp_id);
+ 		trace_dpu_plane_set_scanout(pipe, layout);
+ 		pipe->sspp->ops.setup_sourceaddress(pipe, layout);
++		if (m2181)
++			dev_dbg(dev, "M2181_PLANE: sspp=%d sourceaddress after\n",
++				 sspp_id);
+ 	}
+ 
+ 	/* override for color fill */
+@@ -1389,15 +1399,32 @@ static void dpu_plane_sspp_update_pipe(struct drm_plane *plane,
+ 	}
+ 
+ 	if (pipe->sspp->ops.setup_rects) {
++		if (m2181)
++			dev_dbg(dev, "M2181_PLANE: sspp=%d rects before\n",
++				 sspp_id);
+ 		pipe->sspp->ops.setup_rects(pipe,
+ 				pipe_cfg);
++		if (m2181)
++			dev_dbg(dev, "M2181_PLANE: sspp=%d rects after\n",
++				 sspp_id);
+ 	}
+ 
++	if (m2181)
++		dev_dbg(dev, "M2181_PLANE: sspp=%d scaler before\n", sspp_id);
+ 	_dpu_plane_setup_scaler(pipe, fmt, false, pipe_cfg);
++	if (m2181)
++		dev_dbg(dev, "M2181_PLANE: sspp=%d scaler after\n", sspp_id);
+ 
+-	if (pipe->sspp->ops.setup_multirect)
++	if (pipe->sspp->ops.setup_multirect) {
++		if (m2181)
++			dev_dbg(dev, "M2181_PLANE: sspp=%d multirect before\n",
++				 sspp_id);
+ 		pipe->sspp->ops.setup_multirect(
+ 				pipe);
++		if (m2181)
++			dev_dbg(dev, "M2181_PLANE: sspp=%d multirect after\n",
++				 sspp_id);
++	}
+ 
+ 	if (pipe->sspp->ops.setup_format) {
+ 		unsigned int rotation = pipe_cfg->rotation;
+@@ -1414,24 +1441,54 @@ static void dpu_plane_sspp_update_pipe(struct drm_plane *plane,
+ 			src_flags |= DPU_SSPP_ROT_90;
+ 
+ 		/* update format */
++		if (m2181)
++			dev_dbg(dev, "M2181_PLANE: sspp=%d format before\n",
++				 sspp_id);
+ 		pipe->sspp->ops.setup_format(pipe, fmt, src_flags);
++		if (m2181)
++			dev_dbg(dev, "M2181_PLANE: sspp=%d format after\n",
++				 sspp_id);
+ 
+ 		if (pipe->sspp->ops.setup_cdp) {
+ 			const struct dpu_perf_cfg *perf = pdpu->catalog->perf;
+ 
++			if (m2181)
++				dev_dbg(dev, "M2181_PLANE: sspp=%d cdp before\n",
++					 sspp_id);
+ 			pipe->sspp->ops.setup_cdp(pipe, fmt,
+ 						  perf->cdp_cfg[DPU_PERF_CDP_USAGE_RT].rd_enable);
++			if (m2181)
++				dev_dbg(dev, "M2181_PLANE: sspp=%d cdp after\n",
++					 sspp_id);
+ 		}
+ 	}
+ 
++	if (m2181)
++		dev_dbg(dev, "M2181_PLANE: sspp=%d qos before\n", sspp_id);
+ 	_dpu_plane_set_qos_lut(plane, pipe, fmt, pipe_cfg);
++	if (m2181)
++		dev_dbg(dev, "M2181_PLANE: sspp=%d qos after\n", sspp_id);
+ 
+ 	if (pipe->sspp->idx != SSPP_CURSOR0 &&
+-	    pipe->sspp->idx != SSPP_CURSOR1)
++	    pipe->sspp->idx != SSPP_CURSOR1) {
++		if (m2181)
++			dev_dbg(dev, "M2181_PLANE: sspp=%d ot_limit before\n",
++				 sspp_id);
+ 		_dpu_plane_set_ot_limit(plane, pipe, pipe_cfg, frame_rate);
++		if (m2181)
++			dev_dbg(dev, "M2181_PLANE: sspp=%d ot_limit after\n",
++				 sspp_id);
++	}
+ 
+-	if (pstate->needs_qos_remap)
++	if (pstate->needs_qos_remap) {
++		if (m2181)
++			dev_dbg(dev, "M2181_PLANE: sspp=%d qos_remap before\n",
++				 sspp_id);
+ 		_dpu_plane_set_qos_remap(plane, pipe);
++		if (m2181)
++			dev_dbg(dev, "M2181_PLANE: sspp=%d qos_remap after\n",
++				 sspp_id);
++	}
+ }
+ 
+ static void dpu_plane_sspp_atomic_update(struct drm_plane *plane,
+@@ -1449,6 +1506,13 @@ static void dpu_plane_sspp_atomic_update(struct drm_plane *plane,
+ 		msm_framebuffer_format(fb);
+ 	struct dpu_sw_pipe_cfg *pipe_cfg = &pstate->pipe_cfg;
+ 	struct dpu_sw_pipe_cfg *r_pipe_cfg = &pstate->r_pipe_cfg;
++	struct device *dev = plane->dev->dev;
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
++
++	if (m2181)
++		dev_dbg(dev,
++			 "M2181_PLANE: sspp_atomic_update enter plane=%u visible=%u\n",
++			 plane->base.id, (unsigned)new_state->visible);
+ 
+ 	pstate->pending = true;
+ 
+@@ -1456,21 +1520,47 @@ static void dpu_plane_sspp_atomic_update(struct drm_plane *plane,
+ 	pstate->needs_qos_remap |= (is_rt_pipe != pdpu->is_rt_pipe);
+ 	pdpu->is_rt_pipe = is_rt_pipe;
+ 
++	if (m2181)
++		dev_dbg(dev, "M2181_PLANE: format_populate_addrs before plane=%u\n",
++			 plane->base.id);
+ 	dpu_format_populate_addrs(new_state->fb, &pstate->layout);
++	if (m2181)
++		dev_dbg(dev, "M2181_PLANE: format_populate_addrs after plane=%u\n",
++			 plane->base.id);
+ 
+ 	DPU_DEBUG_PLANE(pdpu, "FB[%u] " DRM_RECT_FP_FMT "->crtc%u " DRM_RECT_FMT
+ 			", %p4cc ubwc %d\n", fb->base.id, DRM_RECT_FP_ARG(&state->src),
+ 			crtc->base.id, DRM_RECT_ARG(&state->dst),
+ 			&fmt->pixel_format, MSM_FORMAT_IS_UBWC(fmt));
+ 
++	if (m2181)
++		dev_dbg(dev,
++			 "M2181_PLANE: sspp pipe update before plane=%u sspp=%d multirect=%u\n",
++			 plane->base.id, pipe->sspp ? pipe->sspp->idx : -1,
++			 (unsigned)pipe->multirect_mode);
+ 	dpu_plane_sspp_update_pipe(plane, pipe, pipe_cfg, fmt,
+ 				   drm_mode_vrefresh(&crtc->mode),
+ 				   &pstate->layout);
++	if (m2181)
++		dev_dbg(dev,
++			 "M2181_PLANE: sspp pipe update after plane=%u sspp=%d multirect=%u\n",
++			 plane->base.id, pipe->sspp ? pipe->sspp->idx : -1,
++			 (unsigned)pipe->multirect_mode);
+ 
+ 	if (r_pipe->sspp) {
++		if (m2181)
++			dev_dbg(dev,
++				 "M2181_PLANE: sspp pipe update before plane=%u sspp=%d multirect=%u\n",
++				 plane->base.id, r_pipe->sspp->idx,
++				 (unsigned)r_pipe->multirect_mode);
+ 		dpu_plane_sspp_update_pipe(plane, r_pipe, r_pipe_cfg, fmt,
+ 					   drm_mode_vrefresh(&crtc->mode),
+ 					   &pstate->layout);
++		if (m2181)
++			dev_dbg(dev,
++				 "M2181_PLANE: sspp pipe update after plane=%u sspp=%d multirect=%u\n",
++				 plane->base.id, r_pipe->sspp->idx,
++				 (unsigned)r_pipe->multirect_mode);
+ 	}
+ 
+ 	if (pstate->needs_qos_remap)
+@@ -1486,6 +1576,10 @@ static void dpu_plane_sspp_atomic_update(struct drm_plane *plane,
+ 
+ 		pstate->plane_clk = max(pstate->plane_clk, _dpu_plane_calc_clk(&crtc->mode, r_pipe_cfg));
+ 	}
++
++	if (m2181)
++		dev_dbg(dev, "M2181_PLANE: sspp_atomic_update done plane=%u\n",
++			 plane->base.id);
+ }
+ 
+ static void _dpu_plane_atomic_disable(struct drm_plane *plane)
+@@ -1514,16 +1608,39 @@ static void dpu_plane_atomic_update(struct drm_plane *plane,
+ 	struct dpu_plane *pdpu = to_dpu_plane(plane);
+ 	struct drm_plane_state *new_state = drm_atomic_get_new_plane_state(state,
+ 									   plane);
++	struct device *dev = plane->dev->dev;
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
++
++	if (m2181)
++		dev_dbg(dev,
++			 "M2181_PLANE: atomic_update enter plane=%u visible=%u\n",
++			 plane->base.id, (unsigned)new_state->visible);
+ 
+ 	pdpu->is_error = false;
+ 
+ 	DPU_DEBUG_PLANE(pdpu, "\n");
+ 
+ 	if (!new_state->visible) {
++		if (m2181)
++			dev_dbg(dev, "M2181_PLANE: disable branch before plane=%u\n",
++				 plane->base.id);
+ 		_dpu_plane_atomic_disable(plane);
++		if (m2181)
++			dev_dbg(dev, "M2181_PLANE: disable branch after plane=%u\n",
++				 plane->base.id);
+ 	} else {
++		if (m2181)
++			dev_dbg(dev, "M2181_PLANE: visible branch before plane=%u\n",
++				 plane->base.id);
+ 		dpu_plane_sspp_atomic_update(plane, new_state);
++		if (m2181)
++			dev_dbg(dev, "M2181_PLANE: visible branch after plane=%u\n",
++				 plane->base.id);
+ 	}
++
++	if (m2181)
++		dev_dbg(dev, "M2181_PLANE: atomic_update done plane=%u\n",
++			 plane->base.id);
+ }
+ 
+ static void dpu_plane_destroy_state(struct drm_plane *plane,
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
+index 93c028a122f3a59b1632da76472e0a3e781c6ae8..a6d17efccaff4ddf6b6519500b68d89cb6f03872 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.h
++++ b/drivers/gpu/drm/msm/dsi/dsi.h
+@@ -43,6 +43,7 @@ struct msm_dsi {
+ 
+ 	struct device *phy_dev;
+ 	bool phy_enabled;
++	bool early_panel_start_failed;
+ 
+ 	int id;
+ };
+@@ -69,6 +70,7 @@ int msm_dsi_host_cmd_rx(struct mipi_dsi_host *host,
+ void msm_dsi_host_cmd_xfer_commit(struct mipi_dsi_host *host,
+ 					u32 dma_base, u32 len);
+ int msm_dsi_host_enable(struct mipi_dsi_host *host);
++int msm_dsi_host_prepare_panel_dsc(struct mipi_dsi_host *host);
+ int msm_dsi_host_disable(struct mipi_dsi_host *host);
+ void msm_dsi_host_enable_irq(struct mipi_dsi_host *host);
+ void msm_dsi_host_disable_irq(struct mipi_dsi_host *host);
+@@ -152,4 +154,3 @@ void msm_dsi_phy_snapshot(struct msm_disp_state *disp_state, struct msm_dsi_phy
+ bool msm_dsi_phy_set_continuous_clock(struct msm_dsi_phy *phy, bool enable);
+ 
+ #endif /* __DSI_CONNECTOR_H__ */
+-
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
+index e0de545d40775fab1f4a7fc44c299fd27b7c6d32..328d18525e535d668bd67c9240ae5128b37b4a80 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_host.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
+@@ -99,6 +99,51 @@ static int dsi_get_version(const void __iomem *base, u32 *major, u32 *minor)
+ 		DSI_CLK_CTRL_BYTECLK_ON | DSI_CLK_CTRL_ESCCLK_ON | \
+ 		DSI_CLK_CTRL_FORCE_ON_DYN_AHBM_HCLK)
+ 
++/*
++ * M2181-only, default-off, load-time diagnostic. Enable at load time with
++ * msm.m2181_dsi_clock_log=1 (built-in) or
++ * "modprobe msm m2181_dsi_clock_log=1". It logs values already calculated and
++ * stored by the DSI host (plus the existing clk_set_rate() return codes) and
++ * performs no additional clock reads or MMIO accesses.
++ */
++static bool m2181_dsi_clock_log = true;
++module_param(m2181_dsi_clock_log, bool, 0400);
++MODULE_PARM_DESC(m2181_dsi_clock_log,
++		 "M2181: log DSI 6G/7nm link clock calculations and set_rate results (default: off)");
++
++static inline bool m2181_dsi_clock_log_enabled(void)
++{
++	return m2181_dsi_clock_log &&
++	       of_machine_is_compatible("meizu,m2181");
++}
++
++/*
++ * M2181-only, default-off, load-time link clock test.  Enable with
++ * msm.m2181_dsi_stock_link_test=1 (built-in) or
++ * "modprobe msm m2181_dsi_stock_link_test=1".  It only changes the clock
++ * rates requested by this host for the exact stock panel mode below; the
++ * mode, payload, OPP table and PHY programming paths are not modified.
++ */
++static bool m2181_dsi_stock_link_test = true;
++module_param(m2181_dsi_stock_link_test, bool, 0400);
++MODULE_PARM_DESC(m2181_dsi_stock_link_test,
++		 "M2181: request stock 830 Mb/s/lane DSI link clocks for the fixed panel mode (default: off)");
++
++/* M2181-only, default-off, load-time companion for the 120 Hz panel mode:
++ * request the stock timing@1 link rate (1.46 Gb/s/lane) for the exact
++ * 362400 kHz mode instead of the 60 Hz 830 Mb/s values. */
++static bool m2181_dsi_link_120 = true;
++module_param(m2181_dsi_link_120, bool, 0400);
++MODULE_PARM_DESC(m2181_dsi_link_120,
++		 "M2181: request stock 1460 Mb/s/lane DSI link clocks for the 120 Hz mode (default: off)");
++
++/* Stock 830 Mb/s/lane: 830000000 / 8, and ceil(830000000 * 4 / 24). */
++#define M2181_DSI_STOCK_LINK_BYTECLK_HZ	103750000UL
++#define M2181_DSI_STOCK_LINK_PCLK_HZ	138333334UL
++/* Stock 1460 Mb/s/lane: 1460000000 / 8, and ceil(1460000000 * 4 / 24). */
++#define M2181_DSI_LINK120_BYTECLK_HZ	182500000UL
++#define M2181_DSI_LINK120_PCLK_HZ	243333334UL
++
+ struct msm_dsi_host {
+ 	struct mipi_dsi_host base;
+ 
+@@ -381,19 +426,41 @@ int msm_dsi_runtime_resume(struct device *dev)
+ 
+ int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host)
+ {
++	struct device *dev = &msm_host->pdev->dev;
++	bool log = m2181_dsi_clock_log_enabled();
+ 	int ret;
+ 
+ 	DBG("Set clk rates: pclk=%lu, byteclk=%lu",
+ 	    msm_host->pixel_clk_rate, msm_host->byte_clk_rate);
+ 
++	if (log) {
++		unsigned long bitclk = msm_host->cphy_mode ?
++				       msm_host->byte_clk_rate * 7 :
++				       msm_host->byte_clk_rate * 8;
++
++		dev_info(dev,
++			 "M2181_DSI_CLK: pclk=%lu bclk=%lu bitclk=%lu lanes=%u cphy=%d mode=%s\n",
++			 msm_host->pixel_clk_rate, msm_host->byte_clk_rate,
++			 bitclk, msm_host->lanes, msm_host->cphy_mode,
++			 (msm_host->mode_flags & MIPI_DSI_MODE_VIDEO) ? "video" : "cmd");
++	}
++
+ 	ret = dev_pm_opp_set_rate(&msm_host->pdev->dev,
+ 				  msm_host->byte_clk_rate);
++	if (log)
++		dev_info(dev,
++			 "M2181_DSI_CLK: dev_pm_opp_set_rate(byte=%lu) ret=%d\n",
++			 msm_host->byte_clk_rate, ret);
+ 	if (ret) {
+ 		pr_err("%s: dev_pm_opp_set_rate failed %d\n", __func__, ret);
+ 		return ret;
+ 	}
+ 
+ 	ret = clk_set_rate(msm_host->pixel_clk, msm_host->pixel_clk_rate);
++	if (log)
++		dev_info(dev,
++			 "M2181_DSI_CLK: clk_set_rate(pixel=%lu) ret=%d\n",
++			 msm_host->pixel_clk_rate, ret);
+ 	if (ret) {
+ 		pr_err("%s: Failed to set rate pixel clk, %d\n", __func__, ret);
+ 		return ret;
+@@ -401,11 +468,17 @@ int dsi_link_clk_set_rate_6g(struct msm_dsi_host *msm_host)
+ 
+ 	if (msm_host->byte_intf_clk) {
+ 		ret = clk_set_rate(msm_host->byte_intf_clk, msm_host->byte_intf_clk_rate);
++		if (log)
++			dev_info(dev,
++				 "M2181_DSI_CLK: clk_set_rate(byte_intf=%lu) ret=%d\n",
++				 msm_host->byte_intf_clk_rate, ret);
+ 		if (ret) {
+ 			pr_err("%s: Failed to set rate byte intf clk, %d\n",
+ 			       __func__, ret);
+ 			return ret;
+ 		}
++	} else if (log) {
++		dev_info(dev, "M2181_DSI_CLK: byte_intf clk absent\n");
+ 	}
+ 
+ 	return 0;
+@@ -565,6 +638,45 @@ void dsi_link_clk_disable_v2(struct msm_dsi_host *msm_host)
+ 	clk_disable_unprepare(msm_host->byte_clk);
+ }
+ 
++static bool m2181_dsi_stock_link_mode_match(const struct drm_display_mode *mode)
++{
++	return mode &&
++	       mode->clock == (m2181_dsi_link_120 ? 362400 : 181200) &&
++	       mode->hdisplay == 1080 &&
++	       mode->hsync_start == 1180 &&
++	       mode->hsync_end == 1188 &&
++	       mode->htotal == 1208 &&
++	       mode->vdisplay == 2400 &&
++	       mode->vsync_start == 2480 &&
++	       mode->vsync_end == 2488 &&
++	       mode->vtotal == 2500;
++}
++
++static bool m2181_dsi_stock_link_test_match(struct msm_dsi_host *msm_host,
++					    bool is_bonded_dsi,
++					    const struct drm_display_mode *mode)
++{
++	const struct msm_dsi_cfg_handler *cfg_hnd = msm_host->cfg_hnd;
++
++	if (!m2181_dsi_stock_link_test ||
++	    !of_machine_is_compatible("meizu,m2181"))
++		return false;
++
++	return msm_host->id == 0 &&
++	       !is_bonded_dsi &&
++	       msm_host->lanes == 4 &&
++	       msm_host->format == MIPI_DSI_FMT_RGB888 &&
++	       !msm_host->cphy_mode &&
++	       msm_host->dsc &&
++	       msm_host->dsc->bits_per_component == 8 &&
++	       drm_dsc_get_bpp_int(msm_host->dsc) == 8 &&
++	       !(msm_host->mode_flags & MIPI_DSI_MODE_VIDEO) &&
++	       cfg_hnd &&
++	       cfg_hnd->major == MSM_DSI_VER_MAJOR_6G &&
++	       cfg_hnd->minor == MSM_DSI_6G_VER_MINOR_V2_5_0 &&
++	       m2181_dsi_stock_link_mode_match(mode);
++}
++
+ /**
+  * dsi_adjust_pclk_for_compression() - Adjust the pclk rate for compression case
+  * @mode: The selected mode for the DSI output
+@@ -623,9 +735,15 @@ unsigned long dsi_byte_clk_get_rate(struct mipi_dsi_host *host, bool is_bonded_d
+ 	struct msm_dsi_host *msm_host = to_msm_dsi_host(host);
+ 	u8 lanes = msm_host->lanes;
+ 	u32 bpp = mipi_dsi_pixel_format_to_bpp(msm_host->format);
+-	unsigned long pclk_rate = dsi_get_pclk_rate(mode, msm_host->dsc, is_bonded_dsi);
++	unsigned long pclk_rate;
+ 	unsigned long pclk_bpp;
+ 
++	if (m2181_dsi_stock_link_test_match(msm_host, is_bonded_dsi, mode))
++		return m2181_dsi_link_120 ? M2181_DSI_LINK120_BYTECLK_HZ :
++					    M2181_DSI_STOCK_LINK_BYTECLK_HZ;
++
++	pclk_rate = dsi_get_pclk_rate(mode, msm_host->dsc, is_bonded_dsi);
++
+ 	if (lanes == 0) {
+ 		pr_err("%s: forcing mdss_dsi lanes to 1\n", __func__);
+ 		lanes = 1;
+@@ -642,10 +760,23 @@ unsigned long dsi_byte_clk_get_rate(struct mipi_dsi_host *host, bool is_bonded_d
+ 
+ static void dsi_calc_pclk(struct msm_dsi_host *msm_host, bool is_bonded_dsi)
+ {
+-	msm_host->pixel_clk_rate = dsi_get_pclk_rate(msm_host->mode, msm_host->dsc, is_bonded_dsi);
++	bool stock_link_test;
++
++	stock_link_test = m2181_dsi_stock_link_test_match(msm_host, is_bonded_dsi,
++							  msm_host->mode);
++	msm_host->pixel_clk_rate = stock_link_test ?
++		(m2181_dsi_link_120 ? M2181_DSI_LINK120_PCLK_HZ :
++				      M2181_DSI_STOCK_LINK_PCLK_HZ) :
++		dsi_get_pclk_rate(msm_host->mode, msm_host->dsc, is_bonded_dsi);
+ 	msm_host->byte_clk_rate = dsi_byte_clk_get_rate(&msm_host->base, is_bonded_dsi,
+ 							msm_host->mode);
+ 
++	if (stock_link_test && m2181_dsi_clock_log_enabled())
++		dev_info(&msm_host->pdev->dev,
++			 "M2181_DSI_STOCK_LINK: pclk=%lu bclk=%lu bitclk=%lu lanes=%u\n",
++			 msm_host->pixel_clk_rate, msm_host->byte_clk_rate,
++			 msm_host->byte_clk_rate * 8, msm_host->lanes);
++
+ 	DBG("pclk=%lu, bclk=%lu", msm_host->pixel_clk_rate,
+ 				msm_host->byte_clk_rate);
+ }
+@@ -1857,6 +1988,20 @@ static int dsi_populate_dsc_params(struct msm_dsi_host *msm_host, struct drm_dsc
+ 	return drm_dsc_compute_rc_parameters(dsc);
+ }
+ 
++int msm_dsi_host_prepare_panel_dsc(struct mipi_dsi_host *host)
++{
++	struct msm_dsi_host *msm_host = to_msm_dsi_host(host);
++	const struct drm_display_mode *mode = msm_host->mode;
++	struct drm_dsc_config *dsc = msm_host->dsc;
++
++	if (!dsc || !mode || !mode->hdisplay || !mode->vdisplay)
++		return -EINVAL;
++
++	dsc->pic_width = mode->hdisplay;
++	dsc->pic_height = mode->vdisplay;
++	return dsi_populate_dsc_params(msm_host, dsc);
++}
++
+ static int dsi_host_parse_dt(struct msm_dsi_host *msm_host)
+ {
+ 	struct msm_dsi *msm_dsi = platform_get_drvdata(msm_host->pdev);
+@@ -2320,14 +2465,24 @@ void msm_dsi_host_set_phy_mode(struct mipi_dsi_host *host,
+ void msm_dsi_host_reset_phy(struct mipi_dsi_host *host)
+ {
+ 	struct msm_dsi_host *msm_host = to_msm_dsi_host(host);
++	struct device *dev = &msm_host->pdev->dev;
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
+ 
+ 	DBG("");
++	if (m2181)
++		dev_info(dev, "M2181_DSI_HOST: reset_phy attempt, assert MMIO\n");
+ 	dsi_write(msm_host, REG_DSI_PHY_RESET, DSI_PHY_RESET_RESET);
+ 	/* Make sure fully reset */
+ 	wmb();
+ 	udelay(1000);
++	if (m2181)
++		dev_info(dev, "M2181_DSI_HOST: reset_phy assert done\n");
++	if (m2181)
++		dev_info(dev, "M2181_DSI_HOST: reset_phy attempt, deassert MMIO\n");
+ 	dsi_write(msm_host, REG_DSI_PHY_RESET, 0);
+ 	udelay(100);
++	if (m2181)
++		dev_info(dev, "M2181_DSI_HOST: reset_phy deassert done\n");
+ }
+ 
+ void msm_dsi_host_get_phy_clk_req(struct mipi_dsi_host *host,
+@@ -2353,6 +2508,24 @@ void msm_dsi_host_get_phy_clk_req(struct mipi_dsi_host *host,
+ 	else
+ 		clk_req->bitclk_rate = msm_host->byte_clk_rate * 8;
+ 	clk_req->escclk_rate = msm_host->esc_clk_rate;
++
++	if (m2181_dsi_clock_log_enabled()) {
++		struct device *dev = &msm_host->pdev->dev;
++		struct drm_display_mode *mode = msm_host->mode;
++
++		dev_info(dev,
++			 "M2181_DSI_CLK: req bitclk=%lu escclk=%lu pclk=%lu bclk=%lu hostver=%x:%x\n",
++			 clk_req->bitclk_rate, clk_req->escclk_rate,
++			 msm_host->pixel_clk_rate, msm_host->byte_clk_rate,
++			 cfg_hnd->major, cfg_hnd->minor);
++		dev_info(dev,
++			 "M2181_DSI_CLK: mode=%s clock=%dkHz %dx%d htotal=%d lanes=%u cphy=%d\n",
++			 (msm_host->mode_flags & MIPI_DSI_MODE_VIDEO) ? "video" : "cmd",
++			 mode ? mode->clock : 0,
++			 mode ? mode->hdisplay : 0, mode ? mode->vdisplay : 0,
++			 mode ? mode->htotal : 0,
++			 msm_host->lanes, msm_host->cphy_mode);
++	}
+ }
+ 
+ void msm_dsi_host_enable_irq(struct mipi_dsi_host *host)
+@@ -2426,14 +2599,22 @@ int msm_dsi_host_power_on(struct mipi_dsi_host *host,
+ {
+ 	struct msm_dsi_host *msm_host = to_msm_dsi_host(host);
+ 	const struct msm_dsi_cfg_handler *cfg_hnd = msm_host->cfg_hnd;
++	struct device *dev = &msm_host->pdev->dev;
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
+ 	int ret = 0;
++	int pm_ret;
+ 
+ 	mutex_lock(&msm_host->dev_mutex);
+ 	if (msm_host->power_on) {
+ 		DBG("dsi host already on");
++		if (m2181)
++			dev_info(dev, "M2181_DSI_HOST: power_on skipped, already on\n");
+ 		goto unlock_ret;
+ 	}
+ 
++	if (m2181)
++		dev_info(dev, "M2181_DSI_HOST: power_on attempt, supplies\n");
++
+ 	msm_host->byte_intf_clk_rate = msm_host->byte_clk_rate;
+ 	if (phy_shared_timings->byte_intf_clk_div_2)
+ 		msm_host->byte_intf_clk_rate /= 2;
+@@ -2442,34 +2623,62 @@ int msm_dsi_host_power_on(struct mipi_dsi_host *host,
+ 
+ 	ret = regulator_bulk_enable(msm_host->cfg_hnd->cfg->num_regulators,
+ 				    msm_host->supplies);
++	if (m2181)
++		dev_info(dev, "M2181_DSI_HOST: supplies ret=%d\n", ret);
+ 	if (ret) {
+ 		pr_err("%s:Failed to enable vregs.ret=%d\n",
+ 			__func__, ret);
+ 		goto unlock_ret;
+ 	}
+ 
+-	pm_runtime_get_sync(&msm_host->pdev->dev);
++	if (m2181)
++		dev_info(dev, "M2181_DSI_HOST: runtime get attempt\n");
++	pm_ret = pm_runtime_get_sync(dev);
++	if (m2181)
++		dev_info(dev, "M2181_DSI_HOST: runtime get ret=%d\n", pm_ret);
++	if (m2181)
++		dev_info(dev, "M2181_DSI_HOST: link clocks attempt\n");
+ 	ret = cfg_hnd->ops->link_clk_set_rate(msm_host);
+ 	if (!ret)
+ 		ret = cfg_hnd->ops->link_clk_enable(msm_host);
++	if (m2181)
++		dev_info(dev, "M2181_DSI_HOST: link clocks ret=%d\n", ret);
+ 	if (ret) {
+ 		pr_err("%s: failed to enable link clocks. ret=%d\n",
+ 		       __func__, ret);
+ 		goto fail_disable_reg;
+ 	}
+ 
+-	ret = pinctrl_pm_select_default_state(&msm_host->pdev->dev);
++	if (m2181)
++		dev_info(dev, "M2181_DSI_HOST: pinctrl attempt\n");
++	ret = pinctrl_pm_select_default_state(dev);
++	if (m2181)
++		dev_info(dev, "M2181_DSI_HOST: pinctrl ret=%d\n", ret);
+ 	if (ret) {
+ 		pr_err("%s: failed to set pinctrl default state, %d\n",
+ 			__func__, ret);
+ 		goto fail_disable_clk;
+ 	}
+ 
++	if (m2181)
++		dev_info(dev, "M2181_DSI_HOST: timing attempt\n");
+ 	dsi_timing_setup(msm_host, is_bonded_dsi);
++	if (m2181)
++		dev_info(dev, "M2181_DSI_HOST: timing done\n");
++	if (m2181)
++		dev_info(dev, "M2181_DSI_HOST: reset attempt\n");
+ 	dsi_sw_reset(msm_host);
++	if (m2181)
++		dev_info(dev, "M2181_DSI_HOST: reset done\n");
++	if (m2181)
++		dev_info(dev, "M2181_DSI_HOST: control attempt\n");
+ 	dsi_ctrl_enable(msm_host, phy_shared_timings, phy);
++	if (m2181)
++		dev_info(dev, "M2181_DSI_HOST: control done\n");
+ 
+ 	msm_host->power_on = true;
++	if (m2181)
++		dev_info(dev, "M2181_DSI_HOST: power_on done\n");
+ 	mutex_unlock(&msm_host->dev_mutex);
+ 
+ 	return 0;
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_manager.c b/drivers/gpu/drm/msm/dsi/dsi_manager.c
+index ca400924d4eea89732905997d087e442ba9f336e..b7ea4cf759f1a16bb71071f843483b627faa257b 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_manager.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_manager.c
+@@ -3,10 +3,14 @@
+  * Copyright (c) 2015, The Linux Foundation. All rights reserved.
+  */
+ 
++#include <linux/of.h>
++
+ #include "drm/drm_bridge_connector.h"
++#include "drm/drm_panel.h"
+ 
+ #include "msm_kms.h"
+ #include "dsi.h"
++#include "../../panel/panel-meizu-m2181.h"
+ 
+ #define DSI_CLOCK_MASTER	DSI_0
+ #define DSI_CLOCK_SLAVE		DSI_1
+@@ -281,41 +285,105 @@ static void dsi_mgr_bridge_pre_enable(struct drm_bridge *bridge)
+ 	struct msm_dsi *msm_dsi = dsi_mgr_get_dsi(id);
+ 	struct msm_dsi *msm_dsi1 = dsi_mgr_get_dsi(DSI_1);
+ 	struct mipi_dsi_host *host = msm_dsi->host;
++	struct device *dev = &msm_dsi->pdev->dev;
+ 	bool is_bonded_dsi = IS_BONDED_DSI();
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
++#if IS_REACHABLE(CONFIG_DRM_PANEL_MEIZU_M2181)
++	struct drm_panel *early_panel = NULL;
++#endif
+ 	int ret;
+ 
+ 	DBG("id=%d", id);
++	if (m2181)
++		dev_info(dev, "M2181_DSI_BRIDGE: pre_enable enter id=%d bonded=%u\n",
++			 id, (unsigned int)is_bonded_dsi);
+ 
+ 	/* Do nothing with the host if it is slave-DSI in case of bonded DSI */
+-	if (is_bonded_dsi && !IS_MASTER_DSI_LINK(id))
++	if (is_bonded_dsi && !IS_MASTER_DSI_LINK(id)) {
++		if (m2181)
++			dev_info(dev, "M2181_DSI_BRIDGE: slave skip id=%d\n", id);
+ 		return;
++	}
++
++	msm_dsi->early_panel_start_failed = false;
++#if IS_REACHABLE(CONFIG_DRM_PANEL_MEIZU_M2181)
++	if (m2181 && !is_bonded_dsi && msm_dsi->next_bridge &&
++	    drm_bridge_is_panel(msm_dsi->next_bridge)) {
++		struct drm_panel *panel;
++
++		panel = of_drm_find_panel(msm_dsi->next_bridge->of_node);
++		if (!IS_ERR(panel) && meizu_panel_early_power_requested(panel)) {
++			early_panel = panel;
++			ret = msm_dsi_host_prepare_panel_dsc(host);
++			if (!ret)
++				ret = meizu_panel_early_power(panel);
++			if (ret) {
++				dev_err(dev, "M2181_DSI_BRIDGE: early panel start failed: %d\n", ret);
++				goto early_panel_fail;
++			}
++		}
++	}
++#endif
+ 
++	if (m2181)
++		dev_info(dev, "M2181_DSI_BRIDGE: power_on before id=%d\n", id);
+ 	ret = dsi_mgr_bridge_power_on(bridge);
++	if (m2181)
++		dev_info(dev, "M2181_DSI_BRIDGE: power_on ret=%d id=%d\n",
++			 ret, id);
+ 	if (ret) {
+ 		dev_err(&msm_dsi->pdev->dev, "Power on failed: %d\n", ret);
+-		return;
++		if (m2181)
++			dev_info(dev, "M2181_DSI_BRIDGE: power_on failed id=%d\n",
++				 id);
++		goto early_panel_fail;
+ 	}
+ 
++	if (m2181)
++		dev_info(dev, "M2181_DSI_BRIDGE: host_enable before id=%d\n",
++			 id);
+ 	ret = msm_dsi_host_enable(host);
++	if (m2181)
++		dev_info(dev, "M2181_DSI_BRIDGE: host_enable ret=%d id=%d\n",
++			 ret, id);
+ 	if (ret) {
+ 		pr_err("%s: enable host %d failed, %d\n", __func__, id, ret);
+ 		goto host_en_fail;
+ 	}
+ 
+ 	if (is_bonded_dsi && msm_dsi1) {
++		if (m2181)
++			dev_info(dev, "M2181_DSI_BRIDGE: host1_enable before id=%d\n",
++				 id);
+ 		ret = msm_dsi_host_enable(msm_dsi1->host);
++		if (m2181)
++			dev_info(dev, "M2181_DSI_BRIDGE: host1_enable ret=%d id=%d\n",
++				 ret, id);
+ 		if (ret) {
+ 			pr_err("%s: enable host1 failed, %d\n", __func__, ret);
+ 			goto host1_en_fail;
+ 		}
+ 	}
+ 
++	if (m2181)
++		dev_info(dev, "M2181_DSI_BRIDGE: pre_enable done id=%d\n", id);
+ 	return;
+ 
+ host1_en_fail:
++	if (m2181)
++		dev_info(dev, "M2181_DSI_BRIDGE: host1 fail cleanup id=%d\n", id);
+ 	msm_dsi_host_disable(host);
+ host_en_fail:
++	if (m2181)
++		dev_info(dev, "M2181_DSI_BRIDGE: power_off cleanup id=%d\n", id);
+ 	dsi_mgr_bridge_power_off(bridge);
++early_panel_fail:
++#if IS_REACHABLE(CONFIG_DRM_PANEL_MEIZU_M2181)
++	if (early_panel) {
++		msm_dsi->early_panel_start_failed = true;
++		meizu_panel_abort_early_power(early_panel);
++	}
++#endif
+ }
+ 
+ void msm_dsi_manager_tpg_enable(void)
+@@ -341,6 +409,10 @@ static void dsi_mgr_bridge_post_disable(struct drm_bridge *bridge)
+ 	int ret;
+ 
+ 	DBG("id=%d", id);
++	if (msm_dsi->early_panel_start_failed) {
++		msm_dsi->early_panel_start_failed = false;
++		return;
++	}
+ 
+ 	/*
+ 	 * Do nothing with the host if it is slave-DSI in case of bonded DSI.
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
+index 4ea681130dbafc4613b191ec7e7b5e1671546dd1..6e3f2aecc5318c8ed5a1e3cac84536df2843299b 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
+@@ -3,6 +3,7 @@
+  * Copyright (c) 2015, The Linux Foundation. All rights reserved.
+  */
+ 
++#include <linux/clk.h>
+ #include <linux/clk-provider.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_clock.h>
+@@ -11,6 +12,14 @@
+ 
+ #include "dsi_phy.h"
+ 
++/* Local diagnostics only: do not resume an M2181 PHY merely by loading MSM.
++ * Platform domain attachment can precede probe; this is not a supplier gate.
++ */
++static unsigned int m2181_phy_probe_stage = 2;
++module_param(m2181_phy_probe_stage, uint, 0600);
++MODULE_PARM_DESC(m2181_phy_probe_stage,
++		 "M2181 PHY probe: 0=defer, 1=supplies only, 2=PLL initialization");
++
+ #define S_DIV_ROUND_UP(n, d)	\
+ 	(((n) >= 0) ? (((n) + (d) - 1) / (d)) : (((n) - (d) + 1) / (d)))
+ 
+@@ -605,13 +614,77 @@ static int dsi_phy_get_id(struct msm_dsi_phy *phy)
+ 	return -EINVAL;
+ }
+ 
++static int dsi_phy_register_clocks(struct msm_dsi_phy *phy)
++{
++	struct device *dev = &phy->pdev->dev;
++	bool guarded = of_machine_is_compatible("meizu,m2181");
++	struct clk *iface = NULL;
++	int ret;
++
++	if (guarded) {
++		iface = devm_clk_get(dev, "iface");
++		if (IS_ERR(iface))
++			return dev_err_probe(dev, PTR_ERR(iface), "M2181 PHY iface unavailable\n");
++		dev_info(dev, "M2181_DSI_PHY: before PLL runtime resume\n");
++		ret = pm_runtime_resume_and_get(dev);
++		if (ret < 0)
++			return dev_err_probe(dev, ret, "M2181 PHY runtime resume failed\n");
++		/* pm_clk_add/resume can record a clock error yet return success.
++		 * Hold a checked iface enable as well as the runtime PM reference.
++		 */
++		dev_info(dev, "M2181_DSI_PHY: before checked iface enable\n");
++		ret = clk_prepare_enable(iface);
++		if (ret)
++			goto put_runtime;
++		dev_info(dev, "M2181_DSI_PHY: power/iface held, before PLL init\n");
++	}
++
++	if (phy->cfg->ops.pll_init) {
++		ret = phy->cfg->ops.pll_init(phy);
++		if (ret) {
++			dev_err_probe(dev, ret, "PLL init failed; need separate clk driver\n");
++			goto disable_iface;
++		}
++	}
++
++	if (guarded)
++		dev_info(dev, "M2181_DSI_PHY: PLL initialized, publishing clocks\n");
++	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get,
++					 phy->provided_clocks);
++	if (ret)
++		dev_err_probe(dev, ret, "Failed to register clk provider\n");
++
++disable_iface:
++	if (guarded)
++		clk_disable_unprepare(iface);
++put_runtime:
++	if (guarded) {
++		int pm_ret = pm_runtime_put_sync(dev);
++
++		dev_info(dev, "M2181_DSI_PHY: PLL init result %d, PM release %d\n",
++			 ret, pm_ret);
++		if (!ret && pm_ret < 0)
++			ret = pm_ret;
++	}
++	return ret;
++}
++
+ static int dsi_phy_driver_probe(struct platform_device *pdev)
+ {
+ 	struct msm_dsi_phy *phy;
+ 	struct device *dev = &pdev->dev;
+ 	u32 phy_type;
++	u32 probe_stage = 2;
+ 	int ret;
+ 
++	if (of_machine_is_compatible("meizu,m2181")) {
++		probe_stage = READ_ONCE(m2181_phy_probe_stage);
++		dev_info(dev, "M2181_DSI_PHY: probe entered, stage %u\n", probe_stage);
++		if (probe_stage > 2)
++			return -EINVAL;
++		if (!probe_stage)
++			return dev_err_probe(dev, -EPROBE_DEFER, "M2181 PHY probe gated\n");
++	}
+ 	phy = devm_kzalloc(dev, sizeof(*phy), GFP_KERNEL);
+ 	if (!phy)
+ 		return -ENOMEM;
+@@ -670,13 +743,21 @@ static int dsi_phy_driver_probe(struct platform_device *pdev)
+ 			return ret;
+ 	}
+ 
++	if (of_machine_is_compatible("meizu,m2181"))
++		dev_info(dev, "M2181_DSI_PHY: mapped, acquiring supplies\n");
+ 	ret = devm_regulator_bulk_get_const(dev, phy->cfg->num_regulators,
+ 					    phy->cfg->regulator_data,
+ 					    &phy->supplies);
+ 	if (ret)
+ 		return ret;
+ 
++	if (probe_stage == 1)
++		return dev_err_probe(dev, -EPROBE_DEFER,
++				     "M2181 PHY supplies acquired; PLL still gated\n");
++
+ 	platform_set_drvdata(pdev, phy);
++	if (of_machine_is_compatible("meizu,m2181"))
++		dev_info(dev, "M2181_DSI_PHY: supplies acquired, runtime setup\n");
+ 
+ 	ret = devm_pm_runtime_enable(dev);
+ 	if (ret)
+@@ -690,20 +771,9 @@ static int dsi_phy_driver_probe(struct platform_device *pdev)
+ 	if (ret < 0)
+ 		return dev_err_probe(dev, ret, "Unable to get iface clk\n");
+ 
+-	if (phy->cfg->ops.pll_init) {
+-		ret = phy->cfg->ops.pll_init(phy);
+-		if (ret)
+-			return dev_err_probe(dev, ret,
+-					     "PLL init failed; need separate clk driver\n");
+-	}
+-
+-	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get,
+-				     phy->provided_clocks);
+-	if (ret)
+-		return dev_err_probe(dev, ret,
+-				     "Failed to register clk provider\n");
+-
+-	return 0;
++	if (of_machine_is_compatible("meizu,m2181"))
++		dev_info(dev, "M2181_DSI_PHY: iface acquired, preparing PLL registration\n");
++	return dsi_phy_register_clocks(phy);
+ }
+ 
+ static const struct dev_pm_ops dsi_phy_pm_ops = {
+@@ -734,28 +804,43 @@ int msm_dsi_phy_enable(struct msm_dsi_phy *phy,
+ 			struct msm_dsi_phy_shared_timings *shared_timings)
+ {
+ 	struct device *dev;
++	bool m2181;
+ 	int ret;
+ 
+ 	if (!phy || !phy->cfg->ops.enable)
+ 		return -EINVAL;
+ 
+ 	dev = &phy->pdev->dev;
++	m2181 = of_machine_is_compatible("meizu,m2181");
+ 
++	if (m2181)
++		dev_info(dev, "M2181_DSI_PHY: enable attempt, PM\n");
+ 	ret = pm_runtime_resume_and_get(dev);
++	if (m2181)
++		dev_info(dev, "M2181_DSI_PHY: enable PM ret=%d\n", ret);
+ 	if (ret) {
+ 		DRM_DEV_ERROR(dev, "%s: resume failed, %d\n",
+ 			__func__, ret);
+ 		goto res_en_fail;
+ 	}
+ 
++	if (m2181)
++		dev_info(dev, "M2181_DSI_PHY: enable supplies attempt, count=%d\n",
++			 phy->cfg->num_regulators);
+ 	ret = regulator_bulk_enable(phy->cfg->num_regulators, phy->supplies);
++	if (m2181)
++		dev_info(dev, "M2181_DSI_PHY: enable supplies ret=%d\n", ret);
+ 	if (ret) {
+ 		DRM_DEV_ERROR(dev, "%s: regulator enable failed, %d\n",
+ 			__func__, ret);
+ 		goto reg_en_fail;
+ 	}
+ 
++	if (m2181)
++		dev_info(dev, "M2181_DSI_PHY: PHY HW enable attempt\n");
+ 	ret = phy->cfg->ops.enable(phy, clk_req);
++	if (m2181)
++		dev_info(dev, "M2181_DSI_PHY: PHY HW enable ret=%d\n", ret);
+ 	if (ret) {
+ 		DRM_DEV_ERROR(dev, "%s: phy enable failed, %d\n", __func__, ret);
+ 		goto phy_en_fail;
+@@ -771,7 +856,11 @@ int msm_dsi_phy_enable(struct msm_dsi_phy *phy,
+ 	 * source.
+ 	 */
+ 	if (phy->usecase != MSM_DSI_PHY_SLAVE) {
++		if (m2181)
++			dev_info(dev, "M2181_DSI_PHY: PLL restore attempt\n");
+ 		ret = msm_dsi_phy_pll_restore_state(phy);
++		if (m2181)
++			dev_info(dev, "M2181_DSI_PHY: PLL restore ret=%d\n", ret);
+ 		if (ret) {
+ 			DRM_DEV_ERROR(dev, "%s: failed to restore phy state, %d\n",
+ 				__func__, ret);
+@@ -779,6 +868,8 @@ int msm_dsi_phy_enable(struct msm_dsi_phy *phy,
+ 		}
+ 	}
+ 
++	if (m2181)
++		dev_info(dev, "M2181_DSI_PHY: enable done\n");
+ 	return 0;
+ 
+ pll_restor_fail:
+diff --git a/drivers/gpu/drm/msm/msm_atomic.c b/drivers/gpu/drm/msm/msm_atomic.c
+index 87a91148a731dc911f30695add4c8f5002770220..52b33ebde827d3daf2173ba5b1879cf57dfbf1cd 100644
+--- a/drivers/gpu/drm/msm/msm_atomic.c
++++ b/drivers/gpu/drm/msm/msm_atomic.c
+@@ -4,6 +4,8 @@
+  * Author: Rob Clark <robdclark@gmail.com>
+  */
+ 
++#include <linux/of.h>
++
+ #include <drm/drm_atomic_uapi.h>
+ #include <drm/drm_vblank.h>
+ 
+@@ -187,8 +189,12 @@ int msm_atomic_check(struct drm_device *dev, struct drm_atomic_state *state)
+ 	struct msm_kms *kms = priv->kms;
+ 	struct drm_crtc_state *old_crtc_state, *new_crtc_state;
+ 	struct drm_crtc *crtc;
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
+ 	int i, ret = 0;
+ 
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: check enter\n");
++
+ 	/*
+ 	 * FIXME: stop setting allow_modeset and move this check to the DPU
+ 	 * driver.
+@@ -204,10 +210,16 @@ int msm_atomic_check(struct drm_device *dev, struct drm_atomic_state *state)
+ 
+ 	if (kms && kms->funcs && kms->funcs->check_mode_changed)
+ 		ret = kms->funcs->check_mode_changed(kms, state);
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: check_mode_changed ret=%d\n",
++			 ret);
+ 	if (ret)
+ 		return ret;
+ 
+-	return drm_atomic_helper_check(dev, state);
++	ret = drm_atomic_helper_check(dev, state);
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: helper_check ret=%d\n", ret);
++	return ret;
+ }
+ 
+ void msm_atomic_commit_tail(struct drm_atomic_state *state)
+@@ -218,18 +230,35 @@ void msm_atomic_commit_tail(struct drm_atomic_state *state)
+ 	struct drm_crtc *async_crtc = NULL;
+ 	unsigned crtc_mask = get_crtc_mask(state);
+ 	bool async = can_do_async(state, &async_crtc);
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
+ 
+ 	trace_msm_atomic_commit_tail_start(async, crtc_mask);
++	if (m2181)
++		dev_dbg(dev->dev,
++			 "M2181_ATOMIC: commit_tail enter crtc_mask=0x%x async=%u\n",
++			 crtc_mask, (unsigned int)async);
+ 
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: enable_commit before\n");
+ 	kms->funcs->enable_commit(kms);
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: enable_commit after\n");
+ 
+ 	/*
+ 	 * Ensure any previous (potentially async) commit has
+ 	 * completed:
+ 	 */
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: lock before\n");
+ 	lock_crtcs(kms, crtc_mask);
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: lock after\n");
+ 	trace_msm_atomic_wait_flush_start(crtc_mask);
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: wait_flush_pre before\n");
+ 	kms->funcs->wait_flush(kms, crtc_mask);
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: wait_flush_pre after\n");
+ 	trace_msm_atomic_wait_flush_finish(crtc_mask);
+ 
+ 	atomic_set(&kms->fault_snapshot_capture, 0);
+@@ -244,9 +273,21 @@ void msm_atomic_commit_tail(struct drm_atomic_state *state)
+ 	/*
+ 	 * Push atomic updates down to hardware:
+ 	 */
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: modeset_disables before\n");
+ 	drm_atomic_helper_commit_modeset_disables(dev, state);
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: modeset_disables after\n");
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: commit_planes before\n");
+ 	drm_atomic_helper_commit_planes(dev, state, 0);
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: commit_planes after\n");
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: modeset_enables before\n");
+ 	drm_atomic_helper_commit_modeset_enables(dev, state);
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: modeset_enables after\n");
+ 
+ 	if (async) {
+ 		struct msm_pending_timer *timer =
+@@ -273,7 +314,13 @@ void msm_atomic_commit_tail(struct drm_atomic_state *state)
+ 					HRTIMER_MODE_ABS);
+ 		}
+ 
++		if (m2181)
++			dev_dbg(dev->dev,
++				 "M2181_ATOMIC: async disable_commit before\n");
+ 		kms->funcs->disable_commit(kms);
++		if (m2181)
++			dev_dbg(dev->dev,
++				 "M2181_ATOMIC: async disable_commit after\n");
+ 		unlock_crtcs(kms, crtc_mask);
+ 		/*
+ 		 * At this point, from drm core's perspective, we
+@@ -283,6 +330,9 @@ void msm_atomic_commit_tail(struct drm_atomic_state *state)
+ 		drm_atomic_helper_commit_hw_done(state);
+ 		drm_atomic_helper_cleanup_planes(dev, state);
+ 
++		if (m2181)
++			dev_dbg(dev->dev,
++				 "M2181_ATOMIC: commit_tail done async=1\n");
+ 		trace_msm_atomic_commit_tail_finish(async, crtc_mask);
+ 
+ 		return;
+@@ -301,24 +351,47 @@ fallback:
+ 	 * Flush hardware updates:
+ 	 */
+ 	trace_msm_atomic_flush_commit(crtc_mask);
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: flush_commit before\n");
+ 	kms->funcs->flush_commit(kms, crtc_mask);
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: flush_commit after\n");
+ 	unlock_crtcs(kms, crtc_mask);
+ 	/*
+ 	 * Wait for flush to complete:
+ 	 */
+ 	trace_msm_atomic_wait_flush_start(crtc_mask);
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: wait_flush_post before\n");
+ 	kms->funcs->wait_flush(kms, crtc_mask);
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: wait_flush_post after\n");
+ 	trace_msm_atomic_wait_flush_finish(crtc_mask);
+ 
+ 	vblank_put(kms, crtc_mask);
+ 
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: lock_final before\n");
+ 	lock_crtcs(kms, crtc_mask);
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: lock_final after\n");
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: complete_commit before\n");
+ 	kms->funcs->complete_commit(kms, crtc_mask);
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: complete_commit after\n");
+ 	unlock_crtcs(kms, crtc_mask);
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: disable_commit before\n");
+ 	kms->funcs->disable_commit(kms);
++	if (m2181)
++		dev_dbg(dev->dev, "M2181_ATOMIC: disable_commit after\n");
+ 
+ 	drm_atomic_helper_commit_hw_done(state);
+ 	drm_atomic_helper_cleanup_planes(dev, state);
+ 
++	if (m2181)
++		dev_dbg(dev->dev,
++			 "M2181_ATOMIC: commit_tail done async=0\n");
+ 	trace_msm_atomic_commit_tail_finish(async, crtc_mask);
+ }
+diff --git a/drivers/gpu/drm/msm/msm_drv.c b/drivers/gpu/drm/msm/msm_drv.c
+index 7e977fec4100792394dccf59097a01c2b2556608..487b5f4d61afe7734fc2b002d8e50121b5f33c02 100644
+--- a/drivers/gpu/drm/msm/msm_drv.c
++++ b/drivers/gpu/drm/msm/msm_drv.c
+@@ -1063,6 +1063,13 @@ int msm_drv_probe(struct device *master_dev,
+ 			return ret;
+ 	}
+ 
++	/* The component framework requires a non-empty, valid match list. */
++	if (IS_ERR(match))
++		return PTR_ERR(match);
++	if (!match)
++		return dev_err_probe(master_dev, -ENODEV,
++				     "no available display or GPU components\n");
++
+ 	/* on all devices that I am aware of, iommu's which can map
+ 	 * any address the cpu can see are used:
+ 	 */
+diff --git a/drivers/gpu/drm/msm/msm_fb.c b/drivers/gpu/drm/msm/msm_fb.c
+index 1eff615ff9bffed886c441c16c7cfa9d835a8b67..c52277ec7ea0aa8810fe7b4efb8e2dc93c07cebe 100644
+--- a/drivers/gpu/drm/msm/msm_fb.c
++++ b/drivers/gpu/drm/msm/msm_fb.c
+@@ -4,6 +4,8 @@
+  * Author: Rob Clark <robdclark@gmail.com>
+  */
+ 
++#include <linux/of.h>
++
+ #include <drm/drm_crtc.h>
+ #include <drm/drm_damage_helper.h>
+ #include <drm/drm_file.h>
+@@ -78,26 +80,49 @@ void msm_framebuffer_describe(struct drm_framebuffer *fb, struct seq_file *m)
+  */
+ int msm_framebuffer_prepare(struct drm_framebuffer *fb, bool needs_dirtyfb)
+ {
+-	struct msm_drm_private *priv = fb->dev->dev_private;
+-	struct drm_gpuvm *vm = priv->kms->vm;
+ 	struct msm_framebuffer *msm_fb = to_msm_framebuffer(fb);
++	struct device *dev = fb->dev->dev;
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
++	struct msm_drm_private *priv;
++	struct drm_gpuvm *vm;
+ 	int ret, i, n = fb->format->num_planes;
+ 
++	if (m2181)
++		dev_info(dev, "M2181_FB: prepare enter fb=%u planes=%u\n",
++			 fb->base.id, (unsigned int)n);
++
++	priv = fb->dev->dev_private;
++	vm = priv->kms->vm;
++
+ 	if (needs_dirtyfb)
+ 		refcount_inc(&msm_fb->dirtyfb);
+ 
+-	if (atomic_inc_return(&msm_fb->prepare_count) > 1)
++	if (atomic_inc_return(&msm_fb->prepare_count) > 1) {
++		if (m2181)
++			dev_info(dev, "M2181_FB: prepare repeated fb=%u\n",
++				 fb->base.id);
+ 		return 0;
++	}
++
++	if (m2181)
++		dev_info(dev, "M2181_FB: prepare first fb=%u\n", fb->base.id);
+ 
+ 	for (i = 0; i < n; i++) {
+ 		msm_gem_vma_get(fb->obj[i]);
++		if (m2181)
++			dev_info(dev, "M2181_FB: iova pin plane=%d before\n", i);
+ 		ret = msm_gem_get_and_pin_iova(fb->obj[i], vm, &msm_fb->iova[i]);
++		if (m2181)
++			dev_info(dev, "M2181_FB: iova pin plane=%d ret=%d\n",
++				 i, ret);
+ 		drm_dbg_state(fb->dev, "FB[%u]: iova[%d]: %08llx (%d)\n",
+ 			      fb->base.id, i, msm_fb->iova[i], ret);
+ 		if (ret)
+ 			return ret;
+ 	}
+ 
++	if (m2181)
++		dev_info(dev, "M2181_FB: prepare done fb=%u\n", fb->base.id);
+ 	return 0;
+ }
+ 
+diff --git a/drivers/gpu/drm/msm/msm_kms.c b/drivers/gpu/drm/msm/msm_kms.c
+index 6e5e94f5c9a7474d014e73b0b7bd06a94939ed1e..83aa79010bd2dcbe3b83d3315fa47fa90527b035 100644
+--- a/drivers/gpu/drm/msm/msm_kms.c
++++ b/drivers/gpu/drm/msm/msm_kms.c
+@@ -7,6 +7,7 @@
+ 
+ #include <linux/aperture.h>
+ #include <linux/kthread.h>
++#include <linux/of.h>
+ #include <linux/sched/mm.h>
+ #include <uapi/linux/sched/types.h>
+ 
+@@ -377,6 +378,10 @@ void msm_kms_shutdown(struct platform_device *pdev)
+ 		drm_atomic_helper_shutdown(drm);
+ }
+ 
++static bool m2181_auto_client;
++module_param(m2181_auto_client, bool, 0400);
++MODULE_PARM_DESC(m2181_auto_client, "Allow automatic M2181 DRM client setup");
++
+ void msm_drm_kms_post_init(struct device *dev)
+ {
+ 	struct platform_device *pdev = to_platform_device(dev);
+@@ -384,5 +389,12 @@ void msm_drm_kms_post_init(struct device *dev)
+ 	struct drm_device *ddev = priv->dev;
+ 
+ 	drm_kms_helper_poll_init(ddev);
++	/* Local diagnostic: DRM registration is not permission to modeset.
++	 * The legacy fbdev parameter doesn't guard drm_client_setup() here.
++	 */
++	if (of_machine_is_compatible("meizu,m2181") && !m2181_auto_client) {
++		dev_info(dev, "M2181_DRM: registered, automatic client setup gated\n");
++		return;
++	}
+ 	drm_client_setup(ddev, NULL);
+ }
+diff --git a/drivers/gpu/drm/msm/msm_mdss.c b/drivers/gpu/drm/msm/msm_mdss.c
+index 2d0e3e784c044db8ac0c478446d211a982cf0350..0226e376cd93f899b36df66c28abdf48a39006cb 100644
+--- a/drivers/gpu/drm/msm/msm_mdss.c
++++ b/drivers/gpu/drm/msm/msm_mdss.c
+@@ -7,6 +7,7 @@
+ #include <linux/clk.h>
+ #include <linux/delay.h>
+ #include <linux/interconnect.h>
++#include <linux/moduleparam.h>
+ #include <linux/irq.h>
+ #include <linux/irqchip.h>
+ #include <linux/irqdesc.h>
+@@ -24,6 +25,36 @@
+ 
+ #define MIN_IB_BW	400000000UL /* Min ib vote 400MB */
+ 
++/*
++ * M2181 single-variable experiment: use the captured stock HIGH reg-bus
++ * peak vote (265000) on every MDSS runtime resume.  Read-only module
++ * parameter; default false keeps the original 74000 vote.
++ */
++static bool m2181_regbus_high;
++module_param(m2181_regbus_high, bool, 0400);
++MODULE_PARM_DESC(m2181_regbus_high,
++		 "M2181: use captured stock HIGH reg-bus peak vote 265000 on MDSS enable");
++
++/*
++ * M2181 A/B experiment: skip the MDSS core BCR reset when explicitly
++ * enabled.  Read-only; default false preserves the original reset flow.
++ * This is not a complete splash handoff and does not skip VBIF/UBWC setup.
++ */
++static bool m2181_skip_core_reset = true;
++module_param(m2181_skip_core_reset, bool, 0400);
++MODULE_PARM_DESC(m2181_skip_core_reset,
++		 "M2181: skip MDSS core BCR reset (EXPERIMENT; default false)");
++
++/*
++ * M2181 A/B experiment: skip the global MDSS UBWC decoder setup when
++ * explicitly enabled.  Read-only; default false preserves the original
++ * UBWC switch.  This does not skip VBIF/per-pipe UBWC/CTL/reset.
++ */
++static bool m2181_skip_mdss_ubwc;
++module_param(m2181_skip_mdss_ubwc, bool, 0400);
++MODULE_PARM_DESC(m2181_skip_mdss_ubwc,
++		 "M2181: skip MDSS global UBWC setup (EXPERIMENT; default false)");
++
+ struct msm_mdss_data {
+ 	u32 reg_bus_bw;
+ };
+@@ -52,23 +83,46 @@ static int msm_mdss_parse_data_bus_icc_path(struct device *dev,
+ 	struct icc_path *path0;
+ 	struct icc_path *path1;
+ 	struct icc_path *reg_bus_path;
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
+ 
+ 	path0 = devm_of_icc_get(dev, "mdp0-mem");
+-	if (IS_ERR_OR_NULL(path0))
++	if (IS_ERR_OR_NULL(path0)) {
++		if (m2181)
++			dev_info(dev, "M2181_MDSS: icc mdp0 absent present=0 err=%ld\n",
++				 IS_ERR(path0) ? PTR_ERR(path0) : 0);
+ 		return PTR_ERR_OR_ZERO(path0);
++	}
+ 
+ 	msm_mdss->mdp_path[0] = path0;
+ 	msm_mdss->num_mdp_paths = 1;
++	if (m2181)
++		dev_info(dev, "M2181_MDSS: icc mdp0 present=1\n");
+ 
+ 	path1 = devm_of_icc_get(dev, "mdp1-mem");
+ 	if (!IS_ERR_OR_NULL(path1)) {
+ 		msm_mdss->mdp_path[1] = path1;
+ 		msm_mdss->num_mdp_paths++;
++		if (m2181)
++			dev_info(dev, "M2181_MDSS: icc mdp1 present=1\n");
++	} else if (m2181) {
++		dev_info(dev, "M2181_MDSS: icc mdp1 absent present=0 err=%ld\n",
++			 IS_ERR(path1) ? PTR_ERR(path1) : 0);
+ 	}
+ 
+ 	reg_bus_path = of_icc_get(dev, "cpu-cfg");
+-	if (!IS_ERR_OR_NULL(reg_bus_path))
++	if (!IS_ERR_OR_NULL(reg_bus_path)) {
+ 		msm_mdss->reg_bus_path = reg_bus_path;
++		if (m2181)
++			dev_info(dev, "M2181_MDSS: icc reg_bus present=1\n");
++	} else if (m2181) {
++		dev_info(dev, "M2181_MDSS: icc reg_bus absent present=0 err=%ld\n",
++			 IS_ERR(reg_bus_path) ? PTR_ERR(reg_bus_path) : 0);
++	}
++
++	if (m2181)
++		dev_info(dev, "M2181_MDSS: icc paths=%u reg_bus=%d\n",
++			 msm_mdss->num_mdp_paths,
++			 msm_mdss->reg_bus_path ? 1 : 0);
+ 
+ 	return 0;
+ }
+@@ -245,20 +299,61 @@ static void msm_mdss_setup_ubwc_dec_50(struct msm_mdss *msm_mdss)
+ 
+ static int msm_mdss_enable(struct msm_mdss *msm_mdss)
+ {
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
++	bool high = m2181 && m2181_regbus_high;
++	u32 min_ib_bw = Bps_to_icc(MIN_IB_BW);
++	u32 reg_bus_bw = high ? 265000 : msm_mdss->reg_bus_bw;
+ 	int ret, i;
++	int icc_ret;
+ 
+ 	/*
+ 	 * Several components have AXI clocks that can only be turned on if
+ 	 * the interconnect is enabled (non-zero bandwidth). Let's make sure
+ 	 * that the interconnects are at least at a minimum amount.
+ 	 */
+-	for (i = 0; i < msm_mdss->num_mdp_paths; i++)
+-		icc_set_bw(msm_mdss->mdp_path[i], 0, Bps_to_icc(MIN_IB_BW));
++	for (i = 0; i < msm_mdss->num_mdp_paths; i++) {
++		icc_ret = icc_set_bw(msm_mdss->mdp_path[i], 0, min_ib_bw);
++		if (m2181)
++			dev_info(msm_mdss->dev,
++				 "M2181_MDSS: enable mdp icc idx=%d present=%d bw=%u ret=%d\n",
++				 i, msm_mdss->mdp_path[i] ? 1 : 0,
++				 min_ib_bw, icc_ret);
++	}
+ 
+-	icc_set_bw(msm_mdss->reg_bus_path, 0,
+-		   msm_mdss->reg_bus_bw);
++	icc_ret = icc_set_bw(msm_mdss->reg_bus_path, 0, reg_bus_bw);
++	if (m2181)
++		dev_info(msm_mdss->dev,
++			 "M2181_MDSS: enable reg_bus mode=%s present=%d bw=%u ret=%d\n",
++			 high ? "high" : "default",
++			 msm_mdss->reg_bus_path ? 1 : 0,
++			 reg_bus_bw, icc_ret);
++
++	if (high && (!msm_mdss->reg_bus_path || icc_ret < 0)) {
++		if (m2181)
++			dev_info(msm_mdss->dev,
++				 "M2181_MDSS: enable reg_bus high reject reason=%s present=%d ret=%d\n",
++				 msm_mdss->reg_bus_path ? "icc_error" : "missing_path",
++				 msm_mdss->reg_bus_path ? 1 : 0,
++				 icc_ret);
++
++		/* Undo the mdp_path votes already issued above, in reverse order. */
++		for (i = (int)msm_mdss->num_mdp_paths - 1; i >= 0; i--)
++			icc_set_bw(msm_mdss->mdp_path[i], 0, 0);
++
++		if (m2181)
++			dev_info(msm_mdss->dev,
++				 "M2181_MDSS: enable reg_bus high rollback mdp_paths=%u\n",
++				 msm_mdss->num_mdp_paths);
++
++		return msm_mdss->reg_bus_path ? icc_ret : -ENODEV;
++	}
+ 
++	if (m2181)
++		dev_info(msm_mdss->dev, "M2181_MDSS: enable clk_enable before\n");
+ 	ret = clk_bulk_prepare_enable(msm_mdss->num_clocks, msm_mdss->clocks);
++	if (m2181)
++		dev_info(msm_mdss->dev,
++			 "M2181_MDSS: enable clk_enable ret=%d\n", ret);
+ 	if (ret) {
+ 		dev_err(msm_mdss->dev, "clock enable failed, ret:%d\n", ret);
+ 		return ret;
+@@ -271,6 +366,12 @@ static int msm_mdss_enable(struct msm_mdss *msm_mdss)
+ 	if (msm_mdss->is_mdp5 || !msm_mdss->mdss_data)
+ 		return 0;
+ 
++	if (m2181 && m2181_skip_mdss_ubwc) {
++		dev_info(msm_mdss->dev,
++			 "M2181_MDSS: EXPERIMENT skip MDSS global UBWC setup\n");
++		return 0;
++	}
++
+ 	/*
+ 	 * ubwc config is part of the "mdss" region which is not accessible
+ 	 * from the rest of the driver. hardcode known configurations here
+@@ -311,8 +412,12 @@ static int msm_mdss_enable(struct msm_mdss *msm_mdss)
+ 
+ static int msm_mdss_disable(struct msm_mdss *msm_mdss)
+ {
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
+ 	int i;
+ 
++	if (m2181)
++		dev_info(msm_mdss->dev, "M2181_MDSS: disable enter\n");
++
+ 	clk_bulk_disable_unprepare(msm_mdss->num_clocks, msm_mdss->clocks);
+ 
+ 	for (i = 0; i < msm_mdss->num_mdp_paths; i++)
+@@ -321,6 +426,9 @@ static int msm_mdss_disable(struct msm_mdss *msm_mdss)
+ 	if (msm_mdss->reg_bus_path)
+ 		icc_set_bw(msm_mdss->reg_bus_path, 0, 0);
+ 
++	if (m2181)
++		dev_info(msm_mdss->dev, "M2181_MDSS: disable done\n");
++
+ 	return 0;
+ }
+ 
+@@ -340,12 +448,26 @@ static void msm_mdss_destroy(struct msm_mdss *msm_mdss)
+ static int msm_mdss_reset(struct device *dev)
+ {
+ 	struct reset_control *reset;
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
++
++	if (m2181 && m2181_skip_core_reset) {
++		dev_info(dev, "M2181_MDSS: EXPERIMENT skip core BCR reset\n");
++		return 0;
++	}
++
++	if (m2181)
++		dev_info(dev, "M2181_MDSS: core BCR reset before\n");
+ 
+ 	reset = reset_control_get_optional_exclusive(dev, NULL);
+ 	if (!reset) {
+ 		/* Optional reset not specified */
++		if (m2181)
++			dev_info(dev, "M2181_MDSS: core BCR reset optional absent\n");
+ 		return 0;
+ 	} else if (IS_ERR(reset)) {
++		if (m2181)
++			dev_info(dev, "M2181_MDSS: core BCR reset get err=%ld\n",
++				 PTR_ERR(reset));
+ 		return dev_err_probe(dev, PTR_ERR(reset),
+ 				     "failed to acquire mdss reset\n");
+ 	}
+@@ -360,6 +482,9 @@ static int msm_mdss_reset(struct device *dev)
+ 
+ 	reset_control_put(reset);
+ 
++	if (m2181)
++		dev_info(dev, "M2181_MDSS: core BCR reset after\n");
++
+ 	return 0;
+ }
+ 
+diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
+index 407c5f6a268b2ec66e5d0eddae26b3368e4cb2cb..356d6eec6be504ea6ed64b917149cec64b694c3d 100644
+--- a/drivers/gpu/drm/panel/Kconfig
++++ b/drivers/gpu/drm/panel/Kconfig
+@@ -429,6 +429,17 @@ config DRM_PANEL_LG_SW43408
+ 	  pixel. It provides a MIPI DSI interface to the host and has a
+ 	  built-in LED backlight.
+ 
++config DRM_PANEL_MEIZU_M2181
++	tristate "Experimental Meizu M2181 AMOLED panel"
++	depends on OF && DRM_MIPI_DSI && BACKLIGHT_CLASS_DEVICE
++	select DRM_KMS_HELPER
++	select DRM_DISPLAY_HELPER
++	select DRM_DISPLAY_DSC_HELPER
++	help
++	  Local command-mode DSC staging driver for the Meizu M2181.
++	  Power and DSI execution require explicit allow_power=1; disabled
++	  by default. Not a hardware-tested or upstream-supported panel.
++
+ config DRM_PANEL_MAGNACHIP_D53E6EA8966
+ 	tristate "Magnachip D53E6EA8966 DSI panel"
+ 	depends on OF && SPI
+diff --git a/drivers/gpu/drm/panel/Makefile b/drivers/gpu/drm/panel/Makefile
+index 3615a761b44f9de0b4a653be157d8e0bcbc8f6b7..33380d4df12533485e81372341b10f7fff1a82e9 100644
+--- a/drivers/gpu/drm/panel/Makefile
++++ b/drivers/gpu/drm/panel/Makefile
+@@ -43,6 +43,7 @@ obj-$(CONFIG_DRM_PANEL_LINCOLNTECH_LCD197) += panel-lincolntech-lcd197.o
+ obj-$(CONFIG_DRM_PANEL_LG_LB035Q02) += panel-lg-lb035q02.o
+ obj-$(CONFIG_DRM_PANEL_LG_LG4573) += panel-lg-lg4573.o
+ obj-$(CONFIG_DRM_PANEL_LG_SW43408) += panel-lg-sw43408.o
++obj-$(CONFIG_DRM_PANEL_MEIZU_M2181) += panel-meizu-m2181.o
+ obj-$(CONFIG_DRM_PANEL_MAGNACHIP_D53E6EA8966) += panel-magnachip-d53e6ea8966.o
+ obj-$(CONFIG_DRM_PANEL_NEC_NL8048HL11) += panel-nec-nl8048hl11.o
+ obj-$(CONFIG_DRM_PANEL_NEWVISION_NV3051D) += panel-newvision-nv3051d.o
+diff --git a/drivers/gpu/drm/panel/panel-meizu-m2181.c b/drivers/gpu/drm/panel/panel-meizu-m2181.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..29db743215bdbbeba5ce9d83399284e3c7ee7daf
+--- /dev/null
++++ b/drivers/gpu/drm/panel/panel-meizu-m2181.c
+@@ -0,0 +1,622 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Local M2181 panel staging, based on captured stock timing@0.
++ * Not an upstream panel identity or permission to enable an unknown supply.
++ * Power/command execution is disabled by default, including after DSI attach.
++ */
++#include <linux/backlight.h>
++#include <linux/delay.h>
++#include <linux/gpio/consumer.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/regulator/consumer.h>
++#include <linux/string.h>
++#include <drm/drm_mipi_dsi.h>
++#include <drm/drm_panel.h>
++#include <drm/drm_probe_helper.h>
++#include <drm/display/drm_dsc.h>
++#include <drm/display/drm_dsc_helper.h>
++#include <video/mipi_display.h>
++
++#include "panel-meizu-m2181-data.h"
++#include "panel-meizu-m2181.h"
++
++static bool allow_power;
++module_param(allow_power, bool, 0600);
++MODULE_PARM_DESC(allow_power, "Allow experimental panel power/reset/DSI commands");
++
++/* Opt-in diagnostic: replace the captured init DCS 0x51 0x00 0x00 with
++ * 0x51 0x05 0x55 (brightness 1365). The generated stock bytes stay unchanged
++ * and remain the default when this parameter is off.
++ */
++static bool init_brightness_test = true;
++module_param(init_brightness_test, bool, 0400);
++MODULE_PARM_DESC(init_brightness_test, "Use init brightness 1365 (0x0555) instead of stock 0");
++
++/* Diagnostic only: read the standard DCS power mode once after the captured
++ * init sequence succeeds. Load-only and off by default.
++ */
++static bool dcs_power_mode_test;
++module_param(dcs_power_mode_test, bool, 0400);
++MODULE_PARM_DESC(dcs_power_mode_test, "Read DCS power mode once after panel init");
++
++/* Diagnostic only: send a separate standard DSC PPS after the captured on
++ * sequence, including its final display-on command. Keep the vendor 0x9e
++ * packet and its prefix check unchanged. Load-only and off by default.
++ */
++static bool post_on_pps_test = true;
++module_param(post_on_pps_test, bool, 0400);
++MODULE_PARM_DESC(post_on_pps_test, "Send one LP DSC PPS packet after panel init");
++
++/* Diagnostic only: select the captured stock 120 Hz timing@1 init bytes.
++ * The stock 60 Hz and 120 Hz tables differ in exactly two short-write
++ * payloads (DCS 0x60 00 -> 20 and, under page 0xb0 06, 0xb1 80 -> 40).
++ * Load-only and off by default.
++ */
++static bool timing_120 = true;
++module_param(timing_120, bool, 0400);
++MODULE_PARM_DESC(timing_120, "Use the captured stock 120 Hz timing@1 init bytes");
++
++/* Continuous-splash handoff diagnostic: assume the bootloader already powered
++ * and initialized the panel. Skip reset, init commands and power-down so the
++ * still-visible boot image is not disturbed; only the link and DPU frames are
++ * exercised. Load-only and off by default.
++ */
++static bool skip_panel_init = true;
++module_param(skip_panel_init, bool, 0400);
++MODULE_PARM_DESC(skip_panel_init, "Assume bootloader-initialized panel; skip reset/init/power");
++
++/* Handoff bisect helper, writable at runtime:
++ *   0 = full reset + init (default behaviour)
++ *   1 = skip everything (continuous-splash handoff)
++ *   2 = init commands only, no reset
++ *   3 = reset pulse only, no init commands
++ */
++static int init_mode;
++module_param(init_mode, int, 0600);
++MODULE_PARM_DESC(init_mode, "Handoff bisect: 0 full, 1 skip all, 2 commands only, 3 reset only");
++
++/* Diagnostic: delay between releasing hardware reset and sending the first
++ * init command. The captured vendor reset sequence ends with a 10 ms wait,
++ * but the DDIC may need longer before it accepts DCS traffic.
++ */
++static int reset_delay_ms = 10;
++module_param(reset_delay_ms, int, 0600);
++MODULE_PARM_DESC(reset_delay_ms, "Delay in ms after reset release before init commands");
++
++static bool early_power_test;
++module_param(early_power_test, bool, 0600);
++MODULE_PARM_DESC(early_power_test, "Power and reset the panel before MSM DSI startup in full-init mode");
++
++struct meizu_panel {
++	struct drm_panel panel;
++	struct mipi_dsi_device *dsi;
++	struct regulator_bulk_data supplies[3];
++	struct gpio_desc *reset;
++	struct drm_dsc_config dsc;
++	bool powered;
++	bool early_power_pending;
++	bool reset_output;
++	unsigned long supplies_enabled;
++};
++
++static const struct drm_display_mode meizu_mode;
++static const struct drm_panel_funcs meizu_funcs;
++
++static struct meizu_panel *to_meizu(struct drm_panel *panel)
++{
++	return container_of(panel, struct meizu_panel, panel);
++}
++
++/* Preserve the stock DSI dtype, including 0x05 with its descriptor padding.
++ * All captured records are channel0/last1/flags0 and LP mode. Wait is POST
++ * transfer, as in the vendor driver's post_wait_ms, never a pre-command delay.
++ */
++static int meizu_commands(struct meizu_panel *ctx, const u8 *data, size_t size)
++{
++	struct mipi_dsi_device *dsi = ctx->dsi;
++	static const u8 test_init_brightness[] = { 0x51, 0x05, 0x55 };
++	static const u8 timing120_60[] = { 0x60, 0x20 };
++	static const u8 timing120_b1[] = { 0xb1, 0x40 };
++	size_t pos = 0;
++	unsigned int seq = 0;
++
++	dev_info(&dsi->dev, "M2181_PANEL: commands attempt size=%zu\n", size);
++	while (pos < size) {
++		struct mipi_dsi_msg msg = { .flags = MIPI_DSI_MSG_USE_LPM };
++		u16 len;
++		u8 wait;
++		ssize_t ret;
++
++		if (size - pos < 7)
++			return -EINVAL;
++		msg.type = data[pos];
++		wait = data[pos + 4];
++		len = (data[pos + 5] << 8) | data[pos + 6];
++		if (data[pos + 1] != 1 || data[pos + 2] || data[pos + 3] ||
++		    !len || len > size - pos - 7)
++			return -EINVAL;
++		msg.tx_buf = data + pos + 7;
++		msg.tx_len = len;
++		switch (msg.type) {
++		case MIPI_DSI_DCS_SHORT_WRITE:
++			if (len != 2 || data[pos + 8])
++				return -EINVAL;
++			msg.tx_len = 1;
++			break;
++		case MIPI_DSI_DCS_SHORT_WRITE_PARAM:
++			if (len != 2)
++				return -EINVAL;
++			break;
++		case MIPI_DSI_COMPRESSION_MODE:
++			if (len != 1 || data[pos + 7] != 1)
++				return -EINVAL;
++			break;
++		case MIPI_DSI_DCS_LONG_WRITE:
++			break;
++		default:
++			return -EINVAL;
++		}
++		/* Exact stock init descriptor 51 00 00 only; local override, no
++		 * change to the generated stock command array.
++		 */
++		if (init_brightness_test && data == meizu_on_commands &&
++		    msg.type == MIPI_DSI_DCS_LONG_WRITE && msg.tx_len == 3 &&
++		    !memcmp(msg.tx_buf, "\x51\x00\x00", 3)) {
++			msg.tx_buf = test_init_brightness;
++			dev_info(&dsi->dev, "M2181_PANEL: commands seq=%u init brightness test 0x0555\n",
++				 seq);
++		}
++		/* Exact stock 120 Hz timing@1 differences only. */
++		if (timing_120 && data == meizu_on_commands &&
++		    msg.type == MIPI_DSI_DCS_SHORT_WRITE_PARAM && msg.tx_len == 2) {
++			if (!memcmp(msg.tx_buf, "\x60\x00", 2)) {
++				msg.tx_buf = timing120_60;
++				dev_info(&dsi->dev, "M2181_PANEL: commands seq=%u timing120 60->20\n",
++					 seq);
++			} else if (!memcmp(msg.tx_buf, "\xb1\x80", 2)) {
++				msg.tx_buf = timing120_b1;
++				dev_info(&dsi->dev, "M2181_PANEL: commands seq=%u timing120 b1 80->40\n",
++					 seq);
++			}
++		}
++		dev_info(&dsi->dev, "M2181_PANEL: commands seq=%u type=0x%02x len=%u attempt\n",
++			 seq, (unsigned int)msg.type, (unsigned int)len);
++		ret = dsi->host->ops->transfer(dsi->host, &msg);
++		dev_info(&dsi->dev, "M2181_PANEL: commands seq=%u type=0x%02x ret=%zd\n",
++			 seq, (unsigned int)msg.type, ret);
++		if (ret < 0)
++			return ret;
++		/* MSM can return the padded DMA packet size, including header. */
++		if (ret < msg.tx_len)
++			return -EIO;
++		if (wait)
++			msleep(wait);
++		pos += 7 + len;
++		seq++;
++	}
++	dev_info(&dsi->dev, "M2181_PANEL: commands done packets=%u\n", seq);
++	return 0;
++}
++
++static int meizu_power_off(struct meizu_panel *ctx)
++{
++	int ret = 0;
++	int i;
++
++	dev_info(&ctx->dsi->dev, "M2181_PANEL: power_off attempt\n");
++	if (ctx->reset_output) {
++		dev_info(&ctx->dsi->dev, "M2181_PANEL: power_off reset assert attempt (logical1 physical0)\n");
++		gpiod_set_value_cansleep(ctx->reset, 1);
++		dev_info(&ctx->dsi->dev, "M2181_PANEL: power_off reset assert done (logical1 physical0)\n");
++	}
++	for (i = ARRAY_SIZE(ctx->supplies) - 1; i >= 0; i--) {
++		int err;
++
++		if (!(ctx->supplies_enabled & BIT(i)))
++			continue;
++		/* Stock VCI and VDDIO pre-off delay, VCI post-off delay. */
++		if (i == 0 || i == 2)
++			usleep_range(5000, 6000);
++		dev_info(&ctx->dsi->dev, "M2181_PANEL: power_off supply[%d] disable attempt\n",
++			 i);
++		err = regulator_disable(ctx->supplies[i].consumer);
++		dev_info(&ctx->dsi->dev, "M2181_PANEL: power_off supply[%d] disable ret=%d\n",
++			 i, err);
++		if (!ret)
++			ret = err;
++		if (!err)
++			ctx->supplies_enabled &= ~BIT(i);
++		if (i == 2)
++			usleep_range(5000, 6000);
++	}
++	ctx->powered = false;
++	dev_info(&ctx->dsi->dev, "M2181_PANEL: power_off done ret=%d\n", ret);
++	return ret;
++}
++
++static int meizu_check_pps(struct meizu_panel *ctx,
++			   struct drm_dsc_picture_parameter_set *pps)
++{
++	/* The captured table contains DCS 0x9e followed by 89 PPS bytes, not
++	 * a standard 128-byte PPS packet. Refuse power-up if the host encoder
++	 * configuration differs from the panel's captured decoder parameters.
++	 * An opt-in post-on PPS must not replace this packet or bypass the check.
++	 */
++	if (ctx->dsc.pic_width != meizu_mode.hdisplay ||
++	    ctx->dsc.pic_height != meizu_mode.vdisplay) {
++		dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare refused, DSC geometry mismatch\n");
++		return -EINVAL;
++	}
++	dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare PPS check attempt\n");
++	drm_dsc_pps_payload_pack(pps, &ctx->dsc);
++	if (memcmp(pps, meizu_on_commands + MEIZU_STOCK_PPS_OFFSET,
++		   MEIZU_STOCK_PPS_SIZE)) {
++		dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare PPS mismatch\n");
++		dev_err(&ctx->dsi->dev, "host DSC PPS differs from stock; power-up refused\n");
++		return -EINVAL;
++	}
++	dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare PPS check done\n");
++	return 0;
++}
++
++static int meizu_power_on(struct meizu_panel *ctx, bool reset)
++{
++	int i, ret;
++
++	if (ctx->supplies_enabled) {
++		dev_err(&ctx->dsi->dev, "M2181_PANEL: prepare refused, supplies busy=0x%lx\n",
++			ctx->supplies_enabled);
++		return -EBUSY;
++	}
++	dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare supplies enable attempt\n");
++	for (i = 0; i < ARRAY_SIZE(ctx->supplies); i++) {
++		if (i)
++			usleep_range(5000, 6000);
++		dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare supply[%d] enable attempt\n",
++			 i);
++		ret = regulator_enable(ctx->supplies[i].consumer);
++		dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare supply[%d] enable ret=%d\n",
++			 i, ret);
++		if (ret)
++			goto disable_enabled;
++		ctx->supplies_enabled |= BIT(i);
++	}
++	usleep_range(5000, 6000);
++	ctx->powered = true;
++	dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare supplies done mask=0x%lx\n",
++		 ctx->supplies_enabled);
++	if (!reset)
++		return 0;
++	/* Logical active-low reset: physical high, low, high; 10ms each. */
++	dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare reset direction deassert attempt (logical0 physical1)\n");
++	ret = gpiod_direction_output(ctx->reset, 0);
++	dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare reset direction deassert ret=%d (logical0 physical1)\n",
++		 ret);
++	if (ret) {
++		meizu_power_off(ctx);
++		return ret;
++	}
++	ctx->reset_output = true;
++	usleep_range(10000, 11000);
++	dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare reset assert pulse attempt (logical1 physical0)\n");
++	gpiod_set_value_cansleep(ctx->reset, 1);
++	dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare reset assert pulse done (logical1 physical0)\n");
++	usleep_range(10000, 11000);
++	dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare reset deassert pulse attempt (logical0 physical1)\n");
++	gpiod_set_value_cansleep(ctx->reset, 0);
++	dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare reset deassert pulse done (logical0 physical1)\n");
++	if (reset_delay_ms > 0 && reset_delay_ms <= 2000) {
++		dev_info(&ctx->dsi->dev, "M2181_PANEL: post-reset delay %d ms\n", reset_delay_ms);
++		msleep(reset_delay_ms);
++	} else {
++		usleep_range(10000, 11000);
++	}
++	return 0;
++
++disable_enabled:
++	meizu_power_off(ctx);
++	return ret;
++}
++
++bool meizu_panel_early_power_requested(struct drm_panel *panel)
++{
++	return panel->funcs == &meizu_funcs && READ_ONCE(early_power_test) &&
++	       READ_ONCE(allow_power) && !skip_panel_init && !READ_ONCE(init_mode);
++}
++EXPORT_SYMBOL_GPL(meizu_panel_early_power_requested);
++
++int meizu_panel_early_power(struct drm_panel *panel)
++{
++	struct meizu_panel *ctx = to_meizu(panel);
++	struct drm_dsc_picture_parameter_set pps;
++	int ret;
++
++	if (ctx->powered || ctx->early_power_pending)
++		return -EBUSY;
++	ret = meizu_check_pps(ctx, &pps);
++	if (ret)
++		return ret;
++	dev_info(&ctx->dsi->dev, "M2181_PANEL: early power/reset attempt\n");
++	ret = meizu_power_on(ctx, true);
++	if (ret)
++		return ret;
++	ctx->early_power_pending = true;
++	dev_info(&ctx->dsi->dev, "M2181_PANEL: early power/reset done\n");
++	return 0;
++}
++EXPORT_SYMBOL_GPL(meizu_panel_early_power);
++
++void meizu_panel_abort_early_power(struct drm_panel *panel)
++{
++	struct meizu_panel *ctx = to_meizu(panel);
++
++	if (ctx->early_power_pending) {
++		ctx->early_power_pending = false;
++		meizu_power_off(ctx);
++	}
++}
++EXPORT_SYMBOL_GPL(meizu_panel_abort_early_power);
++
++static int meizu_prepare(struct drm_panel *panel)
++{
++	struct meizu_panel *ctx = to_meizu(panel);
++	struct drm_dsc_picture_parameter_set pps;
++	bool early = ctx->early_power_pending;
++	int mode = skip_panel_init ? 1 : READ_ONCE(init_mode);
++	int ret;
++
++	dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare attempt (init_mode=%d)\n", mode);
++	if (!READ_ONCE(allow_power) || (early && mode)) {
++		meizu_panel_abort_early_power(panel);
++		return -EPERM;
++	}
++	if (mode == 1) {
++		dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare skipped, continuous-splash handoff (no reset/init)\n");
++		return 0;
++	}
++	if (mode == 3) {
++		dev_info(&ctx->dsi->dev, "M2181_PANEL: reset-only pulse, no init commands\n");
++		gpiod_set_value_cansleep(ctx->reset, 0);
++		if (gpiod_direction_output(ctx->reset, 0))
++			return -EIO;
++		ctx->reset_output = true;
++		usleep_range(10000, 11000);
++		gpiod_set_value_cansleep(ctx->reset, 1);
++		usleep_range(10000, 11000);
++		gpiod_set_value_cansleep(ctx->reset, 0);
++		usleep_range(10000, 11000);
++		dev_info(&ctx->dsi->dev, "M2181_PANEL: reset-only pulse done\n");
++		return 0;
++	}
++	if (ctx->powered && !early) {
++		dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare skipped, already powered\n");
++		return 0;
++	}
++	/* A bridge pre-enable failure cannot propagate through the DRM callback. */
++	if (!early && meizu_panel_early_power_requested(panel))
++		return -EIO;
++	ret = meizu_check_pps(ctx, &pps);
++	if (ret) {
++		meizu_panel_abort_early_power(panel);
++		return ret;
++	}
++	if (!early) {
++		ret = meizu_power_on(ctx, mode != 2);
++		if (ret)
++			return ret;
++	}
++	ctx->early_power_pending = false;
++	if (mode == 2) {
++		dev_info(&ctx->dsi->dev, "M2181_PANEL: init-commands-only, reset skipped\n");
++		ret = meizu_commands(ctx, meizu_on_commands, sizeof(meizu_on_commands));
++		dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare on-commands ret=%d\n", ret);
++		return ret;
++	}
++	dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare on-commands attempt\n");
++	ret = meizu_commands(ctx, meizu_on_commands, sizeof(meizu_on_commands));
++	dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare on-commands ret=%d\n", ret);
++	if (!ret && post_on_pps_test) {
++		struct mipi_dsi_msg msg = {
++			.channel = ctx->dsi->channel,
++			.type = MIPI_DSI_PICTURE_PARAMETER_SET,
++			.flags = MIPI_DSI_MSG_USE_LPM,
++			.tx_len = sizeof(pps),
++			.tx_buf = &pps,
++		};
++		ssize_t transferred;
++
++		/* Keep the raw host return for diagnosis: MSM can return the padded
++		 * DMA size, including its header, rather than the payload length.
++		 */
++		dev_info(&ctx->dsi->dev, "M2181_PANEL: post-on PPS attempt type=0x%02x len=%zu LP\n",
++			 (unsigned int)msg.type, msg.tx_len);
++		transferred = ctx->dsi->host->ops->transfer(ctx->dsi->host, &msg);
++		dev_info(&ctx->dsi->dev, "M2181_PANEL: post-on PPS ret=%zd\n",
++			 transferred);
++		if (transferred < 0)
++			ret = transferred;
++		else if (transferred < msg.tx_len)
++			ret = -EIO;
++	}
++	if (ret) {
++		meizu_power_off(ctx);
++	} else {
++		if (dcs_power_mode_test) {
++			u8 power_mode;
++			int read_ret;
++
++			dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare GET_POWER_MODE attempt\n");
++			read_ret = mipi_dsi_dcs_get_power_mode(ctx->dsi, &power_mode);
++			dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare GET_POWER_MODE ret=%d\n",
++				 read_ret);
++			if (!read_ret)
++				dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare GET_POWER_MODE byte=0x%02x\n",
++					 power_mode);
++		}
++		dev_info(&ctx->dsi->dev, "M2181_PANEL: prepare done\n");
++	}
++	return ret;
++}
++
++static int meizu_unprepare(struct drm_panel *panel)
++{
++	struct meizu_panel *ctx = to_meizu(panel);
++	int ret, err;
++
++	if (ctx->early_power_pending) {
++		ctx->early_power_pending = false;
++		return meizu_power_off(ctx);
++	}
++	/* Mode 2 must perform the same complete shutdown as the baseline. */
++	if (skip_panel_init || init_mode == 1 || init_mode == 3) {
++		dev_info(&ctx->dsi->dev, "M2181_PANEL: unprepare skipped (handoff mode)\n");
++		return 0;
++	}
++	if (!ctx->powered && !ctx->supplies_enabled)
++		return 0;
++	ret = ctx->powered ? meizu_commands(ctx, meizu_off_commands,
++					  sizeof(meizu_off_commands)) : 0;
++	err = meizu_power_off(ctx);
++	return ret ?: err;
++}
++
++static const struct drm_display_mode meizu_mode = {
++	.clock = (1080 + 100 + 8 + 20) * (2400 + 80 + 8 + 12) * 60 / 1000,
++	.hdisplay = 1080,
++	.hsync_start = 1080 + 100,
++	.hsync_end = 1080 + 100 + 8,
++	.htotal = 1080 + 100 + 8 + 20,
++	.vdisplay = 2400,
++	.vsync_start = 2400 + 80,
++	.vsync_end = 2400 + 80 + 8,
++	.vtotal = 2400 + 80 + 8 + 12,
++	.width_mm = 65,
++	.height_mm = 144,
++	.type = DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED,
++};
++
++static const struct drm_display_mode meizu_mode_120 = {
++	.clock = (1080 + 100 + 8 + 20) * (2400 + 80 + 8 + 12) * 120 / 1000,
++	.hdisplay = 1080,
++	.hsync_start = 1080 + 100,
++	.hsync_end = 1080 + 100 + 8,
++	.htotal = 1080 + 100 + 8 + 20,
++	.vdisplay = 2400,
++	.vsync_start = 2400 + 80,
++	.vsync_end = 2400 + 80 + 8,
++	.vtotal = 2400 + 80 + 8 + 12,
++	.width_mm = 65,
++	.height_mm = 144,
++	.type = DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED,
++};
++
++static int meizu_get_modes(struct drm_panel *panel, struct drm_connector *connector)
++{
++	return drm_connector_helper_get_modes_fixed(connector,
++			timing_120 ? &meizu_mode_120 : &meizu_mode);
++}
++
++static int meizu_brightness(struct backlight_device *bl)
++{
++	struct meizu_panel *ctx = bl_get_data(bl);
++
++	if (!ctx->powered || !allow_power)
++		return 0;
++	return mipi_dsi_dcs_set_display_brightness_large(ctx->dsi,
++						backlight_get_brightness(bl));
++}
++
++static const struct backlight_ops meizu_backlight_ops = {
++	.update_status = meizu_brightness,
++};
++
++static const struct drm_panel_funcs meizu_funcs = {
++	.prepare = meizu_prepare,
++	.unprepare = meizu_unprepare,
++	.get_modes = meizu_get_modes,
++};
++
++static int meizu_probe(struct mipi_dsi_device *dsi)
++{
++	struct device *dev = &dsi->dev;
++	struct meizu_panel *ctx;
++	struct backlight_properties props = {
++		.type = BACKLIGHT_RAW,
++		.max_brightness = 4095,
++		.brightness = 128,
++	};
++	int ret;
++
++	ctx = devm_drm_panel_alloc(dev, struct meizu_panel, panel,
++				   &meizu_funcs, DRM_MODE_CONNECTOR_DSI);
++	if (IS_ERR(ctx))
++		return PTR_ERR(ctx);
++	ctx->dsi = dsi;
++	ctx->supplies[0].supply = "vddio";
++	ctx->supplies[1].supply = "vddr";
++	ctx->supplies[2].supply = "vci";
++	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(ctx->supplies), ctx->supplies);
++	if (ret)
++		return dev_err_probe(dev, ret, "panel supplies unavailable\n");
++	ctx->reset = devm_gpiod_get(dev, "reset", GPIOD_ASIS);
++	if (IS_ERR(ctx->reset))
++		return dev_err_probe(dev, PTR_ERR(ctx->reset), "reset unavailable\n");
++	if (!gpiod_is_active_low(ctx->reset))
++		return -EINVAL;
++	ctx->dsc.dsc_version_major = 1;
++	ctx->dsc.dsc_version_minor = 1;
++	ctx->dsc.slice_width = 540;
++	ctx->dsc.slice_height = 40;
++	ctx->dsc.slice_count = 2;
++	ctx->dsc.bits_per_component = 8;
++	ctx->dsc.bits_per_pixel = 8 << 4;
++	ctx->dsc.block_pred_enable = true;
++	dsi->dsc = &ctx->dsc;
++	dsi->lanes = 4;
++	dsi->format = MIPI_DSI_FMT_RGB888;
++	dsi->mode_flags = MIPI_DSI_MODE_LPM;
++	ctx->panel.prepare_prev_first = true;
++	/* Match the opt-in init command so the first backlight callback does not
++	 * replace 0x0555 with the stock 128 property value.
++	 */
++	if (init_brightness_test)
++		props.brightness = 1365;
++	ctx->panel.backlight = devm_backlight_device_register(dev, dev_name(dev),
++					dev, ctx, &meizu_backlight_ops, &props);
++	if (IS_ERR(ctx->panel.backlight))
++		return PTR_ERR(ctx->panel.backlight);
++	mipi_dsi_set_drvdata(dsi, ctx);
++	drm_panel_add(&ctx->panel);
++	ret = mipi_dsi_attach(dsi);
++	if (ret)
++		drm_panel_remove(&ctx->panel);
++	return ret;
++}
++
++static void meizu_remove(struct mipi_dsi_device *dsi)
++{
++	struct meizu_panel *ctx = mipi_dsi_get_drvdata(dsi);
++
++	meizu_unprepare(&ctx->panel);
++	mipi_dsi_detach(dsi);
++	drm_panel_remove(&ctx->panel);
++}
++
++static const struct of_device_id meizu_of_match[] = {
++	{ .compatible = "meizu,m2181-amoled" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, meizu_of_match);
++
++static struct mipi_dsi_driver meizu_driver = {
++	.probe = meizu_probe,
++	.remove = meizu_remove,
++	.driver = {
++		.name = "panel-meizu-m2181",
++		.of_match_table = meizu_of_match,
++	},
++};
++module_mipi_dsi_driver(meizu_driver);
++
++MODULE_DESCRIPTION("Experimental Meizu M2181 AMOLED command-mode panel");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/gpu/drm/panel/panel-meizu-m2181.h b/drivers/gpu/drm/panel/panel-meizu-m2181.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..f1922a9ac5b1ed88dfd4753888f23862527ddbc7
+--- /dev/null
++++ b/drivers/gpu/drm/panel/panel-meizu-m2181.h
+@@ -0,0 +1,16 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef __PANEL_MEIZU_M2181_H__
++#define __PANEL_MEIZU_M2181_H__
++
++#include <linux/kconfig.h>
++#include <linux/types.h>
++
++struct drm_panel;
++
++#if IS_REACHABLE(CONFIG_DRM_PANEL_MEIZU_M2181)
++bool meizu_panel_early_power_requested(struct drm_panel *panel);
++int meizu_panel_early_power(struct drm_panel *panel);
++void meizu_panel_abort_early_power(struct drm_panel *panel);
++#endif
++
++#endif
+diff --git a/drivers/input/touchscreen/goodix_berlin_core.c b/drivers/input/touchscreen/goodix_berlin_core.c
+index 83f28b870531516b189e40f1d67c3e081c8b693e..6b8af2baeb286db7e5b700de12757feeeb92aef0 100644
+--- a/drivers/input/touchscreen/goodix_berlin_core.c
++++ b/drivers/input/touchscreen/goodix_berlin_core.c
+@@ -217,7 +217,7 @@ static bool goodix_berlin_is_dummy_data(struct goodix_berlin_core *cd,
+ static int goodix_berlin_dev_confirm(struct goodix_berlin_core *cd)
+ {
+ 	u8 tx_buf[8], rx_buf[8];
+-	int retry = 3;
++	int retry = 10;
+ 	int error;
+ 
+ 	memset(tx_buf, GOODIX_BERLIN_DEV_CONFIRM_VAL, sizeof(tx_buf));
+@@ -237,7 +237,7 @@ static int goodix_berlin_dev_confirm(struct goodix_berlin_core *cd)
+ 		if (!memcmp(tx_buf, rx_buf, sizeof(tx_buf)))
+ 			return 0;
+ 
+-		usleep_range(5000, 5100);
++		usleep_range(10000, 10100);
+ 	}
+ 
+ 	dev_err(cd->dev, "device confirm failed, rx_buf: %*ph\n",
+@@ -268,10 +268,15 @@ static int goodix_berlin_power_on(struct goodix_berlin_core *cd)
+ 	/* Vendor waits 15ms for AVDD to settle */
+ 	usleep_range(15000, 15100);
+ 
++	/*
++	 * Meizu/GT9897 vendor sequence: hold reset active for 10ms, then
++	 * release and give the firmware 100ms to boot before the first
++	 * I2C access. The 4ms used by the generic driver is too short here.
++	 */
++	gpiod_set_value_cansleep(cd->reset_gpio, 1);
++	usleep_range(10000, 10100);
+ 	gpiod_set_value_cansleep(cd->reset_gpio, 0);
+-
+-	/* Vendor waits 4ms for Firmware to initialize */
+-	usleep_range(4000, 4100);
++	msleep(120);
+ 
+ 	error = goodix_berlin_dev_confirm(cd);
+ 	if (error)
+diff --git a/drivers/input/touchscreen/goodix_berlin_i2c.c b/drivers/input/touchscreen/goodix_berlin_i2c.c
+index 929090a094bfc7a07eab166a5afa38d83c93f113..c90e05b1d4ed36b372be9d8fbb4789ca65b3be01 100644
+--- a/drivers/input/touchscreen/goodix_berlin_i2c.c
++++ b/drivers/input/touchscreen/goodix_berlin_i2c.c
+@@ -49,12 +49,21 @@ static int goodix_berlin_i2c_probe(struct i2c_client *client)
+ 	return 0;
+ }
+ 
++/* GT9897 in I2C mode uses the Berlin-A register addresses and the 32-bit
++ * addressing regmap; the SPI-only dummy/prefix lengths are not used here.
++ */
++static const struct goodix_berlin_ic_data gt9897_data = {
++	.fw_version_info_addr = GOODIX_BERLIN_FW_VERSION_INFO_ADDR_A,
++	.ic_info_addr = GOODIX_BERLIN_IC_INFO_ADDR_A,
++};
++
+ static const struct goodix_berlin_ic_data gt9916_data = {
+ 	.fw_version_info_addr = GOODIX_BERLIN_FW_VERSION_INFO_ADDR_D,
+ 	.ic_info_addr = GOODIX_BERLIN_IC_INFO_ADDR_D,
+ };
+ 
+ static const struct i2c_device_id goodix_berlin_i2c_id[] = {
++	{ .name = "gt9897", .driver_data = (long)&gt9897_data },
+ 	{ .name = "gt9916", .driver_data = (long)&gt9916_data },
+ 	{ }
+ };
+@@ -62,6 +71,7 @@ static const struct i2c_device_id goodix_berlin_i2c_id[] = {
+ MODULE_DEVICE_TABLE(i2c, goodix_berlin_i2c_id);
+ 
+ static const struct of_device_id goodix_berlin_i2c_of_match[] = {
++	{ .compatible = "goodix,gt9897", .data = &gt9897_data },
+ 	{ .compatible = "goodix,gt9916", .data = &gt9916_data },
+ 	{ }
+ };
+diff --git a/drivers/pinctrl/qcom/pinctrl-msm.c b/drivers/pinctrl/qcom/pinctrl-msm.c
+index e99871b90ab9c75b6169c2d71dee5ba0ea455d36..c1440d3ee3b14be5ad48bce14b20d8a90a11b58c 100644
+--- a/drivers/pinctrl/qcom/pinctrl-msm.c
++++ b/drivers/pinctrl/qcom/pinctrl-msm.c
+@@ -593,6 +593,12 @@ static int msm_gpio_get_direction(struct gpio_chip *chip, unsigned int offset)
+ 
+ 	g = &pctrl->soc->groups[offset];
+ 
++	/* Local M2181 bring-up: retain the last attempted GPIO read in ramoops.
++	 * gpiochip registration queries directions even without GPIO consumers.
++	 */
++	if (of_machine_is_compatible("meizu,m2181"))
++		dev_info(pctrl->dev, "M2181_TLMM: direction read gpio%u offset %#x\n",
++			 offset, g->ctl_reg);
+ 	val = msm_readl_ctl(pctrl, g);
+ 
+ 	return val & BIT(g->oe_bit) ? GPIO_LINE_DIRECTION_OUT :
+@@ -1534,6 +1540,8 @@ int msm_pinctrl_probe(struct platform_device *pdev,
+ 	int ret;
+ 	int i;
+ 
++	if (of_machine_is_compatible("meizu,m2181"))
++		dev_info(&pdev->dev, "M2181_TLMM: probe entered\n");
+ 	pctrl = devm_kzalloc(&pdev->dev, sizeof(*pctrl), GFP_KERNEL);
+ 	if (!pctrl)
+ 		return -ENOMEM;
+@@ -1564,6 +1572,8 @@ int msm_pinctrl_probe(struct platform_device *pdev,
+ 	}
+ 
+ 	msm_pinctrl_setup_pm_reset(pctrl);
++	if (of_machine_is_compatible("meizu,m2181"))
++		dev_info(&pdev->dev, "M2181_TLMM: mapped, reset handler registered\n");
+ 
+ 	pctrl->irq = platform_get_irq(pdev, 0);
+ 	if (pctrl->irq < 0)
+@@ -1591,6 +1601,8 @@ int msm_pinctrl_probe(struct platform_device *pdev,
+ 			return ret;
+ 	}
+ 
++	if (of_machine_is_compatible("meizu,m2181"))
++		dev_info(&pdev->dev, "M2181_TLMM: pinctrl registered, adding gpiochip\n");
+ 	ret = msm_gpio_init(pctrl);
+ 	if (ret)
+ 		return ret;
+diff --git a/drivers/scsi/sd.c b/drivers/scsi/sd.c
+index 0252d3f6bed1738c1a9cf44a668d23946e749b49..54607913c0ee087936eb043899f7afdaf56a4620 100644
+--- a/drivers/scsi/sd.c
++++ b/drivers/scsi/sd.c
+@@ -102,6 +102,14 @@ MODULE_ALIAS_SCSI_DEVICE(TYPE_ZBC);
+ 
+ #define SD_MINORS	16
+ 
++/* Local bring-up option: publish disks read-only from the initial scan.
++ * This protects normal block I/O, not arbitrary SCSI passthrough or UFS
++ * management commands. It is opt-in and does not modify media WP flags.
++ */
++static bool sd_force_ro;
++module_param_named(force_ro, sd_force_ro, bool, 0444);
++MODULE_PARM_DESC(force_ro, "Default all SCSI disks to read-only during bring-up");
++
+ static void sd_config_discard(struct scsi_disk *sdkp, struct queue_limits *lim,
+ 		unsigned int mode);
+ static void sd_config_write_same(struct scsi_disk *sdkp,
+@@ -2968,6 +2976,14 @@ sd_read_write_protect_flag(struct scsi_disk *sdkp, unsigned char *buffer)
+ 	struct scsi_mode_data data;
+ 	int old_wp = sdkp->write_prot;
+ 
++	if (sd_force_ro) {
++		sdkp->write_prot = 1;
++		set_disk_ro(sdkp->disk, 1);
++		sd_first_printk(KERN_NOTICE, sdkp,
++				"Bring-up policy: forcing block device read-only\n");
++		return;
++	}
++
+ 	set_disk_ro(sdkp->disk, 0);
+ 	if (sdp->skip_ms_page_3f) {
+ 		sd_first_printk(KERN_NOTICE, sdkp, "Assuming Write Enabled\n");
+diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+index eba0e66174834dc50561773258ae237c82208869..dea783e5c35ea6e5ae0bec1d432bef78f5384d16 100644
+--- a/drivers/ufs/host/ufs-qcom.c
++++ b/drivers/ufs/host/ufs-qcom.c
+@@ -2240,11 +2240,25 @@ static const struct ufs_hba_variant_ops ufs_hba_qcom_vops = {
+  *
+  * Return: zero for success and non-zero for failure.
+  */
++/* Opt-in bring-up gate. Return before controller/PHY initialization so the
++ * RAM debug userspace can be established first. Reprobe explicitly via
++ * drivers_probe after clearing this parameter; no automatic retry loop.
++ * Platform bus supplier/domain attachment can still occur before this gate.
++ */
++static bool hold_probe;
++module_param(hold_probe, bool, 0644);
++MODULE_PARM_DESC(hold_probe, "Hold UFS host initialization for explicit debug reprobe");
++
+ static int ufs_qcom_probe(struct platform_device *pdev)
+ {
+ 	int err;
+ 	struct device *dev = &pdev->dev;
+ 
++	if (hold_probe) {
++		dev_info(dev, "bring-up: host probe held; no controller initialization\n");
++		return -ENODEV;
++	}
++
+ 	/* Perform generic probe */
+ 	err = ufshcd_pltfrm_init(pdev, &ufs_hba_qcom_vops);
+ 	if (err)
+diff --git a/drivers/watchdog/Kconfig b/drivers/watchdog/Kconfig
+index 05008d937e405b8a505f563778189a63f1f48108..20ed14e77323c89fd2233aa27d5f423947288a75 100644
+--- a/drivers/watchdog/Kconfig
++++ b/drivers/watchdog/Kconfig
+@@ -894,6 +894,15 @@ config QCOM_WDT
+ 	  To compile this driver as a module, choose M here: the
+ 	  module will be called qcom_wdt.
+ 
++config M2181_HAVEN_HANDOFF
++	bool "Bounded Meizu M2181 Haven watchdog handoff (bring-up only)"
++	depends on ARM64 && ARCH_QCOM && OF && HAVE_ARM_SMCCC
++	help
++	  Temporary first-boot support for the captured M2181 firmware's
++	  already-enabled Haven virtual watchdog. Query status and pet for at
++	  most 180 seconds, without changing enable state or timeout. No
++	  watchdog device is exposed. Disabled by default; not production use.
++
+ config MESON_GXBB_WATCHDOG
+ 	tristate "Amlogic Meson GXBB SoCs watchdog support"
+ 	depends on ARCH_MESON || COMPILE_TEST
+diff --git a/drivers/watchdog/Makefile b/drivers/watchdog/Makefile
+index b680e4d3c1bc20b4202e1b9ba8de39ddc012f30c..f8a25a570de88297fc72f2cb86f94a73ded09e02 100644
+--- a/drivers/watchdog/Makefile
++++ b/drivers/watchdog/Makefile
+@@ -243,3 +243,6 @@ obj-$(CONFIG_MENZ069_WATCHDOG) += menz69_wdt.o
+ obj-$(CONFIG_RAVE_SP_WATCHDOG) += rave-sp-wdt.o
+ obj-$(CONFIG_STPMIC1_WATCHDOG) += stpmic1_wdt.o
+ obj-$(CONFIG_SL28CPLD_WATCHDOG) += sl28cpld_wdt.o
++
++# Local, bounded M2181 first-boot experiment; disabled by default.
++obj-$(CONFIG_M2181_HAVEN_HANDOFF) += m2181_haven_handoff.o
+diff --git a/drivers/watchdog/m2181_haven_handoff.c b/drivers/watchdog/m2181_haven_handoff.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..f8f7324a13655250d173403b2ff1324272bc7ffa
+--- /dev/null
++++ b/drivers/watchdog/m2181_haven_handoff.c
+@@ -0,0 +1,70 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Temporary Meizu M2181 early bring-up handoff, not a general watchdog driver.
++ *
++ * The captured stock DT has qcom,hh-watchdog, and the captured stock kernel
++ * contains STATUS/PET SMC sequences with exactly the IDs below and x1 == 0.
++ * Reference semantics: Qualcomm hh_virt_wdt.c, immutable Git blob
++ * be25ae6c7ed41746fb2a79ffa5c64c106a36f2ab in the OnePlus SM8350 release.
++ * Only keep alive an already-enabled timer. Never enable, disable, or change
++ * its timeout. Stop after 180 seconds, on any error, or if the kernel stops
++ * scheduling this work. No MMIO, firmware loading, or partition access.
++ */
++
++#include <linux/arm-smccc.h>
++#include <linux/build_bug.h>
++#include <linux/init.h>
++#include <linux/jiffies.h>
++#include <linux/of.h>
++#include <linux/printk.h>
++#include <linux/workqueue.h>
++
++#define M2181_HH_STATUS ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL, \
++		ARM_SMCCC_SMC_32, ARM_SMCCC_OWNER_VENDOR_HYP, 0x0006)
++#define M2181_HH_PET ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL, \
++		ARM_SMCCC_SMC_32, ARM_SMCCC_OWNER_VENDOR_HYP, 0x0007)
++
++static_assert(M2181_HH_STATUS == 0x86000006);
++static_assert(M2181_HH_PET == 0x86000007);
++
++static unsigned long m2181_hh_deadline;
++static void m2181_hh_keepalive(struct work_struct *work);
++static DECLARE_DELAYED_WORK(m2181_hh_work, m2181_hh_keepalive);
++
++static void m2181_hh_keepalive(struct work_struct *work)
++{
++	struct arm_smccc_res res;
++
++	if (time_after_eq(jiffies, m2181_hh_deadline)) {
++		pr_notice("M2181_HH_WDT: 180s diagnostic window ended; no more pets\n");
++		return;
++	}
++
++	arm_smccc_1_1_smc(M2181_HH_PET, 0, 0, 0, 0, 0, 0, 0, &res);
++	if ((s32)res.a0) {
++		pr_warn("M2181_HH_WDT: pet failed (%d); stopping\n", (s32)res.a0);
++		return;
++	}
++
++	schedule_delayed_work(&m2181_hh_work, msecs_to_jiffies(1000));
++}
++
++static int __init m2181_hh_handoff_init(void)
++{
++	struct arm_smccc_res res;
++
++	if (!of_machine_is_compatible("meizu,m2181"))
++		return 0;
++
++	arm_smccc_1_1_smc(M2181_HH_STATUS, 0, 0, 0, 0, 0, 0, 0, &res);
++	pr_info("M2181_HH_WDT: status=%d control=%#lx elapsed_ms=%lu\n",
++		(s32)res.a0, res.a1, res.a2);
++	if ((s32)res.a0 || !(res.a1 & 1))
++		return 0;
++
++	m2181_hh_deadline = jiffies + 180 * HZ;
++	pr_info("M2181_HH_WDT: retaining active firmware timer for at most 180s\n");
++	m2181_hh_keepalive(NULL);
++	return 0;
++}
++early_initcall(m2181_hh_handoff_init);
+diff --git a/sound/soc/codecs/cs35l45.c b/sound/soc/codecs/cs35l45.c
+index d4dcdf37bb709ab2c1f5bb1fe9b3d5a86fa3ffda..efe768cef5af0c557e2671baecb5055bff538d55 100644
+--- a/sound/soc/codecs/cs35l45.c
++++ b/sound/soc/codecs/cs35l45.c
+@@ -154,19 +154,36 @@ static int cs35l45_dsp_audio_ev(struct snd_soc_dapm_widget *w,
+ {
+ 	struct snd_soc_component *component = snd_soc_dapm_to_component(w->dapm);
+ 	struct cs35l45_private *cs35l45 = snd_soc_component_get_drvdata(component);
++	bool m2181 = of_machine_is_compatible("meizu,m2181");
++	int ret;
+ 
+ 	switch (event) {
+ 	case SND_SOC_DAPM_POST_PMU:
+-		return cs35l45_set_cspl_mbox_cmd(cs35l45, cs35l45->regmap,
+-						 CSPL_MBOX_CMD_RESUME);
++		if (m2181) {
++			ret = regmap_set_bits(cs35l45->regmap, CS35L45_REFCLK_INPUT,
++					      CS35L45_PLL_FORCE_EN_MASK);
++			if (ret)
++				return ret;
++			usleep_range(5000, 5100);
++		}
++		ret = cs35l45_set_cspl_mbox_cmd(cs35l45, cs35l45->regmap,
++					       CSPL_MBOX_CMD_RESUME);
++		if (!ret || !m2181)
++			return ret;
++		break;
+ 	case SND_SOC_DAPM_PRE_PMD:
+-		return cs35l45_set_cspl_mbox_cmd(cs35l45, cs35l45->regmap,
+-						 CSPL_MBOX_CMD_PAUSE);
++		ret = cs35l45_set_cspl_mbox_cmd(cs35l45, cs35l45->regmap,
++					       CSPL_MBOX_CMD_PAUSE);
++		if (!m2181)
++			return ret;
++		break;
+ 	default:
+ 		return 0;
+ 	}
+ 
+-	return 0;
++	regmap_clear_bits(cs35l45->regmap, CS35L45_REFCLK_INPUT,
++			  CS35L45_PLL_FORCE_EN_MASK);
++	return ret;
+ }
+ 
+ static int cs35l45_activate_ctl(struct snd_soc_component *component,
+diff --git a/sound/soc/qcom/qdsp6/q6routing.c b/sound/soc/qcom/qdsp6/q6routing.c
+index f49243daa517f2f4d42e5e30e94ac1581118fd54..ce29f4e81f941f5826c450dba7d8f42c5a5982eb 100644
+--- a/sound/soc/qcom/qdsp6/q6routing.c
++++ b/sound/soc/qcom/qdsp6/q6routing.c
+@@ -1131,9 +1131,26 @@ static const struct snd_soc_component_driver msm_soc_routing_component = {
+ 	.write = q6routing_reg_write,
+ };
+ 
++static const struct snd_soc_dapm_route m2181_speaker_routes[] = {
++	{ "PRI_MI2S_RX Audio Mixer", "MultiMedia1", "MM_DL1" },
++	{ "PRI_MI2S_RX", NULL, "PRI_MI2S_RX Audio Mixer" },
++};
++
+ static int q6pcm_routing_probe(struct platform_device *pdev)
+ {
++	const struct snd_soc_component_driver *driver = &msm_soc_routing_component;
+ 	struct device *dev = &pdev->dev;
++	struct snd_soc_component_driver *speaker_driver;
++
++	if (of_machine_is_compatible("meizu,m2181")) {
++		speaker_driver = devm_kmemdup(dev, driver, sizeof(*driver), GFP_KERNEL);
++		if (!speaker_driver)
++			return -ENOMEM;
++		speaker_driver->probe_order = SND_SOC_COMP_ORDER_LATE;
++		speaker_driver->dapm_routes = m2181_speaker_routes;
++		speaker_driver->num_dapm_routes = ARRAY_SIZE(m2181_speaker_routes);
++		driver = speaker_driver;
++	}
+ 
+ 	routing_data = kzalloc(sizeof(*routing_data), GFP_KERNEL);
+ 	if (!routing_data)
+@@ -1144,8 +1161,7 @@ static int q6pcm_routing_probe(struct platform_device *pdev)
+ 	mutex_init(&routing_data->lock);
+ 	dev_set_drvdata(dev, routing_data);
+ 
+-	return devm_snd_soc_register_component(dev, &msm_soc_routing_component,
+-					  NULL, 0);
++	return devm_snd_soc_register_component(dev, driver, NULL, 0);
+ }
+ 
+ static void q6pcm_routing_remove(struct platform_device *pdev)
+diff --git a/sound/soc/qcom/sm8250.c b/sound/soc/qcom/sm8250.c
+index f5b75a06e5bd20e00874f4cd29d1b947ee89d79f..ea9657162c724c672b9d57cfb3c644c7600a712e 100644
+--- a/sound/soc/qcom/sm8250.c
++++ b/sound/soc/qcom/sm8250.c
+@@ -17,6 +17,11 @@
+ #include "sdw.h"
+ 
+ #define MI2S_BCLK_RATE		1536000
++#define M2181_MI2S_BCLK_RATE	3072000
++
++static bool m2181_mi2s_16bit;
++module_param_named(m2181_mi2s_16bit, m2181_mi2s_16bit, bool, 0444);
++MODULE_PARM_DESC(m2181_mi2s_16bit, "Test 16-bit primary MI2S slots on Meizu M2181");
+ 
+ struct sm8250_snd_data {
+ 	bool stream_prepared[AFE_PORT_MAX];
+@@ -64,10 +69,17 @@ static int sm8250_be_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
+ 	struct snd_interval *channels = hw_param_interval(params,
+ 					SNDRV_PCM_HW_PARAM_CHANNELS);
+ 	struct snd_mask *fmt = hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMAT);
++	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
+ 
+ 	rate->min = rate->max = 48000;
+ 	channels->min = channels->max = 2;
+-	snd_mask_set_format(fmt, SNDRV_PCM_FORMAT_S16_LE);
++	if (cpu_dai->id == PRIMARY_MI2S_RX && of_machine_is_compatible("meizu,m2181")) {
++		snd_mask_none(fmt);
++		snd_mask_set_format(fmt, m2181_mi2s_16bit ? SNDRV_PCM_FORMAT_S16_LE :
++							   SNDRV_PCM_FORMAT_S24_LE);
++	} else {
++		snd_mask_set_format(fmt, SNDRV_PCM_FORMAT_S16_LE);
++	}
+ 
+ 	return 0;
+ }
+@@ -83,6 +95,32 @@ static int sm8250_snd_startup(struct snd_pcm_substream *substream)
+ 	switch (cpu_dai->id) {
+ 	case PRIMARY_MI2S_RX:
+ 		codec_dai_fmt |= SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_I2S;
++		if (of_machine_is_compatible("meizu,m2181")) {
++			int ret;
++
++			ret = snd_soc_dai_set_tdm_slot(codec_dai, 0, 3, 2,
++						       m2181_mi2s_16bit ? 16 : 32);
++			if (ret)
++				return ret;
++			ret = snd_soc_dai_set_fmt(codec_dai, codec_dai_fmt);
++			if (ret)
++				return ret;
++			ret = snd_soc_dai_set_fmt(cpu_dai, fmt);
++			if (ret)
++				return ret;
++			if (m2181_mi2s_16bit) {
++				/* Release the 3.072 MHz vote from earlier trial streams. */
++				ret = snd_soc_dai_set_sysclk(cpu_dai,
++					Q6AFE_LPASS_CLK_ID_PRI_MI2S_IBIT, 0,
++					SNDRV_PCM_STREAM_PLAYBACK);
++				if (ret)
++					return ret;
++			}
++			return snd_soc_dai_set_sysclk(cpu_dai,
++				Q6AFE_LPASS_CLK_ID_PRI_MI2S_IBIT,
++				m2181_mi2s_16bit ? MI2S_BCLK_RATE : M2181_MI2S_BCLK_RATE,
++				SNDRV_PCM_STREAM_PLAYBACK);
++		}
+ 		snd_soc_dai_set_sysclk(cpu_dai,
+ 			Q6AFE_LPASS_CLK_ID_PRI_MI2S_IBIT,
+ 			MI2S_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);

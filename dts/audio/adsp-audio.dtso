@@ -1,0 +1,33 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	fragment@0 {
+		target-path = "/smp2p-adsp";
+		__overlay__ {
+			status = "okay";
+		};
+	};
+
+	fragment@1 {
+		target-path = "/soc@0/remoteproc@3000000/glink-edge/fastrpc";
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+
+	fragment@2 {
+		target-path = "/soc@0/power-management@c300000";
+		__overlay__ {
+			status = "okay";
+		};
+	};
+
+	fragment@3 {
+		target-path = "/soc@0/remoteproc@3000000";
+		__overlay__ {
+			firmware-name = "qcom/meizu/m2181/adsp.mdt";
+			status = "okay";
+		};
+	};
+};

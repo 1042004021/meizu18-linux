@@ -1,0 +1,35 @@
+/dts-v1/;
+/plugin/;
+
+&{/soc@0/pinctrl@f100000} {
+	/* Match speaker-gpios.dtso with SD0 (126) also available. */
+	gpio-reserved-ranges = <0 2 3 1 6 18 28 2 32 20 56 8 65 17 83 11
+		97 24 122 3 129 50 180 23 204 4>;
+};
+
+&{/soc@0/pinctrl@f100000/speaker-mi2s-state} {
+	feedback-pins {
+		pins = "gpio126";
+		function = "mi2s0_data0";
+		bias-disable;
+		input-enable;
+	};
+};
+
+&audio_afe {
+	dai@11 { reg = <17>; qcom,sd-lines = <0>; };
+};
+
+&{/sound} {
+	mm2-dai-link {
+		link-name = "MultiMedia2";
+		cpu { sound-dai = <&audio_asm 1>; };
+	};
+
+	feedback-dai-link {
+		link-name = "Speaker Feedback";
+		cpu { sound-dai = <&audio_afe 17>; };
+		platform { sound-dai = <&audio_routing>; };
+		codec { sound-dai = <&speaker_amp 0>; };
+	};
+};

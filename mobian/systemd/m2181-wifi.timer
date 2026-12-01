@@ -1,0 +1,9 @@
+[Unit]
+Description=Start M2181 Wi-Fi bring-up after boot settles
+
+[Timer]
+OnBootSec=25s
+Unit=m2181-wifi.service
+
+[Install]
+WantedBy=timers.target

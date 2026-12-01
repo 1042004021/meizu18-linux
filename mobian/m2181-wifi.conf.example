@@ -1,0 +1,3 @@
+# Fill in the factory Wi-Fi MAC locally on each handset.
+WIFI_MAC=
+WIFI_INTERFACE=wlp1s0

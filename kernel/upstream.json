@@ -1,0 +1,8 @@
+{
+  "release": "v6.18",
+  "upstream_tag_commit": "7d0a66e4bb9081d75c82ec4957c50034cb0ea449",
+  "archive_url": "https://mirrors.tuna.tsinghua.edu.cn/kernel/v6.x/linux-6.18.tar.xz",
+  "checksum_url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc",
+  "sha256": "9106a4605da9e31ff17659d958782b815f9591ab308d03b0ee21aad6c7dced4b",
+  "verification": "SHA256 matched kernel.org HTTPS checksum list; PGP signature not yet verified"
+}

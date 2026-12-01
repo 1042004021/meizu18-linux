@@ -1,0 +1,26 @@
+# Meizu 18 Linux
+
+Linux and Mobian port for the Meizu 18 (M2181, Snapdragon 888 / SM8350). This repository is a development snapshot intended for bring-up and review.
+
+## Hardware status
+
+| Area | Verified on the development handset |
+| --- | --- |
+| CPU | All eight cores online with experimental CPU capability changes |
+| Desktop | Mobian with Phosh, built-in display and Goodix touch |
+| Display power | Brightness controls in Phosh. Physical brightness and flicker checks are pending. One same-boot wake succeeded with the experimental panel power sequence. Repeated wake is pending. |
+| Network | 5 GHz Wi-Fi and USB Ethernet recovery |
+| Audio | ADSP, ALSA playback and amplifier feedback. Built-in loudspeaker remains inaudible. General microphone capture is unverified. |
+| Docker | `overlay2` and host networking. Bridge NAT and published ports remain unverified. |
+
+## Source layout
+
+- `kernel/` records the Linux v6.18 base, a development patch and kernel configuration snapshots.
+- `dts/` contains the full device tree used by the daily eight-core image, the early USB device tree, and experimental ADSP and loudspeaker overlays.
+- `boot/` and `initramfs/` contain the boot shim, locked reference edits and early userspace sources.
+- `mobian/` contains the package and firmware manifests, Wi-Fi and USB configuration, and Phosh brightness and power-key integration.
+- `tools/` contains local panel-data generation, initramfs and audio-analysis tools.
+
+The daily DTB, embedded initramfs and boot image have been reproduced byte for byte with the documented local inputs. The boot image uses the retained Stage A1 kernel as an input. A clean source build and installation still need end-to-end validation. [Build guide](docs/build.md) · [Mobian setup](docs/mobian.md)
+
+The kernel patch and device tree retain their upstream SPDX notices. See `LICENSES/` for the corresponding texts. Board-specific firmware and generated panel data are local inputs.

@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.gnome.SettingsDaemon.Power
+Exec=/usr/local/lib/m2181/m2181-phosh-brightness.py

@@ -1,0 +1,170 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * EXPERIMENTAL, UNTESTED Meizu 18 / M2181 USB-only bring-up tree.
+ * Stock evidence: Flyme 10.5.0.1A, base-01 + production overlays 01..07.
+ * This is not an upstream-supported board or a flash-ready artifact.
+ * Runtime board selection and bootloader memory fixups remain unverified.
+ */
+/dts-v1/;
+
+#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+#include "sm8350.dtsi"
+
+/ {
+	model = "Meizu 18 (M2181), experimental USB bring-up";
+	compatible = "meizu,m2181", "qcom,sm8350";
+	chassis-type = "handset";
+
+	chosen {
+		/* Keep firmware-enabled rails/clocks until board consumers exist. */
+		bootargs = "rdinit=/init clk_ignore_unused pd_ignore_unused regulator_ignore_unused loglevel=8 ignore_loglevel panic=0";
+	};
+};
+
+/*
+ * Retain upstream fixed firmware reservations unless contradicted by stock.
+ * Correct the shifted modem/DSP carveouts before enabling any remoteproc.
+ * No RAM size is guessed: inherited memory/reg requires bootloader fixup.
+ */
+&reserved_memory {
+	/delete-node/ memory@88200000;
+	/delete-node/ memory@89700000;
+	/delete-node/ memory@8b500000;
+	/delete-node/ memory@8b510000;
+	/delete-node/ memory@8b51a000;
+	/delete-node/ memory@8b600000;
+	/delete-node/ memory@8b800000;
+	/* Generic HDK rmtfs overlaps the stock modem reservation. */
+	/delete-node/ memory@9b800000;
+
+	pil_slpi_mem: memory@88600000 {
+		reg = <0 0x88600000 0 0x1500000>;
+		no-map;
+	};
+
+	pil_cdsp_mem: memory@89b00000 {
+		reg = <0 0x89b00000 0 0x1e00000>;
+		no-map;
+	};
+
+	pil_ipa_fw_mem: memory@8b900000 {
+		reg = <0 0x8b900000 0 0x10000>;
+		no-map;
+	};
+
+	pil_ipa_gsi_mem: memory@8b910000 {
+		reg = <0 0x8b910000 0 0xa000>;
+		no-map;
+	};
+
+	pil_gpu_mem: memory@8b91a000 {
+		reg = <0 0x8b91a000 0 0x2000>;
+		no-map;
+	};
+
+	pil_spss_mem: memory@8ba00000 {
+		reg = <0 0x8ba00000 0 0x100000>;
+		no-map;
+	};
+
+	pil_modem_mem: memory@8bc00000 {
+		reg = <0 0x8bc00000 0 0x10000000>;
+		no-map;
+	};
+
+	ramoops@9f800000 {
+		compatible = "ramoops";
+		reg = <0 0x9f800000 0 0x200000>;
+		record-size = <0x80000>;
+		console-size = <0x80000>;
+		no-map;
+	};
+
+	memory@9fa00000 {
+		reg = <0 0x9fa00000 0 0x1000>;
+		no-map;
+	};
+
+	memory@e8600000 {
+		reg = <0 0xe8600000 0 0x100000>;
+		no-map;
+	};
+};
+
+&pil_adsp_mem {
+	reg = <0 0x86100000 0 0x2500000>;
+};
+
+&removed_mem {
+	/* Includes stock splash buffer 0xe1000000..0xe3300000. */
+	reg = <0 0xd8800000 0 0xfe00000>;
+};
+
+/*
+ * Only the three stock USB2 rails are described. Parent PMIC rail routing is
+ * intentionally not copied from an HDK. Firmware parent-rail state is relied
+ * on for this initial experiment; this is not a complete power topology.
+ */
+&apps_rsc {
+	regulators-0 {
+		compatible = "qcom,pm8350-rpmh-regulators";
+		qcom,pmic-id = "b";
+
+		vreg_l2b_3p07: ldo2 {
+			regulator-name = "pm8350_l2";
+			regulator-min-microvolt = <3072000>;
+			regulator-max-microvolt = <3072000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+
+		vreg_l5b_0p88: ldo5 {
+			regulator-name = "pm8350_l5";
+			regulator-min-microvolt = <880000>;
+			regulator-max-microvolt = <888000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+	};
+
+	regulators-1 {
+		compatible = "qcom,pm8350c-rpmh-regulators";
+		qcom,pmic-id = "c";
+
+		vreg_l1c_1p8: ldo1 {
+			regulator-name = "pm8350c_l1";
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <1800000>;
+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+		};
+	};
+};
+
+&usb_1 {
+	status = "okay";
+};
+
+&usb_1_dwc3 {
+	dr_mode = "peripheral";
+	maximum-speed = "high-speed";
+	phys = <&usb_1_hsphy>;
+	phy-names = "usb2-phy";
+	/* No Type-C/PMIC-glink role policy in this first peripheral-only tree. */
+};
+
+&usb_1_hsphy {
+	vdda-pll-supply = <&vreg_l5b_0p88>;
+	vdda18-supply = <&vreg_l1c_1p8>;
+	vdda33-supply = <&vreg_l2b_3p07>;
+	status = "okay";
+};
+
+/* Avoid probing or starting any of these during the RAM-only milestone. */
+&usb_1_qmpphy { status = "disabled"; };
+&usb_2 { status = "disabled"; };
+&ufs_mem_hc { status = "disabled"; };
+&ufs_mem_phy { status = "disabled"; };
+&adsp { status = "disabled"; };
+&slpi { status = "disabled"; };
+&cdsp { status = "disabled"; };
+&mpss { status = "disabled"; };
+&gpu { status = "disabled"; };
+&mdss { status = "disabled"; };

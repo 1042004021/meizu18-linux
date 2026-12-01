@@ -1,0 +1,9 @@
+[Unit]
+Description=M2181 WCN6851 Wi-Fi bring-up
+After=network-pre.target systemd-modules-load.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/m2181-wifi-up
+TimeoutStartSec=120

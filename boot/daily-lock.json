@@ -1,0 +1,7 @@
+{
+  "base_boot_sha256": "362b9e569f53eda6f1e667b6da3ac454dc8d890491f51c3518be52d0c355d7e6",
+  "base_kernel_sha256": "8d1d6f2d87f744bb511eda0d7711652bfd0f4e7abbcf89ffaa3bd3d163ef05f3",
+  "daily_kernel_sha256": "4a80a7bfd5f59ec0b4c0d082858d419f48685be11f0ccd06a23d9ef2e9d4745a",
+  "dtb_sha256": "cfc9d80aa8ca5ba2f79ab5d77e301f947d62b83989f15ef5280266aa84a3be32",
+  "daily_boot_sha256": "101360089dba7660423cb2d805d4d61cd50db3bd086473e7482cb79a95fdd43b"
+}

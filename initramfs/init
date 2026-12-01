@@ -1,0 +1,120 @@
+#!/bin/sh
+# USB-only bring-up environment. Never mounts or writes phone storage.
+export PATH=/bin:/sbin
+/bin/busybox --install -s /bin
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts /run /sys/kernel/config
+mount -t devpts devpts /dev/pts
+mount -t tmpfs tmpfs /run
+configfs_ready=0
+if mount -t configfs configfs /sys/kernel/config; then
+    configfs_ready=1
+fi
+
+echo "Meizu 18 mainline bring-up: USB serial root shell; no storage mounts"
+uname -a
+
+# Wait for built-in drivers to probe. No Android vendor modules are loaded.
+tries=0
+selected_udc=
+while [ "$tries" -lt 30 ]; do
+    for udc in /sys/class/udc/*; do
+        [ -e "$udc/uevent" ] || continue
+        selected_udc=${udc##*/}
+        break
+    done
+    [ -z "$selected_udc" ] || break
+    sleep 1
+    tries=$((tries + 1))
+done
+
+g=/sys/kernel/config/usb_gadget/m2181-debug
+if [ "$configfs_ready" -eq 1 ] && [ -n "$selected_udc" ] && mkdir -p "$g"; then
+    echo 0x1d6b > "$g/idVendor"
+    echo 0x0104 > "$g/idProduct"
+    echo 0x0200 > "$g/bcdUSB"
+    echo 0xef > "$g/bDeviceClass"
+    echo 0x02 > "$g/bDeviceSubClass"
+    echo 0x01 > "$g/bDeviceProtocol"
+    mkdir -p "$g/strings/0x409" "$g/configs/c.1/strings/0x409"
+    echo m2181-mainline-debug > "$g/strings/0x409/serialnumber"
+    echo Linux > "$g/strings/0x409/manufacturer"
+    echo 'M2181 USB bring-up' > "$g/strings/0x409/product"
+    echo 'Serial console and ECM' > "$g/configs/c.1/strings/0x409/configuration"
+    echo 100 > "$g/configs/c.1/MaxPower"
+    if mkdir "$g/functions/acm.usb0"; then
+        ln -s "$g/functions/acm.usb0" "$g/configs/c.1/acm.usb0"
+    fi
+    if mkdir "$g/functions/ecm.usb0"; then
+        echo 02:18:00:00:00:02 > "$g/functions/ecm.usb0/dev_addr"
+        echo 02:18:00:00:00:01 > "$g/functions/ecm.usb0/host_addr"
+        ln -s "$g/functions/ecm.usb0" "$g/configs/c.1/ecm.usb0"
+    fi
+    if echo "$selected_udc" > "$g/UDC"; then
+        echo "USB debug gadget bound to $selected_udc"
+    else
+        echo "ERROR: USB gadget binding failed; see /run/dmesg.txt"
+    fi
+else
+    echo "ERROR: configfs or UDC unavailable; see /run/dmesg.txt"
+fi
+
+ip link set lo up
+if [ -e /sys/class/net/usb0 ]; then
+    ip addr add 192.168.77.2/24 dev usb0
+    ip link set usb0 up
+fi
+echo 'USB ECM target address: 192.168.77.2/24; host may use 192.168.77.1/24.'
+echo 'No network login service is started. USB serial login is unauthenticated root.'
+echo 'This is an untested debug environment, not a Docker root filesystem.'
+dmesg > /run/dmesg.txt
+
+# --- Mobian rootfs bring-up ---
+log() { echo "M2181_INIT: $*" > /dev/kmsg 2>/dev/null; echo "M2181_INIT: $*"; }
+mkdir -p /newroot
+MODDIR=/lib/modules/6.18.0-m2181-bringup
+if [ -f "$MODDIR/phy-qcom-qmp-ufs.ko" ]; then
+    insmod "$MODDIR/phy-qcom-qmp-ufs.ko" 2>/dev/null || true
+    insmod "$MODDIR/ufs-qcom.ko" 2>/dev/null || true
+    insmod "$MODDIR/m2181_ufs2.ko" allow_hardware=1 2>/dev/null || true
+fi
+i=0
+while [ $i -lt 20 ]; do
+    [ -b /dev/sda22 ] && break
+    sleep 0.5
+    i=$((i + 1))
+done
+log "sda22 present=$([ -b /dev/sda22 ] && echo yes || echo no)"
+if [ -b /dev/sda22 ] && mount -o rw /dev/sda22 /newroot 2>/dev/null; then
+    log "root mounted"
+    log "lsbin: $(ls -l /newroot/usr/lib/systemd/systemd 2>&1 | tr -d "\n")"
+    log "testx rc=$([ -x /newroot/usr/lib/systemd/systemd ] && echo ok || echo missing) mountbin=$([ -x /newroot/bin/mount ] && echo ok || echo missing)"
+    if [ -x /newroot/usr/lib/systemd/systemd ]; then
+        mount --move /proc /newroot/proc 2>/dev/null || true
+        mount --move /sys /newroot/sys 2>/dev/null || true
+        mount --move /dev /newroot/dev 2>/dev/null || true
+        log "switching to systemd"
+        exec switch_root /newroot /sbin/init
+        log "switch_root returned, trying chroot"
+        exec chroot /newroot /sbin/init
+    fi
+    log "no init in rootfs, staying"
+else
+    log "root mount failed"
+fi
+
+while :; do
+    if [ -c /dev/ttyGS0 ]; then
+        if [ -x /newroot/bin/bash ]; then
+            getty -n -l /bin/mobian-shell -L ttyGS0 115200 vt100
+        else
+            getty -n -l /bin/sh -L ttyGS0 115200 vt100
+        fi
+    else
+        echo 'Waiting for USB serial; check DT/UDC/gadget drivers.'
+        sleep 10
+    fi
+    sleep 1
+done

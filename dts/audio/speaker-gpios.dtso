@@ -1,0 +1,16 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	fragment@0 {
+		target-path = "/soc@0/pinctrl@f100000";
+		__overlay__ {
+			/* Keep existing exclusions except the stock speaker bus,
+			 * primary MI2S playback pins, and speaker IRQ.
+			 */
+			gpio-reserved-ranges = <0 2 3 1 6 18 28 2
+				32 20 56 8 65 17 83 11 97 24 122 3 126 1 129 50
+				180 23 204 4>;
+		};
+	};
+};
