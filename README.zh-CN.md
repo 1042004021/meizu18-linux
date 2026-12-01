@@ -23,6 +23,6 @@
 - `mobian/` 包含软件包与固件清单、Wi‑Fi 和 USB 配置，以及 Phosh 亮度与电源键集成。
 - `tools/` 包含面板数据生成、initramfs 打包及音频分析工具。
 
-使用文档所列的本地输入，已逐字节重建日用 DTB、内置 initramfs 和 `boot.img`。日用 `boot.img` 依赖留档的 Stage A1 内核。开发内核和模块已从干净展开的 Linux v6.18 源码编译成功，开发镜像也通过了离线打包检查。全新 Mobian 根文件系统仍需上机验证。[构建手册](docs/build.zh-CN.md) · [Mobian 安装手册](docs/mobian.zh-CN.md)
+使用文档所列的本地输入，已逐字节重建日用 DTB、内置 initramfs 和 `boot.img`。日用 `boot.img` 依赖留档的 Stage A1 内核。从全新解压的 Linux v6.18 源码构建的开发内核，已使用新编译的 UFS 模块在实机启动现有 Mobian 系统。全新 Mobian 根文件系统仍需上机验证。[构建手册](docs/build.zh-CN.md) · [Mobian 安装手册](docs/mobian.zh-CN.md)
 
 内核补丁和设备树保留原有 SPDX 声明，许可证全文见 `LICENSES/`。设备专用固件和派生面板数据需要在本地准备。

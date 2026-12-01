@@ -6,6 +6,8 @@ The reference handset uses ARM64 Debian Bookworm packages, Phosh 0.24 and a devi
 
 The reference initramfs mounts the existing ext4 root on `/dev/sda22`, the Flyme `userdata` partition. Prepare the filesystem in a host directory first. Before any handset installation, verify the partition mapping and keep an offline backup of userdata, both boot slots, GPT and the existing boot-success policy. Use the existing recovery path for deployment. The commands below stage files in a host directory.
 
+Host validation completed an ARM64 Bookworm bootstrap and installed Phosh, Phoc, NetworkManager and OpenSSH in a fresh root directory. `dpkg --audit` reported no issues and the documented systemd units were enabled offline. The separate handset test booted the existing Mobian installation. See [handset boot results](build.md#handset-boot-test).
+
 ## Prepare Bookworm
 
 Run the bootstrap on an ARM64 Linux host. On x86-64 use `qemu-user-static` and registered ARM64 binfmt support for the second stage and subsequent chroot commands. Use a fresh directory rather than an existing mount point.
@@ -30,6 +32,8 @@ For a foreign bootstrap, pass `--foreign` to `debootstrap` and run `sudo chroot 
 ## Stage firmware and modules
 
 Collect the matching files from an offline backup of the working installation under `local/firmware`, using paths relative to `/usr/lib/firmware`. Verify them before copying. The six verified GPU files are available in the matching Flyme vendor image under `/firmware`. Create `local/firmware/qcom`, then extract each file with read-only `debugfs`. For example, run `debugfs -R 'dump /firmware/a660_zap.mdt local/firmware/qcom/a660_zap.mdt' local/vendor.img`. Debian `firmware-qcom-soc` also provides the GMU and SQE filenames. Check those bytes against the manifest before substituting them.
+
+Apply the firmware manifest after installing or upgrading firmware packages. The Bookworm package installed a different `qcom/a660_gmu.bin` during host validation. After staging the verified copy, all ten files in the target directory matched the manifest.
 
 For Wi-Fi the reference uses the `WLAN.HSP.1.1-01651` evaluation `amss.bin` with its matching `board.bin` and `m3.bin`. Keep the verified set from the working backup. The 19,348-byte REGDB comes from ChromiumOS linux-firmware commit `d233ddd89abe06448070471963a58c0a7da81d79`, path `ath11k/WCN6855/hw2.0/regdb.bin`. Decode the Gitiles `?format=TEXT` response with `base64 -d` and stage it under `hw1.1` as shown in the manifest. The matching board fallback controls the radio regulatory domain. Check `iw reg get` before using the radio in your jurisdiction. [Firmware manifest](../mobian/firmware.sha256)
 

@@ -107,6 +107,10 @@ python3 tools/rebuild-daily-boot.py \
 
 使用 LLVM 和 LLD 23.1.5、留档 initramfs 以及全新解压并打过补丁的 Linux v6.18 源码，已构建 ARM64 `Image` 和 1,390 个树内模块。六个外部模块目录均使用本次构建的 `Module.symvers` 编译成功，共生成九个模块，vermagic 均为 `6.18.0-m2181-bringup SMP preempt mod_unload aarch64`。开发启动镜像通过了离线打包脚本的内核和 DTB 检查。
 
-本次开发 `Image` 的 SHA-256 为 `8ae398b4e03d9e6a8642a307f364031d0f7ac9d8adc6427b7776805b06f4bab4`。该文件包含本次构建的本机元数据，哈希与留档 Stage A1 内核不同。开发镜像启动、外部模块加载及全新根文件系统均待上机验证。
+第一次构建的开发 `Image` 的 SHA-256 为 `8ae398b4e03d9e6a8642a307f364031d0f7ac9d8adc6427b7776805b06f4bab4`。该文件包含本次构建的本机元数据，哈希与留档 Stage A1 内核不同。
 
 随后用此次编译的三个 UFS 模块重新生成 initramfs，并从新 `Image` 中解压比对，确认嵌入内容逐字节一致。重新打包的开发镜像 SHA-256 为 `88007937842858076310d9fa4a185b92d6000bb6a93ae6e6e346de3f4089a739`。模块安装到独立的主机目录后，`depmod -e -F System.map` 未报告问题，`modprobe --show-depends` 能解析自定义 `ath11k_pci` 及其依赖。
+
+## 实机启动验证
+
+上述开发镜像已在 M2181 上成功启动 `/dev/sda22` 中现有的 Mobian 系统。新构建的 initramfs 拉起了 USB 以太网，并挂载 ext4 根文件系统。Phosh 已启动，DSI 接口和 Goodix 输入设备已注册，USB 和 5 GHz Wi‑Fi 均能通过 SSH 登录。开发配置启动了 CPU0。运行服务使用现有根文件系统及其已安装的模块。全新根文件系统及其重新编译的运行时模块仍待上机验证。恢复日用镜像后，八核均已上线，A/B 启动镜像和启动成功策略均通过校验。

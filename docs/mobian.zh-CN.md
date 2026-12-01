@@ -6,6 +6,8 @@
 
 参考 initramfs 从 `/dev/sda22` 挂载 ext4 根文件系统，该分区在 Flyme 中标记为 `userdata`。以下命令在主机目录中准备文件。部署到手机前，核实分区映射，离线备份 `userdata`、A/B 两个启动槽、GPT 和现有启动成功策略，再使用已验证的恢复路径部署。
 
+已在主机的新目录中完成 ARM64 Bookworm 引导，并安装 Phosh、Phoc、NetworkManager 和 OpenSSH。`dpkg --audit` 未报告问题，手册中的 systemd 服务已离线启用。实机启动测试使用了现有 Mobian 系统。[实机启动验证](build.zh-CN.md#实机启动验证)
+
 ## 准备 Bookworm 根文件系统
 
 在 ARM64 Linux 主机上可直接运行。若主机为 x86-64，安装 `qemu-user-static` 并注册 ARM64 binfmt 支持，供第二阶段及后续 `chroot` 使用。使用新目录作为目标。
@@ -32,6 +34,8 @@ sudo chroot "$rootfs" adduser mobian
 从正常运行系统的离线备份中收集匹配固件，放在 `local/firmware` 下，保留相对于 `/usr/lib/firmware` 的子目录结构。核对哈希后再复制。
 
 六个已校验的 GPU 文件位于配套 Flyme vendor 镜像的 `/firmware`，包括 GMU、SQE 和分段签名 ZAP 固件。创建 `local/firmware/qcom`，再用只读的 `debugfs` 逐个提取。提取 `a660_zap.mdt` 的命令为 `debugfs -R 'dump /firmware/a660_zap.mdt local/firmware/qcom/a660_zap.mdt' local/vendor.img`。Debian 的 `firmware-qcom-soc` 也提供同名的 GMU 和 SQE 文件，替换前需核对哈希。
+
+安装或升级固件软件包后，按清单复制并校验固件。主机验证期间，Bookworm 软件包安装的 `qcom/a660_gmu.bin` 与留档版本不同。复制已校验的留档文件后，目标目录中的十个文件均与清单匹配。
 
 Wi‑Fi 参考配置使用评估版 `WLAN.HSP.1.1-01651` 的 `amss.bin` 和配套的 `board.bin`、`m3.bin`，三者使用已验证的备份。19,348 字节的 REGDB 来自 ChromiumOS linux-firmware 提交 `d233ddd89abe06448070471963a58c0a7da81d79`，源路径为 `ath11k/WCN6855/hw2.0/regdb.bin`。用 `base64 -d` 解码 Gitiles 的 `?format=TEXT` 响应，按清单将文件放在 `hw1.1` 下。参考配置使用板级固件中的回退规则决定无线监管域，启用无线前用 `iw reg get` 确认符合当地要求。[固件校验清单](../mobian/firmware.sha256)
 

@@ -113,6 +113,10 @@ The [Mobian setup notes](mobian.md) describe the runtime files and firmware inpu
 
 With LLVM and LLD 23.1.5 and the retained initramfs, the patched Linux v6.18 tree built an ARM64 `Image` and 1,390 in-tree modules. All six external module directories built against its `Module.symvers`, producing nine modules with vermagic `6.18.0-m2181-bringup SMP preempt mod_unload aarch64`. The development boot image passed the packer's offline kernel and DTB checks.
 
-The development `Image` had SHA-256 `8ae398b4e03d9e6a8642a307f364031d0f7ac9d8adc6427b7776805b06f4bab4` in this run. It differs from the retained Stage A1 kernel and includes this run's local build metadata. The development image, external module loads and the clean root filesystem still need handset testing.
+The first development `Image` had SHA-256 `8ae398b4e03d9e6a8642a307f364031d0f7ac9d8adc6427b7776805b06f4bab4`. It includes this run's local build metadata and has a different hash from the retained Stage A1 kernel.
 
 A follow-up build generated an initramfs from the three newly built UFS modules. Decompressing the archive from the new `Image` reproduced the generated archive byte for byte. The repacked development image had SHA-256 `88007937842858076310d9fa4a185b92d6000bb6a93ae6e6e346de3f4089a739`. With the modules installed to a staging directory on the host, `depmod -e -F System.map` reported no issues and `modprobe --show-depends` resolved the custom `ath11k_pci` dependency chain.
+
+## Handset boot test
+
+The follow-up development image booted on the M2181 with the existing Mobian root on `/dev/sda22`. The rebuilt initramfs brought up USB Ethernet and mounted the ext4 root. Phosh started, the DSI connector and Goodix input device registered, and SSH worked over USB and 5 GHz Wi-Fi. The development configuration brought CPU0 online. Runtime services used the existing root filesystem and its installed modules. The clean root filesystem and its rebuilt runtime modules still need handset validation. After restoring the daily image, all eight cores came online and the A/B boot images and boot-success policy passed checksum verification.

@@ -23,6 +23,6 @@ Linux and Mobian port for the Meizu 18 (M2181, Snapdragon 888 / SM8350). This re
 - `mobian/` contains the package and firmware manifests, Wi-Fi and USB configuration, and Phosh brightness and power-key integration.
 - `tools/` contains local panel-data generation, initramfs and audio-analysis tools.
 
-The daily DTB, embedded initramfs and boot image have been reproduced byte for byte with the documented local inputs. The boot image uses the retained Stage A1 kernel as an input. The development kernel and modules compiled from a fresh Linux v6.18 extraction, and the development image passed offline packaging checks. A clean Mobian installation and boot on the handset remain to be validated. [Build guide](docs/build.md) · [Mobian setup](docs/mobian.md)
+The daily DTB, embedded initramfs and boot image have been reproduced byte for byte with the documented local inputs. The boot image uses the retained Stage A1 kernel as an input. The development kernel compiled from a fresh Linux v6.18 extraction and booted the existing Mobian installation on the handset with newly built UFS modules. A clean Mobian installation on the handset remains to be validated. [Build guide](docs/build.md) · [Mobian setup](docs/mobian.md)
 
 The kernel patch and device tree retain their upstream SPDX notices. See `LICENSES/` for the corresponding texts. Board-specific firmware and generated panel data are local inputs.
