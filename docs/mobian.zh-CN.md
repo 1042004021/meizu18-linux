@@ -1,6 +1,6 @@
 # 魅族 18 Mobian 安装手册
 
-[English](mobian.md) · [项目首页](../README.zh-CN.md)
+[English](mobian.md) · [项目首页](../README.zh-CN.md) · [Fastboot 刷入与回滚](flash.zh-CN.md)
 
 参考手机使用 ARM64 Debian Bookworm 软件包、Phosh 0.24 和设备专用内核。软件包清单记录了参考系统的实际版本，当前镜像源可能提供更新的 Bookworm 软件包。下文的全新根文件系统流程仍待实机验证。[参考软件包清单](../mobian/packages-arm64.tsv)
 

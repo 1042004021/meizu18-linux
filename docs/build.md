@@ -1,6 +1,8 @@
-# Prepare the source tree
+# Meizu 18 build guide
 
-[简体中文](build.zh-CN.md)
+[简体中文](build.zh-CN.md) · [Fastboot flashing and rollback](flash.md)
+
+## Prepare the source tree
 
 The base is Linux v6.18. Verify the archive against the SHA-256 recorded in `kernel/upstream.json`. The development patch describes the local source tree and may contain experimental changes beyond the daily image.
 

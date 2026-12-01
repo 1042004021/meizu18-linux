@@ -1,6 +1,6 @@
 # 魅族 18 构建手册
 
-[English](build.md) · [项目首页](../README.zh-CN.md)
+[English](build.md) · [项目首页](../README.zh-CN.md) · [Fastboot 刷入与回滚](flash.zh-CN.md)
 
 ## 准备源码
 

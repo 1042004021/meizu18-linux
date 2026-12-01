@@ -1,6 +1,6 @@
 # Stage the Mobian root filesystem
 
-[简体中文](mobian.zh-CN.md)
+[简体中文](mobian.zh-CN.md) · [Fastboot flashing and rollback](flash.md)
 
 The reference handset uses ARM64 Debian Bookworm packages, Phosh 0.24 and a device-specific kernel. The package manifest records the installed versions for comparison. Current Bookworm mirrors can supply newer package revisions. The clean root filesystem procedure below still needs an end-to-end handset test. [Reference package manifest](../mobian/packages-arm64.tsv)
 

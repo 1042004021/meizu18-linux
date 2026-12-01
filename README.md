@@ -4,6 +4,14 @@
 
 Linux and Mobian port for the Meizu 18 (M2181, Snapdragon 888 / SM8350). This repository is a development snapshot intended for bring-up and review.
 
+## Guides
+
+| Topic | English | 简体中文 |
+| --- | --- | --- |
+| Kernel, DTB, initramfs and boot image | [Build guide](docs/build.md) | [构建手册](docs/build.zh-CN.md) |
+| Fastboot flashing and rollback | [Flash guide](docs/flash.md) | [刷入与回滚手册](docs/flash.zh-CN.md) |
+| Mobian root filesystem | [Mobian setup](docs/mobian.md) | [Mobian 安装手册](docs/mobian.zh-CN.md) |
+
 ## Hardware status
 
 | Area | Verified on the development handset |

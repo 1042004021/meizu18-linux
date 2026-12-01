@@ -4,6 +4,12 @@
 
 本项目将 Linux 和 Mobian 移植到魅族 18（M2181，骁龙 888 / SM8350），当前版本供硬件调试和代码审阅使用。
 
+## 使用文档
+
+- 编译内核、设备树和 initramfs，生成启动镜像。 [构建手册](docs/build.zh-CN.md)
+- 检查 Fastboot 槽位、刷入启动镜像并恢复日用镜像。 [刷入与回滚手册](docs/flash.zh-CN.md)
+- 准备 Mobian 根文件系统、固件、驱动和服务。 [Mobian 安装手册](docs/mobian.zh-CN.md)
+
 ## 实机进度
 
 | 功能 | 验证状态 |
