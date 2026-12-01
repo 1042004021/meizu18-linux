@@ -1,5 +1,7 @@
 # Prepare the source tree
 
+[简体中文](build.zh-CN.md)
+
 The base is Linux v6.18. Verify the archive against the SHA-256 recorded in `kernel/upstream.json`. The development patch describes the local source tree and may contain experimental changes beyond the daily image.
 
 From the repository root, run these commands with a clean source directory, Git, Python 3 and a verified v6.18 archive at `local/linux-6.18.tar.xz`.
@@ -106,3 +108,9 @@ python3 tools/rebuild-daily-boot.py \
 ```
 
 The [Mobian setup notes](mobian.md) describe the runtime files and firmware inputs.
+
+## Host validation
+
+With LLVM and LLD 23.1.5 and the retained initramfs, the patched Linux v6.18 tree built an ARM64 `Image` and 1,390 in-tree modules. All six external module directories built against its `Module.symvers`, producing nine modules with vermagic `6.18.0-m2181-bringup SMP preempt mod_unload aarch64`. The development boot image passed the packer's offline kernel and DTB checks.
+
+The development `Image` had SHA-256 `8ae398b4e03d9e6a8642a307f364031d0f7ac9d8adc6427b7776805b06f4bab4` in this run. It differs from the retained Stage A1 kernel and includes this run's local build metadata. The development image, external module loads and the clean root filesystem still need handset testing.

@@ -1,5 +1,7 @@
 # Stage the Mobian root filesystem
 
+[简体中文](mobian.zh-CN.md)
+
 The reference handset uses ARM64 Debian Bookworm packages, Phosh 0.24 and a device-specific kernel. The package manifest records the installed versions for comparison. Current Bookworm mirrors can supply newer package revisions. The clean root filesystem procedure below still needs an end-to-end handset test. [Reference package manifest](../mobian/packages-arm64.tsv)
 
 The reference initramfs mounts the existing ext4 root on `/dev/sda22`, the Flyme `userdata` partition. Prepare the filesystem in a host directory first. Before any handset installation, verify the partition mapping and keep an offline backup of userdata, both boot slots, GPT and the existing boot-success policy. Use the existing recovery path for deployment. The commands below stage files in a host directory.
