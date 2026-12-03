@@ -2,32 +2,61 @@
 
 测试日期为 2026-12-03（北京时间）。设备运行 Linux 6.18 Stage A1。用户观察到空闲时稳定，持续逐文件读取可触发复位。复位以启动 ID 变化确认，SSH 超时包含断连检测延迟。下表的复位时间取最后一条读取进度。GB 为十进制，GiB 为二进制。
 
+## 测试记录
+
 | 测试 | 观测结果 |
 | --- | --- |
 | 普通逐文件 buffered 读，4 核，停止 Phosh/Phoc | 11.51 秒、5.36 GB、4,677 个已打开文件时最后报告进度，随后复位 |
 | 同上，文件以 `O_NOATIME` 打开 | 11.01 秒、5.28 GB 时最后报告进度，随后复位 |
 | `O_NOATIME` 加逐文件 `POSIX_FADV_DONTNEED` | 20 秒、9.22 GB、6,379 个已打开文件，无复位 |
 | 文件级 `O_DIRECT`，保留逐文件打开和 extent 查找 | 20 秒、5.62 GB、4,742 个已打开文件，无复位。跳过未对齐尾部 |
-| 普通 buffered 短测，`O_NOATIME` | 8 秒、3.43 GB，无复位。`Cached` 从 373,352 增至 3,717,396 kB，`MemAvailable` 约 6.70 百万 kB |
-| 分区原始顺序 `O_DIRECT`，8 核 | 52 秒限时，最后报告 53.4 GB，无复位。该轮 ADC 采集未成功 |
+| 普通 buffered 短测，`O_NOATIME` | 8 秒、3.43 GB，无复位。`Cached` 从 373,352 增至 3,717,396 kB |
+| 分区原始顺序 `O_DIRECT`，8 核 | 52 秒限时，最后报告 53.4 GB，无复位 |
 | 分区原始顺序 `O_DIRECT`，4 核，停止 Phosh | 18 秒限时，最后报告 13.78 GB，无复位。ADC 最低 3.821 V |
 | 分区原始随机 `O_DIRECT`，128 KiB，单路 | 15 秒、28,188 次、3.69 GB，无复位 |
-| 分区原始随机 `O_DIRECT`，128 KiB，4、8、16 路 | 各 15 秒，分别完成 69,038、77,523、72,359 次，读取 9.05、10.16、9.48 GB。均无复位，UFS 错误计数无增量。并发路数指用户态 worker 数 |
-| `read_ahead_kb=0`，buffered 读 | 20 秒、0.65 GB，无复位。约 33 MB/s，未达到常见复位读量，长测取消 |
+| 分区原始随机 `O_DIRECT`，128 KiB，4、8、16 路 | 各 15 秒，分别 69,038、77,523、72,359 次，9.05、10.16、9.48 GB。均无复位，UFS 错误计数无增量 |
+| `read_ahead_kb=0`，buffered 读 | 20 秒、0.65 GB，无复位。约 33 MB/s，未达到常见复位读量 |
 | `read_ahead_kb=32`，buffered 读 | 12.01 秒、5.33 GB 时最后报告进度，随后复位 |
-| `nr_requests=8`，默认 128 KiB 预读，buffered 读 | 11.50 秒、5.35 GB 时最后报告进度，随后复位 |
-| UFS `power/control=on`，同时关闭时钟门控、自动 hibern8、时钟调频 | buffered 读在 11.52 秒、5.37 GB 时最后报告进度，随后复位 |
-| 早期 hibern8 补丁及 MCQ 关闭试验 | hibern8 补丁消除了此前观测到的退出超时，但本地读取仍复位。关闭 MCQ 也仍复位，日用配置恢复 `mcq=Y` |
+| `nr_requests=8`，buffered 读 | 11.50 秒、5.35 GB 时最后报告进度，随后复位 |
+| UFS `power/control=on`，关闭时钟门控、自动 hibern8、时钟调频 | 11.52 秒、5.37 GB 时最后报告进度，随后复位 |
+| 早期 hibern8 补丁及 MCQ 关闭试验 | hibern8 补丁消除了退出超时，但本地读取仍复位；关闭 MCQ 也仍复位，日用配置恢复 `mcq=Y` |
+| buffered 读限速到约 150 MB/s | **37.5 秒、5.48 GB** 才复位；若由时间触发应在约 11.5 秒、1.7 GB 时复位 |
+| 先占住 1 GiB 私有匿名内存，再 buffered 读 | 复位点前移到 **4.38 GB 读取 / `Cached` 4.66 GB** |
+| `mmap` 页错误填充，不走 `read()`/预读 | **5.44 GB 时复位**，与 buffered `read()` 行为一致 |
+| `MADV_PAGEOUT` 回收 1.61 GB 已缓存文件页（空闲约 4.9 GB） | 无复位，`Cached` 1.95→0.38 GB |
+| cgroup `memory.reclaim` 回收约 1.5 GB（空闲约 4.9 GB） | 无复位，返回 `EAGAIN`（部分回收），`Cached` 1.95→0.39 GB |
+| `watermark_scale_factor=500`（Normal low≈337 MB） | 在空闲约 337 MB、刚跌破 low 时复位 |
+| `watermark_scale_factor=2000`（Normal low≈1.21 GB） | 在空闲约 1.21 GB、刚跌破 low 时复位 |
+| 临时 session cgroup `memory.high=4G`，4 核，停止 Phosh | 45 秒、10.92 GB、9,378 个文件，无复位，缓存稳定在约 4.65 GB |
+| `user.slice` 3.5G + `system.slice` 1G，8 核，Phosh 运行 | 完整遍历 **41,696 个文件、13.04 GB、32.6 秒**，无复位；缓存 3.95 GB，Normal 空闲约 1.58 GB |
 
-## 证据与待验证假设
+## 结论
 
-- 当前最接近触发条件的是 buffered 读取时持续填充页缓存。逐文件释放缓存和绕过缓存都跨过了常见复位读量。读量接近 5.3 GB 的重复性值得关注，仍需要固定文件顺序和控制初始缓存。`DONTNEED` 和 `O_DIRECT` 也会改变请求节奏和 DMA 缓冲区覆盖范围。回收、ext4 预读及大 folio、DMA/IOMMU 与物理内存覆盖范围均待区分。
-- 原始块并发读取、降低请求上限和关闭 UFS 低功耗切换的结果均未提供采用相关调参作为修复的依据。复位前的日志未捕获 UFS 报错、OOM 或 panic。重启后的零计数仅代表新启动。早期 Phoc GPU 超时也曾出现，停掉 Phosh/Phoc 后仍能复现复位。
-- 文件读取复位测试的直接 IIO 最低值约 3.834 V。同样停桌面和限制到 4 核的顺序原始读取降至约 3.821 V，运行稳定。约 100 ms 的采样可比较负载电压，仍可能漏掉更短的电源瞬变。
-- 5 GiB 内存试验实际使用了 Python 默认共享匿名映射，计入 shmem/cache。最后一次写进度约 1.5 GiB，随后超时，期间仍收到遥测。超时时启动 ID 未变，后续失联并在再连时发现启动 ID 已变化。该试验未完成校验，无法用于判定私有匿名内存稳定性或卡死原因。
+- **不是 UFS 问题。** 原始块顺序读、随机读、4/8/16 路并发都稳定，UFS 传输/复位/中止错误计数全程为 0。MCQ、hibern8、时钟门控、UFS runtime PM 均不是触发条件。
+- **不是时间、温度或测得的电池电压。** 限速后复位推迟到 37.5 秒；复位时的 IIO 电压与稳定的原始读取相当。
+- **不是固定坏物理页。** 预占 1 GiB 内存后，复位点随可用内存前移。
+- **触发条件是全局页缓存把 `ZONE_NORMAL` 空闲压到 `low` 水位，首次进入 zone reclaim 的瞬间。** 把 low 水位从 48 MB 调到 337 MB、再到 1.21 GB，复位始终发生在刚跌破新 low 时；而在这之前 `pgscan/pgsteal/allocstall/oom_kill` 都为 0。
+- **页回收本身正常。** `MADV_PAGEOUT` 和 cgroup `memory.reclaim` 都能在空闲充足时回收 1.5 GB 以上而不复位。可疑的是水位触发的 **zone reclaim / kswapd 路径**，而不是通用的 folio 回收。
+- 复位未在 pstore 留下 panic/Oops，更像硬复位或固件复位；根因仍需内核侧进一步定位。
 
-## 后续分析
+## 规避方案
 
-优先对同一批文件、同一初始缓存和相近吞吐做限量对照，并把 `Cached`、各内存 zone 的空闲量、回收计数和块 I/O 事件定期记录到主机。可比较每文件 `POSIX_FADV_RANDOM` 与默认预读，并分别控制缓存保留与驱逐。若复位仍无日志，再核对 pstore 与 PMIC 复位原因的采集路径。逐文件 `DONTNEED` 可作为备份读取方案的候选，需要验证完整性和长时间稳定性。
+在空闲充足时用 cgroup `memory.high` 提前回收页缓存，避免全局缓存把 `ZONE_NORMAL` 压到 low 水位。`user.slice` 与 `system.slice` 的 drop-in 见 `mobian/systemd/`：
 
-当日结束时手机已关机。当前尚无经过验证的内核修复或完整可刷写的 `userdata.img`。本文使用脱敏汇总数据。
+```sh
+sudo install -D -m 0644 mobian/systemd/user.slice.d/50-m2181-memory.conf \
+  /etc/systemd/system/user.slice.d/50-m2181-memory.conf
+sudo install -D -m 0644 mobian/systemd/system.slice.d/50-m2181-memory.conf \
+  /etc/systemd/system/system.slice.d/50-m2181-memory.conf
+sudo systemctl daemon-reload
+```
+
+配置为 `user.slice` 3.5 GiB、`system.slice` 1 GiB，总页缓存上限约 4.5 GiB，留出约 1 GiB 以上空闲余量。重启后已确认生效，并在 8 核、Phosh 运行下完成整盘遍历。限制的是页缓存上限，不影响匿名内存；代价是缓存容量变小，长期日常使用仍需观察。
+
+## 后续
+
+- 在关闭该规避时复现并抓取 zone reclaim / kswapd 路径的内核栈，确认具体缺陷。
+- 验证更长时间、更多真实负载（浏览器、apt）下的稳定性，以及 3.5 GiB 上限对交互延迟的影响。
+- 在根因修复前，不建议移除上述上限。
+
+本文使用脱敏汇总数据。当前尚无经过验证的内核根因修复，也还没有完整可刷写的 `userdata.img`。

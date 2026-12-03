@@ -20,6 +20,7 @@
 | 网络 | 已验证 5 GHz Wi‑Fi 和 USB 以太网恢复。 |
 | 音频 | ADSP、ALSA 播放通路和功放反馈已打通。内置扬声器仍无声，普通麦克风录音待测。 |
 | Docker | 已验证 `overlay2` 和主机网络。桥接 NAT 和端口发布待测。 |
+| 存储与页缓存 | 逐文件读取填充页缓存至 `ZONE_NORMAL` 低水位会触发硬复位，UFS 本身无错误。已用 `memory.high` 限制页缓存规避，详见 [排查记录](docs/storage-reset-2026-12-03.zh-CN.md)。 |
 
 ## 仓库内容
 

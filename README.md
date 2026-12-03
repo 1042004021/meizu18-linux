@@ -22,6 +22,7 @@ Linux and Mobian port for the Meizu 18 (M2181, Snapdragon 888 / SM8350). This re
 | Network | 5 GHz Wi-Fi and USB Ethernet recovery |
 | Audio | ADSP, ALSA playback and amplifier feedback. Built-in loudspeaker remains inaudible. General microphone capture is unverified. |
 | Docker | `overlay2` and host networking. Bridge NAT and published ports remain unverified. |
+| Storage / page cache | Filling page cache down to the `ZONE_NORMAL` low watermark hard-resets the handset; UFS itself shows no errors. Mitigated with a `memory.high` page-cache cap; see the [investigation notes](docs/storage-reset-2026-12-03.zh-CN.md) (Chinese). |
 
 ## Source layout
 
