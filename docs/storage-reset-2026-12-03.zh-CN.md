@@ -39,6 +39,16 @@
 - **页回收本身正常。** `MADV_PAGEOUT` 和 cgroup `memory.reclaim` 都能在空闲充足时回收 1.5 GB 以上而不复位。可疑的是水位触发的 **zone reclaim / kswapd 路径**，而不是通用的 folio 回收。
 - 复位未在 pstore 留下 panic/Oops，更像硬复位或固件复位；根因仍需内核侧进一步定位。
 
+## 卡死栈定位
+
+在解除缓存上限、全速遍历并复现后，用 50 ms 采样 `/proc/<pid>/stack`、每秒 SysRq `l` 和 `/dev/kmsg` 直写磁盘，抓到卡死瞬间：
+
+- 遍历进程处于 D 状态，栈为 `folio_wait_bit_common → filemap_get_pages → filemap_read → ext4_file_read_iter`，即在等一个不释放的页缓存 folio 锁；此时 `Cached` 约 5.4 GB、`MemFree` 约 1.2 GB。
+- 同一时刻 UFS 完成线程在 `ufshcd_compl_one_cqe → scsi_dma_unmap → iommu_unmap → arm_smmu_tlb_inv_range_s1`。
+- 随后所有需要写盘的日志也停止，说明 UFS 完成没有返回；约 6 秒后看门狗复位。
+
+已排除 ext4 large folio：把 `ext4_should_enable_large_folio()` 改为恒定 `false` 的开发内核仍在 5.55 GB 复位。当前最可疑的是 SM8350 的 SMMU TLB 失效/safe-wait 路径；主线只对 sdm845 调用了 `qcom_scm_qsmmu500_wait_safe_toggle(0)`，SM8350 走通用 `arm_mmu500_reset`。
+
 ## 规避方案
 
 在空闲充足时用 cgroup `memory.high` 提前回收页缓存，避免全局缓存把 `ZONE_NORMAL` 压到 low 水位。`user.slice` 与 `system.slice` 的 drop-in 见 `mobian/systemd/`：
@@ -57,6 +67,8 @@ sudo systemctl daemon-reload
 
 - 在关闭该规避时复现并抓取 zone reclaim / kswapd 路径的内核栈，确认具体缺陷。
 - 验证更长时间、更多真实负载（浏览器、apt）下的稳定性，以及 3.5 GiB 上限对交互延迟的影响。
+- 给 SM8350 增加 `qcom_scm_qsmmu500_wait_safe_toggle(0)` 或编程 safe-wait counter，验证 SMMU erratum。
+- 若 SMMU 方向不成立，再定位 folio 解锁路径与 UFS 完成线程的阻塞点。
 - 在根因修复前，不建议移除上述上限。
 
 本文使用脱敏汇总数据。当前尚无经过验证的内核根因修复，也还没有完整可刷写的 `userdata.img`。
