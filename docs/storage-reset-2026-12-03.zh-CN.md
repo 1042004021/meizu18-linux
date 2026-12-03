@@ -29,13 +29,14 @@
 | `watermark_scale_factor=2000`（Normal low≈1.21 GB） | 在空闲约 1.21 GB、刚跌破 low 时复位 |
 | 临时 session cgroup `memory.high=4G`，4 核，停止 Phosh | 45 秒、10.92 GB、9,378 个文件，无复位，缓存稳定在约 4.65 GB |
 | `user.slice` 3.5G + `system.slice` 1G，8 核，Phosh 运行 | 完整遍历 **41,696 个文件、13.04 GB、32.6 秒**，无复位；缓存 3.95 GB，Normal 空闲约 1.58 GB |
+| 私有匿名内存填充 6.5 GB，页缓存约 0.35 GB | `MemFree` 87 MB、`MemAvailable` 158 MB，direct reclaim 启动（`allocstall` 3、`pgscan_direct` 4708），**无复位** |
 
 ## 结论
 
 - **不是 UFS 问题。** 原始块顺序读、随机读、4/8/16 路并发都稳定，UFS 传输/复位/中止错误计数全程为 0。MCQ、hibern8、时钟门控、UFS runtime PM 均不是触发条件。
 - **不是时间、温度或测得的电池电压。** 限速后复位推迟到 37.5 秒；复位时的 IIO 电压与稳定的原始读取相当。
 - **不是固定坏物理页。** 预占 1 GiB 内存后，复位点随可用内存前移。
-- **触发条件是全局页缓存把 `ZONE_NORMAL` 空闲压到 `low` 水位，首次进入 zone reclaim 的瞬间。** 把 low 水位从 48 MB 调到 337 MB、再到 1.21 GB，复位始终发生在刚跌破新 low 时；而在这之前 `pgscan/pgsteal/allocstall/oom_kill` 都为 0。
+- **触发条件不是低空闲内存本身，而是低空闲内存下首次需要大量回收页缓存。** 6.5 GB 私有匿名内存把 `MemFree` 压到 87 MB 也没有复位；而页缓存填到 5.3–5.6 GB 时复位。把 low 水位从 48 MB 调到 337 MB、再到 1.21 GB，复位始终发生在刚跌破新 low 时。
 - **页回收本身正常。** `MADV_PAGEOUT` 和 cgroup `memory.reclaim` 都能在空闲充足时回收 1.5 GB 以上而不复位。可疑的是水位触发的 **zone reclaim / kswapd 路径**，而不是通用的 folio 回收。
 - 复位未在 pstore 留下 panic/Oops，更像硬复位或固件复位；根因仍需内核侧进一步定位。
 
