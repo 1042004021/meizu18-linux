@@ -57,6 +57,16 @@ SMMU 方向也做了两项运行验证：
 
 因此 SMMU 翻译模式被排除，问题仍在低水位页缓存回收与 UFS 完成/folio 解锁的交界处。
 
+## 公开资料对照
+
+- **CVE-2025-68821（fuse: fix readahead reclaim deadlock）** 的栈形状与本机最接近：`folio_wait_bit_common` → `truncate_inode_pages_range` → `*_evict_inode` → `shrink_dentry_list`。机制是 readahead 持 folio 锁时进入回收，回收又 evict 同一 inode，truncate 等锁形成死锁。该修复在 6.18.3 之后，且是 fuse 专用。
+- 本机是 ext4，且**保持所有文件描述符打开（钉住 inode）后仍在 5.66 GB 复位**，因此不是该 CVE 的简单 inode 驱逐路径。
+- 2026-11 的 **Qualcomm SMMU-500 TLBIVA/TLBIVAL granule erratum** 补丁修改的正是本机栈里的 `arm_smmu_tlb_inv_range_s1`，但受影响 SoC 列表不含 SM8350，症状是 stale TLB 导致 use-after-free，不是本机的等待/卡死。
+- Qualcomm 文档对 UFS SMMU 故障给出的下游办法是 DT 里 `qcom,iommu-dma = "bypass"`；主线不实现该属性，通用 `iommu.passthrough=1` 会让本机 UFS 无法启动。
+- 6.18.3/10/30/51 稳定版 changelog 中没有找到与本机页缓存回收死锁对应的修复。
+
+目前没有找到完全匹配的公开问题，可能是本移植的 out-of-tree UFS 模块/stock DT 或 6.18.0 基线特有。
+
 ## 规避方案
 
 在空闲充足时用 cgroup `memory.high` 提前回收页缓存，避免全局缓存把 `ZONE_NORMAL` 压到 low 水位。`user.slice` 与 `system.slice` 的 drop-in 见 `mobian/systemd/`：
