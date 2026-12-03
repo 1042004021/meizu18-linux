@@ -2,7 +2,9 @@
 
 记录始于 2026-12-03，收尾复核延续至 2026-12-04。手机墙钟会校时，测试关联使用启动会话、单调时钟与镜像校验和。此前的 [网络基线实测](docker-network-2026-12-03.zh-CN.md) 保留为历史记录；本次是单独的内核和配置修复实验，不是将原有失败结果改写为成功。
 
-**当前状态：已保留通过验证的 `6.18.0-m2181-net03`，net01 与 net02 未提升。net03 跨两个启动会话完成累计 117.99 GB 的普通缓冲读取回归，第三次正常启动又通过完整网络与日志检查；三个会话中的 SMMU/GPU/UFS 故障记录均为 0，三轮通过的网络测试共 120/120 次发布端口请求成功。经用户批准仅更新启动成功策略的镜像校验和和内核版本，原有 90 秒服务已在第三次启动自动确认成功。临时测试资源已清理；长期稳定性仍需观察，日用内存规避继续保留。**
+**当前状态：已保留通过验证的 `6.18.0-m2181-net03`，net01 与 net02 未提升。net03 跨两个启动会话完成累计 117.99 GB 的普通缓冲读取回归，第三次正常启动又通过完整网络与日志检查；三个会话中的 SMMU/GPU/UFS 故障记录均为 0，三轮通过的网络测试共 120/120 次发布端口请求成功。经用户批准仅更新启动成功策略的镜像校验和和内核版本，原有 90 秒服务已在第三次启动自动确认成功。**
+
+后续 rootful Docker 全矩阵已通过：重启后无需手动重启 Docker 的 registry TLS 拉取、本地 IPv4/IPv6 双栈 DNS/TCP/UDP、双向跨桥隔离、64 KiB 传输、MTU 1500、双栈回环端口发布、host/none 模式、20 个并发受限容器、Docker 重启后的 IPv6 持久性，以及 **15 分钟 1,800 次请求、15 次容器增删的稳定性循环（0 失败）**。按用户明确范围，公网 IPv6 不作为验收项。临时测试镜像和测试资源已清理；长期稳定性仍需观察，日用内存规避继续保留。
 
 ## 修正内容
 
@@ -147,4 +149,40 @@ net01 的首轮成功不能替代 net03 验证；net02 只作故障对照。上�
 
 本轮显示交接异常在不做存储压力时也会出现；**未证明它就是此前存储压力复位的原因**。SMEM 区域的内存保留与显示 DMA 映射是两个独立修正；原有存储调查的因果证据边界不变。
 
-本次验证范围为 rootful Docker 的 IPv4 host/default bridge/user-defined bridge、TCP/UDP 发布、内置 DNS 与已测方向上的跨桥隔离；不等于 IPv6、registry 拉取、Swarm、Kubernetes、macvlan、长期稳定性或完整安全审计已通过。原日用 `memory.high` 保留；B 槽内容、分区布局、recovery 均未改，未构建或刷入 `userdata.img`。启动成功策略仅按明确授权修改两字段，A 槽成功属性仅由原有守卫/qbootctl 路径管理，不声称 GPT 原始字节完全不变。扬声器听测不在本轮范围内。
+## rootful Docker 全面验收
+
+以下项目在 net03 上单独执行，不改变内核、A/B 槽或启动成功策略。
+
+### registry 冷启动可靠性
+
+重启后曾出现 registry 拉取失败：dockerd 在约 3.5 秒启动，早于 NetworkManager 写入可用 `resolv.conf`（约 40–55 秒）。Docker 20.10 的 Go 解析器缓存了当时没有 nameserver 的配置并回退到 `[::1]:53`，因此后续拉取一直失败，直到手动重启 Docker。
+
+修复是 [`50-m2181-cgo-resolver.conf`](../mobian/systemd/docker.service.d/50-m2181-cgo-resolver.conf)：只给 `docker.service` 增加 `Environment=GODEBUG=netdns=cgo`。dockerd 与 glibc 动态链接，cgo 解析器每次查询重新读取当前 `resolv.conf`，不再缓存早期空配置。实测冷启动后 Docker 仍在 3.5 秒启动，NetworkManager 约 40.6 秒启动；在网络就绪后的第一次 `docker pull`（约 50 秒）直接成功，无需重启 Docker。该 drop-in 不修改 `ExecStart`、iptables 规则或容器 DNS。
+
+### 功能矩阵
+
+| 项目 | 结果 |
+| --- | --- |
+| registry TLS 拉取、冷启动后首次拉取 | 通过，未手动重启 Docker |
+| 默认 bridge 双栈地址分配 | IPv4 + ULA IPv6 均分配 |
+| 用户自定义 bridge 内 DNS、别名、IPv4/IPv6 TCP+UDP | 通过 |
+| 跨 bridge 隔离 | IPv4 与 IPv6、A→B 与 B→A 四个方向均阻断 |
+| 64 KiB IPv6/TCP 传输 | 通过，服务端收到 65,536 字节 |
+| 容器 MTU | 1500 |
+| 回环端口发布 | `127.0.0.1` 与 `[::1]` 均通过，未绑定通配地址 |
+| `host` / `none` 模式 | 基本语义通过 |
+| 20 个并发容器 | 全部启动；64 MiB、PID 限制、只读 rootfs、`CAP_DROP=ALL`、`no-new-privileges` 检查通过 |
+| Docker 重启 | IPv6/ip6tables 配置和新建容器均正常 |
+| 15 分钟稳定性循环 | 1,800/1,800 次请求成功，15 次容器增删，0 失败 |
+
+稳定性循环中每 2 秒执行 IPv4/IPv6 的 HTTP 和 UDP 各一次，共 450 轮、1,800 次请求；每分钟额外创建并删除一个受限容器。结束后 UFS 错误/复位/中止计数不变，内核记录中 SMMU、UFS、SError、I/O error 为 0，最低 `MemAvailable` 约 5.97 GiB。15 分钟不能替代多天长期运行。
+
+### 范围说明
+
+- **公网 IPv6 按用户明确要求不在本轮验收范围**，也没有在设备上配置全局 IPv6 或默认 IPv6 路由；本地 ULA 通过不代表公网 IPv6 通过。
+- Docker 20.10 要求 `experimental=true` 才接受 `ip6tables=true`。示例配置见 [`docker-daemon-ipv6.example.json`](../mobian/docker-daemon-ipv6.example.json)，实际部署时需与已有的 registry 配置合并。
+- 当前为 rootful Docker。设备未安装 `rootlesskit`、`slirp4netns` 或非 root 运行时用户，因此 rootless Docker 未安装、未验证，也不在本轮声明范围内。
+- 仍不等于 Swarm、Kubernetes、macvlan、多天长期稳定性或完整安全审计。
+- 原日用 `memory.high` 保留；B 槽内容、分区布局、recovery 均未改，未构建或刷入 `userdata.img`。启动成功策略仅按明确授权修改两字段，A 槽成功属性仅由原有守卫/qbootctl 路径管理，不声称 GPT 原始字节完全不变。扬声器听测不在本轮范围内。
+
+公开运行时自测 [`test_m2181_docker_runtime.py`](../tools/test_m2181_docker_runtime.py) 检查 cgo drop-in 只包含预期环境项，且示例配置保持 `overlay2`、iptables、experimental、IPv6 和 ULA 键一致。

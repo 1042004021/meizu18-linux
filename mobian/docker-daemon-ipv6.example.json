@@ -1,0 +1,8 @@
+{
+  "storage-driver": "overlay2",
+  "iptables": true,
+  "experimental": true,
+  "ipv6": true,
+  "ip6tables": true,
+  "fixed-cidr-v6": "fd42:18:2026:1204::/64"
+}
