@@ -47,7 +47,14 @@
 - 同一时刻 UFS 完成线程在 `ufshcd_compl_one_cqe → scsi_dma_unmap → iommu_unmap → arm_smmu_tlb_inv_range_s1`。
 - 随后所有需要写盘的日志也停止，说明 UFS 完成没有返回；约 6 秒后看门狗复位。
 
-已排除 ext4 large folio：把 `ext4_should_enable_large_folio()` 改为恒定 `false` 的开发内核仍在 5.55 GB 复位。当前最可疑的是 SM8350 的 SMMU TLB 失效/safe-wait 路径；主线只对 sdm845 调用了 `qcom_scm_qsmmu500_wait_safe_toggle(0)`，SM8350 走通用 `arm_mmu500_reset`。
+已排除 ext4 large folio：把 `ext4_should_enable_large_folio()` 改为恒定 `false` 的开发内核仍在 5.55 GB 复位。
+
+SMMU 方向也做了两项运行验证：
+
+- `iommu.passthrough=1`：UFS 在早期无法启动，USB 不枚举，说明该 UFS 配置依赖 SMMU 地址翻译，passthrough 不可用。
+- `iommu.strict=0`（惰性 TLB 失效）：正常启动，但仍在 5.62 GB 复位。同步 TLB 失效不是触发点。
+
+因此 SMMU 翻译模式被排除，问题仍在低水位页缓存回收与 UFS 完成/folio 解锁的交界处。
 
 ## 规避方案
 
@@ -67,8 +74,7 @@ sudo systemctl daemon-reload
 
 - 在关闭该规避时复现并抓取 zone reclaim / kswapd 路径的内核栈，确认具体缺陷。
 - 验证更长时间、更多真实负载（浏览器、apt）下的稳定性，以及 3.5 GiB 上限对交互延迟的影响。
-- 给 SM8350 增加 `qcom_scm_qsmmu500_wait_safe_toggle(0)` 或编程 safe-wait counter，验证 SMMU erratum。
-- 若 SMMU 方向不成立，再定位 folio 解锁路径与 UFS 完成线程的阻塞点。
+- SMMU 模式已验证为否定；下一步用 lockdep/ftrace 或 UFS 完成线程栈定位 folio 解锁与完成阻塞点。
 - 在根因修复前，不建议移除上述上限。
 
 本文使用脱敏汇总数据。当前尚无经过验证的内核根因修复，也还没有完整可刷写的 `userdata.img`。
