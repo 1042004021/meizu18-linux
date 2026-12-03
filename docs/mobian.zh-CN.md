@@ -89,7 +89,7 @@ sudo systemctl --root="$rootfs" enable ssh.service phosh-test.service \
 - 检查 `m2181-wifi.timer`、`m2181-wifi.service`、`ip route` 和 `iw dev wlp1s0 link`。参考配置开机后约 45 秒连上 Wi‑Fi。复查 USB 恢复和 APT 直连。
 - 检查 `phosh-test.service`、Phosh 顶部下拉面板的亮度滑块和可触摸操作的电源菜单。亮度服务在 250 ms 内合并写入，使用内核上限 `0x07ff`。测试多档实际亮度、屏幕闪烁和原触摸失灵区域。在同一次开机中反复测试唤醒，并记录 boot ID。日用 DCS 和实验性早期供电 DPMS 采用不同的面板电源时序。
 - 已验证受保护音频通路可以播放 PCM 并采集功放反馈，但 `SPK_OUTPUT_POWER` 一直为零，内置扬声器仍无声。常规麦克风录音仍待验证。
-- Docker 已验证使用 `overlay2`、`"iptables": false` 和 `--network host`；IPv4 TCP/UDP 端口发布也能通过 `docker-proxy` 工作，电脑经 USB/Wi-Fi 访问均通过。当前无 NAT 内核下，桥接出网、内置 DNS 失败，测试方向上的跨桥隔离也不存在，不能当作容器网络安全边界。详见 [网络实测](docker-network-2026-12-03.zh-CN.md)；补齐内核 NAT 并启用 Docker 防火墙管理仍需单独实验，本轮未执行。
+- 原 Docker 基线使用 `overlay2`、`"iptables": false`、host 网络或 `docker-proxy`，其桥接出网、DNS 和隔离问题保留在[基线报告](docker-network-2026-12-03.zh-CN.md)。独立构建的 `net03` 内核和配套模块启用 Docker 规则管理（`"iptables": true`、`iptables-nft`）后，已跨启动验证 IPv4 桥接 DNS/HTTPS、TCP/UDP 发布及已测方向的跨桥隔离，同时保留 SMEM 保留区并补齐显示 DMA 交接。精确校验和、启动策略审核和范围限制见[修复报告](docker-network-fix-2026-12-03.zh-CN.md)；不能混用模块版本，也不代表 IPv6、registry 拉取或完整安全审计已通过。
 
 ## 实验音频固件
 

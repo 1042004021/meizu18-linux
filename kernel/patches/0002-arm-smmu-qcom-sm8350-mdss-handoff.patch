@@ -1,0 +1,21 @@
+From: M2181 Linux bring-up <noreply@example.invalid>
+Subject: [PATCH] iommu/arm-smmu-qcom: cover SM8350 MDSS in the identity default
+
+SM8350 uses qcom,sm8350-mdss without a fallback compatible. Include it in
+the existing display-client list so firmware display DMA is not attached
+to an empty default translation domain before the DRM driver takes over.
+The DRM driver still attaches its own paging domain via msm_iommu_new().
+
+This does not change the default domain for USB, UFS or PCIe and does not
+disable IOMMU fault reporting. Apply after 0001-m2181-development-tree.patch.
+
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+@@ -385,6 +385,7 @@ static const struct of_device_id qcom_smmu_client_of_match[] __maybe_unused = {
+ 	{ .compatible = "qcom,sm6375-mdss" },
+ 	{ .compatible = "qcom,sm8150-mdss" },
+ 	{ .compatible = "qcom,sm8250-mdss" },
++	{ .compatible = "qcom,sm8350-mdss" },
+ 	{ .compatible = "qcom,x1e80100-mdss" },
+ 	{ }
+ };

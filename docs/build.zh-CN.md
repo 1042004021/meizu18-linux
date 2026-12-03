@@ -18,6 +18,17 @@ git -C sources/linux-6.18 apply --check "$PWD/kernel/patches/0001-m2181-developm
 git -C sources/linux-6.18 apply "$PWD/kernel/patches/0001-m2181-development-tree.patch"
 ```
 
+本机已验证的独立 `net03` Docker/显示交接构建还需依次应用
+`0002-arm-smmu-qcom-sm8350-mdss-handoff.patch` 与
+`0003-m2181-bound-boot-display-dma-handoff.patch`。它们不属于已锁定的原日用镜像，
+网络配置片段、不变的 SMEM DTB、模块匹配要求和明确的启动策略审核见[验证报告](docker-network-fix-2026-12-03.zh-CN.md)。
+仅将补丁应用于下文的单核开发示例，不等于复现八核 net03 部署。应用后可运行 host stub 自测：
+
+```sh
+python3 tools/test_m2181_boot_display_handoff.py --kernel-source sources/linux-6.18
+python3 tools/test_m2181_net03_wifi_start.py
+```
+
 面板驱动需要从配套 Flyme 的运行设备树生成命令表。可从已有读取权限的 Flyme 系统保存 `/sys/firmware/fdt`，也可使用留档副本。将它存为 `local/stock-live-fdt.dtb`，核对 SHA-256 为 `2fdf09ca69cf256198b7ba601955b7c6fe0f94b233a31a609d48b9ad6e358446`。
 
 ```sh

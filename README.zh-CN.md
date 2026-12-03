@@ -19,7 +19,7 @@
 | 屏幕亮度与唤醒 | Phosh 下拉面板已有亮度滑块，实际亮度变化和闪烁待测。实验面板供电时序已在同一次开机中成功唤醒一次，多次唤醒待测。 |
 | 网络 | 已验证 5 GHz Wi‑Fi 和 USB 以太网恢复。 |
 | 音频 | ADSP、ALSA 播放通路和功放反馈已打通。内置扬声器仍无声，普通麦克风录音待测。 |
-| Docker | 已验证 `overlay2`、host 网络，以及经 USB/Wi-Fi 的 IPv4 TCP/UDP 用户态代理端口发布。当前缺少 NAT 且 `iptables=false`，桥接出网、内置 DNS、跨桥隔离不完整，详见 [网络实测](docs/docker-network-2026-12-03.zh-CN.md)。 |
+| Docker | 原锁定版本缺少 NAT。已验证并保留的独立 `net03` 内核启用 Docker 管理的 NAT/nftables，跨三次启动通过 IPv4 桥接 DNS/HTTPS、USB/Wi-Fi TCP/UDP 发布及已测方向的跨桥隔离测试；本轮未再观察到显示 SMMU 交接故障，SMEM 与日用内存限制保留，自动启动成功确认通过。详见[修复与验证报告](docs/docker-network-fix-2026-12-03.zh-CN.md)；IPv6 与 registry 拉取仍未验证。 |
 | 存储与页缓存 | 原日用 DT 在内存压力下普通读取会复位。仅恢复 SMEM 保留区的候选已跨 2 次启动通过 7 项回归测试；长期稳定性和具体复位机制仍待确认。继续保留 `memory.high` 总内存回收/节流规避，详见 [排查记录](docs/storage-reset-2026-12-03.zh-CN.md)。 |
 
 ## 仓库内容

@@ -18,6 +18,20 @@ git -C sources/linux-6.18 apply --check "$PWD/kernel/patches/0001-m2181-developm
 git -C sources/linux-6.18 apply "$PWD/kernel/patches/0001-m2181-development-tree.patch"
 ```
 
+The separate, locally validated `net03` Docker/display-handoff build additionally applies patches
+`0002-arm-smmu-qcom-sm8350-mdss-handoff.patch` and
+`0003-m2181-bound-boot-display-dma-handoff.patch`, in that order. These are
+not part of the locked daily image. See the [validation report](docker-network-fix-2026-12-03.zh-CN.md)
+for the network config fragment, unchanged SMEM DTB, matched module requirements and
+explicit boot-policy review. Applying these patches alone to the one-core development
+example below does not reproduce the eight-core net03 deployment. After applying them,
+run the host-stub checks:
+
+```sh
+python3 tools/test_m2181_boot_display_handoff.py --kernel-source sources/linux-6.18
+python3 tools/test_m2181_net03_wifi_start.py
+```
+
 For the panel driver, the generator requires a local copy of the matching Flyme live FDT. Collect it from `/sys/firmware/fdt` on a matching Flyme system with existing read access, or use your retained FDT backup. Its SHA-256 is `2fdf09ca69cf256198b7ba601955b7c6fe0f94b233a31a609d48b9ad6e358446`. It creates the command table from the selected panel timing.
 
 ```sh

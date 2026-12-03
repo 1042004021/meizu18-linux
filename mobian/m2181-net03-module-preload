@@ -1,0 +1,32 @@
+#!/bin/sh
+# Match the isolated net03 kernel only; never mix modules across releases.
+set -eu
+test "$(uname -r)" = 6.18.0-m2181-net03 || exit 0
+modules=/lib/modules/6.18.0-m2181-net03/updates/m2181
+load_local() {
+    name=$1
+    file=$2
+    shift 2
+    if [ ! -d "/sys/module/$name" ]; then
+        insmod "$modules/$file" "$@"
+    fi
+}
+case "${1:-}" in
+    panel)
+        load_local m2181_panel_backlight m2181_panel_backlight.ko
+        load_local m2181_battery m2181_battery.ko
+        ;;
+    wifi)
+        modprobe pwrseq_core
+        load_local pwrseq_qcom_wcn pwrseq-qcom-wcn.ko \
+            r16_pause_ms=100 r16_prewrite_ms=200 r16_max_steps=11 \
+            r16_abort=0 r16_raw_s11=1 r16_disable_delay_ms=100
+        load_local pci_pwrctrl_pwrseq pci-pwrctrl-pwrseq.ko r8_pause_ms=500
+        for module in libarc4 cfg80211 mac80211 qmi_helpers mhi michael_mic; do
+            modprobe "$module"
+        done
+        load_local ath11k ath11k.ko debug_mask=0
+        load_local ath11k_pci ath11k_pci.ko force_hw_rev=3
+        ;;
+    *) exit 2 ;;
+esac

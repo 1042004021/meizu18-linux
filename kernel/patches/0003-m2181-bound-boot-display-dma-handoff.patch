@@ -1,0 +1,174 @@
+Subject: [PATCH] M2181: map the reserved boot display before paging-domain attach
+
+The identity default for MDSS fixes the early default-domain switch, but
+the M2181 continuous-splash path does not stop firmware display DMA before
+DRM attaches its paging domain. net02 moved the translation faults from
+0.21 seconds to that second switch at 0.68 seconds; the first fix alone is
+not sufficient.
+
+For this board and this MDSS device only, verify the existing 35 MiB DT
+reservation and map it read-only/noexec before changing the stream route.
+Keep display GEM IOVAs below this retained mapping. Do not enlarge a
+carveout, bypass UFS/USB/PCIe, or suppress fault reporting. Missing or
+changed reservations fail closed. This is a local bring-up workaround,
+not a generic SM8350 or upstream-ready splash implementation.
+
+Apply after 0001 and 0002. The SMEM DTB is unchanged.
+
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+@@ -37,6 +37,8 @@
+ #include <linux/string_choices.h>
+ 
+ #include <linux/fsl/mc.h>
++
++#include <soc/qcom/m2181-boot-display.h>
+ 
+ #include "arm-smmu.h"
+ #include "../../dma-iommu.h"
+@@ -1165,6 +1167,41 @@
+ 	}
+ }
+ 
++/* Populate the new paging domain before switching live firmware display DMA. */
++static int arm_smmu_map_m2181_boot_display(struct iommu_domain *domain,
++					 struct device *dev)
++{
++	struct resource res;
++	phys_addr_t phys;
++	u64 addr;
++	bool mapped = false, empty = false;
++	int ret;
++
++	ret = m2181_boot_display_region(dev, &res);
++	if (ret <= 0)
++		return ret;
++
++	/* Reattaching the same domain is valid; partial/conflicting maps are not. */
++	for (addr = res.start; addr <= res.end; addr += PAGE_SIZE) {
++		phys = iommu_iova_to_phys(domain, addr);
++		if (phys && phys != addr)
++			return -EEXIST;
++		mapped |= phys != 0;
++		empty |= phys == 0;
++	}
++	if (mapped)
++		return empty ? -EEXIST : 0;
++
++	ret = iommu_map(domain, res.start, res.start, resource_size(&res),
++			IOMMU_READ | IOMMU_NOEXEC, GFP_KERNEL);
++	if (ret)
++		return ret;
++
++	dev_info(dev, "M2181_BOOT_DMA: pre-mapped reserved display %pr read-only/noexec before attach\n",
++		 &res);
++	return 0;
++}
++
+ static int arm_smmu_attach_dev(struct iommu_domain *domain, struct device *dev)
+ {
+ 	struct arm_smmu_domain *smmu_domain = to_smmu_domain(domain);
+@@ -1203,6 +1240,10 @@
+ 		ret = -EINVAL;
+ 		goto rpm_put;
+ 	}
++
++	ret = arm_smmu_map_m2181_boot_display(domain, dev);
++	if (ret < 0)
++		goto rpm_put;
+ 
+ 	/* Looks ok, so add the device to the domain */
+ 	arm_smmu_master_install_s2crs(cfg, S2CR_TYPE_TRANS,
+--- a/drivers/gpu/drm/msm/msm_kms.c
++++ b/drivers/gpu/drm/msm/msm_kms.c
+@@ -11,6 +11,8 @@
+ #include <linux/sched/mm.h>
+ #include <uapi/linux/sched/types.h>
+ 
++#include <soc/qcom/m2181-boot-display.h>
++
+ #include <drm/drm_drv.h>
+ #include <drm/drm_mode_config.h>
+ #include <drm/drm_vblank.h>
+@@ -186,6 +188,9 @@
+ 	struct msm_drm_private *priv = dev->dev_private;
+ 	struct msm_kms *kms = priv->kms;
+ 	struct device *iommu_dev;
++	struct resource boot_display;
++	u64 va_end = 0x100000000ULL;
++	int ret;
+ 
+ 	/*
+ 	 * IOMMUs can be a part of MDSS device tree binding, or the
+@@ -200,12 +205,22 @@
+ 		return ERR_PTR(-ENODEV);
+ 	}
+ 
++	ret = m2181_boot_display_region(iommu_dev, &boot_display);
++	if (ret < 0)
++		return ERR_PTR(ret);
++	if (ret > 0) {
++		/* Keep GEM IOVAs disjoint from the retained read-only splash map. */
++		va_end = boot_display.start;
++		drm_info(dev, "M2181_BOOT_DMA: display GEM IOVA end capped at %#llx\n",
++			 va_end);
++	}
++
+ 	mmu = msm_iommu_disp_new(iommu_dev, 0);
+ 	if (IS_ERR(mmu))
+ 		return ERR_CAST(mmu);
+ 
+ 	vm = msm_gem_vm_create(dev, mmu, "mdp_kms",
+-			       0x1000, 0x100000000 - 0x1000, true);
++			       0x1000, va_end - 0x1000, true);
+ 	if (IS_ERR(vm)) {
+ 		dev_err(mdp_dev, "vm create, error %pe\n", vm);
+ 		mmu->funcs->destroy(mmu);
+--- /dev/null
++++ b/include/soc/qcom/m2181-boot-display.h
+@@ -0,0 +1,45 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef __QCOM_M2181_BOOT_DISPLAY_H__
++#define __QCOM_M2181_BOOT_DISPLAY_H__
++
++#include <linux/device.h>
++#include <linux/ioport.h>
++#include <linux/of.h>
++#include <linux/of_address.h>
++#include <linux/of_reserved_mem.h>
++
++/*
++ * Local M2181 continuous-splash handoff, not a generic SM8350 memory map.
++ * Only use the exact carveout already reserved by this board's reviewed DT.
++ * Return 1 for this display, 0 for other devices, or a negative error if the
++ * M2181 display is present but its expected reservation is missing/changed.
++ */
++static inline int m2181_boot_display_region(struct device *dev,
++					 struct resource *res)
++{
++	struct device_node *np;
++	struct reserved_mem *rmem;
++	int ret;
++
++	if (!of_machine_is_compatible("meizu,m2181") ||
++	    !of_device_is_compatible(dev->of_node, "qcom,sm8350-mdss"))
++		return 0;
++
++	np = of_find_node_by_path("/reserved-memory/stock-reserved@e9600000");
++	if (!np)
++		return -ENODEV;
++
++	rmem = of_reserved_mem_lookup(np);
++	ret = of_address_to_resource(np, 0, res);
++	if (!ret && (!of_device_is_available(np) ||
++		     of_property_read_bool(np, "reusable") || !rmem ||
++		     res->start != 0xe9600000ULL ||
++		     resource_size(res) != 0x2300000ULL ||
++		     rmem->base != res->start || rmem->size != resource_size(res)))
++		ret = -EINVAL;
++	of_node_put(np);
++
++	return ret ? ret : 1;
++}
++
++#endif /* __QCOM_M2181_BOOT_DISPLAY_H__ */

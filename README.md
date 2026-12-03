@@ -21,7 +21,7 @@ Linux and Mobian port for the Meizu 18 (M2181, Snapdragon 888 / SM8350). This re
 | Display power | Brightness controls in Phosh. Physical brightness and flicker checks are pending. One same-boot wake succeeded with the experimental panel power sequence. Repeated wake is pending. |
 | Network | 5 GHz Wi-Fi and USB Ethernet recovery |
 | Audio | ADSP, ALSA playback and amplifier feedback. Built-in loudspeaker remains inaudible. General microphone capture is unverified. |
-| Docker | `overlay2`, host networking, and IPv4 TCP/UDP publishing via `docker-proxy` verified over USB/Wi-Fi. Bridge egress, embedded DNS, and cross-bridge isolation are not working in the current no-NAT/`iptables=false` setup; see [network tests](docs/docker-network-2026-12-03.zh-CN.md) (Chinese). |
+| Docker | The original locked setup lacks NAT. The separately validated and retained `net03` kernel enables Docker-managed NAT/nftables and passed IPv4 bridge DNS/HTTPS, USB/Wi-Fi TCP/UDP publishing, and the tested cross-bridge isolation direction across three boot sessions. The observed display SMMU handoff faults no longer appeared in these tests; SMEM and the daily memory limits are preserved, and automatic boot-success confirmation passed. See the [fix and validation report](docs/docker-network-fix-2026-12-03.zh-CN.md) (Chinese); IPv6 and registry pulls remain unverified. |
 | Storage / page cache | The original daily DT can hard-reset during buffered reads under memory pressure. A reservation-only SMEM candidate passed 7 regression runs across 2 boots; long-term stability and the precise reset mechanism remain unconfirmed. Keep the total-memory `memory.high` mitigation; see the [investigation notes](docs/storage-reset-2026-12-03.zh-CN.md) (Chinese). |
 
 ## Source layout
