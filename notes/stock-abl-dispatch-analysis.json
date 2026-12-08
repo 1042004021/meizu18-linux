@@ -1,0 +1,60 @@
+{
+  "source": "firmware/Flyme-10.5.0.1A/bootloader-analysis/LinuxLoader.efi",
+  "source_sha256": "187ade1e95342cae4334b6a860e28b8761ed92bd121037af5c59a34007aa4f92",
+  "analysis_mode": "host-only static inspection; no firmware execution or device commands",
+  "dispatcher_function_rva": "0x153d8",
+  "observed_linked_list_dispatch": {
+    "list_head_rva": "0x65a78",
+    "walk_start_rva": "0x1566c",
+    "next_pointer_offset": 0,
+    "command_string_offset": 8,
+    "length_offset": 16,
+    "callback_offset": 24,
+    "comparison_call_rva": "0x15684",
+    "comparison_function_rva": "0x36824",
+    "callback_call_rva": "0x156a0",
+    "unmatched_path_rva": "0x156a8",
+    "unmatched_message_rva": "0x4f963",
+    "unmatched_message": "unknown command",
+    "failure_helper_rva": "0x13d44"
+  },
+  "original_efi_instructions_verified": {
+    "0x1566c": "0x9101c355",
+    "0x15670": "0xf94002b5",
+    "0x15674": "0xb40001b5",
+    "0x15678": "0xf94006a1",
+    "0x1567c": "0xaa1403e0",
+    "0x15680": "0xb94012a2",
+    "0x15684": "0x94008468",
+    "0x15688": "0xb5ffff40",
+    "0x1568c": "0xb94012a8",
+    "0x15690": "0xf9400ea9",
+    "0x15694": "0xf9402f41",
+    "0x15698": "0xb9402b42",
+    "0x1569c": "0x8b080280",
+    "0x156a0": "0xd63f0120",
+    "0x156a4": "0x1400001b",
+    "0x156d0": "0xd00001c0",
+    "0x156d4": "0x91258c00",
+    "0x156d8": "0x1400000d",
+    "0x1570c": "0x97fff98e"
+  },
+  "observed_registration_prefix_model": {
+    "boot": [],
+    "boot:": [],
+    "continue": [
+      "continue"
+    ],
+    "download:00000000": [
+      "download:"
+    ],
+    "getvar:product": [
+      "getvar:"
+    ]
+  },
+  "model_limit": "Models only the 36 observed registrations, not all earlier special-case branches or possible dynamic/indirect registrations",
+  "conclusion": "Observed standard registration/dispatch path provides no boot command. Do not assume that a host fastboot boot command can nonpersistently start this board. Live ABL identity and alternate paths remain unverified.",
+  "fastboot_boot_support_confirmed": false,
+  "ready_for_hardware_boot": false,
+  "boot_image_packaged": false
+}

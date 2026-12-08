@@ -1,0 +1,230 @@
+{
+  "analysis_mode": "Host-only static inspection; no firmware execution or device access",
+  "source": "firmware/Flyme-10.5.0.1A/bootloader-analysis/LinuxLoader.efi",
+  "source_sha256": "187ade1e95342cae4334b6a860e28b8761ed92bd121037af5c59a34007aa4f92",
+  "verification": {
+    "ranges": [
+      {
+        "start_rva": "0x18a38",
+        "end_rva_exclusive": "0x18ae4",
+        "purpose": "continue callback builds a boot context and calls common boot code",
+        "original_words_checked": 43,
+        "original_bytes_sha256": "eb7f3f6c32d2768a4f8e395c6d8570fc443938aa16c20ee6fdb56e9073471463"
+      },
+      {
+        "start_rva": "0x1a408",
+        "end_rva_exclusive": "0x1a420",
+        "purpose": "continue context initialization helpers",
+        "original_words_checked": 6,
+        "original_bytes_sha256": "1a1a94dc1908e98ea9839a56a6e0f15f9ab83c832ff5bde51a4ed75ac8193cb1"
+      },
+      {
+        "start_rva": "0x1a4a4",
+        "end_rva_exclusive": "0x1a4b0",
+        "purpose": "continue register setup helper",
+        "original_words_checked": 3,
+        "original_bytes_sha256": "0781ab7c4bc8dea14f8cbaf3239a14a82af4d8a6b3939110771edd365cdde514"
+      },
+      {
+        "start_rva": "0x1c904",
+        "end_rva_exclusive": "0x1c934",
+        "purpose": "boot header version read and legacy/v3 branch",
+        "original_words_checked": 12,
+        "original_bytes_sha256": "fb4b1aeb1078759dd2d4602f267370181783c592c3647a3f067ed5f336c0cade"
+      },
+      {
+        "start_rva": "0x1ca5c",
+        "end_rva_exclusive": "0x1cb28",
+        "purpose": "vendor_boot image-list lookup and missing-image path",
+        "original_words_checked": 51,
+        "original_bytes_sha256": "099f419714556964a15ce16e52f940edf378a09fae7e28bd650aec2d54225a2a"
+      },
+      {
+        "start_rva": "0x1cb50",
+        "end_rva_exclusive": "0x1cc50",
+        "purpose": "vendor header fields and command-line combination",
+        "original_words_checked": 64,
+        "original_bytes_sha256": "7548f9aed2a8ff03410866690bf17cad3b37d2b1763cb6b26bddbfc8316dd519"
+      },
+      {
+        "start_rva": "0x1d340",
+        "end_rva_exclusive": "0x1d430",
+        "purpose": "header-version DTB-source selection, legacy and v2 paths",
+        "original_words_checked": 60,
+        "original_bytes_sha256": "f69830b7ba78bf72b2a7e2a93d29ff4194603bd69ed4cf84178234c0ff41e3c1"
+      },
+      {
+        "start_rva": "0x1d470",
+        "end_rva_exclusive": "0x1d4e0",
+        "purpose": "v3 vendor DTB offset/size and selector invocation",
+        "original_words_checked": 28,
+        "original_bytes_sha256": "cb1825bebd4e8dffec86f0e6a73403415e05c1ae826c801abd73aee605dcd2b3"
+      },
+      {
+        "start_rva": "0x206b8",
+        "end_rva_exclusive": "0x20758",
+        "purpose": "selector FDT header and bounded bundle iteration",
+        "original_words_checked": 40,
+        "original_bytes_sha256": "eb73dd0ce8e6bded77994a46eba342d42294ec502d5e34dd23395e25d69e51b5"
+      }
+    ],
+    "total_original_words_checked": 307,
+    "selected_words": {
+      "0x1c910": "0x38428d0a",
+      "0x1c928": "0x7100095f",
+      "0x1c930": "0x54000968",
+      "0x1caac": "0xb4000520",
+      "0x1cb7c": "0xf94023e8",
+      "0x1cb80": "0xf8180268",
+      "0x1cbd0": "0x38418d0a",
+      "0x1cbf4": "0x3840cd0a",
+      "0x1d350": "0x7100093f",
+      "0x1d354": "0x54000663",
+      "0x1d358": "0x540008c1",
+      "0x1d470": "0xb85d8269",
+      "0x1d474": "0xf858027a",
+      "0x1d478": "0xb090109",
+      "0x1d47c": "0x51000529",
+      "0x1d480": "0x1ac80929",
+      "0x1d484": "0x11000529",
+      "0x1d488": "0x1b087d28",
+      "0x1d48c": "0x9120d349",
+      "0x1d494": "0x3960d74a",
+      "0x1d4b0": "0xb08017b",
+      "0x1d4d0": "0xaa1a03e0",
+      "0x1d4d4": "0x2a1b03e1",
+      "0x1d4c0": "0xb85d4262",
+      "0x206b8": "0x34000c97",
+      "0x206cc": "0x8b080337",
+      "0x206d0": "0x8b384339",
+      "0x18a4c": "0x52808c02",
+      "0x18a50": "0x2a1f03e1",
+      "0x18a58": "0xd111a2b4",
+      "0x18a78": "0xaa1403e0",
+      "0x18ab8": "0xaa1403e0",
+      "0x1a414": "0xf9000008",
+      "0x1a418": "0xaa1403e0"
+    },
+    "bl_targets": {
+      "0x1caa8": "0x36824",
+      "0x1d4bc": "0x2de38",
+      "0x1d4d8": "0x20640",
+      "0x20730": "0x33b50",
+      "0x2073c": "0x223c0",
+      "0x18a6c": "0x434d0",
+      "0x18a7c": "0x1b00",
+      "0x18ac0": "0x1c620"
+    },
+    "string_references": [
+      {
+        "adrp_rva": "0x1ca64",
+        "add_rva": "0x1ca78",
+        "target_rva": "0x4999c",
+        "text": "vendor_boot"
+      },
+      {
+        "adrp_rva": "0x1cb1c",
+        "add_rva": "0x1cb20",
+        "target_rva": "0x51fbc",
+        "text": "UpdateBootParamsSizeAndCmdLine: Failed to find vendor_boot image\n"
+      }
+    ]
+  },
+  "images": {
+    "boot": {
+      "path": "firmware/Flyme-10.5.0.1A/images/boot.img",
+      "sha256": "cb59ca11af6a24b99876b87d5c6b76c43775652ab46ee6682e86b52ea5dde5b3",
+      "size": 100663296
+    },
+    "vendor_boot": {
+      "path": "firmware/Flyme-10.5.0.1A/images/vendor_boot.img",
+      "sha256": "227610c644bb19227d77782e71f98917a6ca1d0d29e78c0c8eb2bd6c53e50243",
+      "size": 100663296
+    }
+  },
+  "stock_v3_layout": {
+    "boot_header_version": 3,
+    "vendor_header_version": 3,
+    "boot_page_size": 4096,
+    "vendor_page_size": 4096,
+    "kernel": {
+      "offset": 4096,
+      "size": 45484544
+    },
+    "boot_ramdisk": {
+      "offset": 45490176,
+      "size": 12752175
+    },
+    "vendor_ramdisk": {
+      "offset": 4096,
+      "size": 711757
+    },
+    "vendor_dtb": {
+      "offset": 716800,
+      "size": 1419704,
+      "sha256": "9a0caa083c305b5557f283eb5b02b4d7cec6beb0e3346f4bb6488a8cb06503d8",
+      "trees": [
+        {
+          "index": 0,
+          "bundle_offset": 0,
+          "size": 467159,
+          "sha256": "1d3c1462842fc59548802d26ca6643b78508f473d759622cfa6c22914e632c12",
+          "root_model": "Qualcomm Technologies, Inc. lahaina v1 SoC"
+        },
+        {
+          "index": 1,
+          "bundle_offset": 467159,
+          "size": 476188,
+          "sha256": "85b011ba5f336a3b57f29c18443491223fb52a6bc6656e35d1e983ba7b7ac244",
+          "root_model": "Qualcomm Technologies, Inc. Lahaina V2 SoC"
+        },
+        {
+          "index": 2,
+          "bundle_offset": 943347,
+          "size": 476184,
+          "sha256": "2808df8738c7acfcadd3454a2f0226de25c874a202a85feeab6f9aa6d5f58288",
+          "root_model": "Qualcomm Technologies, Inc. Lahaina V2.1 SoC"
+        },
+        {
+          "index": 3,
+          "bundle_offset": 1419531,
+          "size": 173,
+          "sha256": "03989fcbfd709f581c46e00b452d8cd30bdc0a22402fc706f8e31727abfbed76",
+          "root_model": ""
+        }
+      ]
+    }
+  },
+  "continue_callback": {
+    "registration_pair_rva": "0x50ef8",
+    "callback_rva": "0x18a38",
+    "observations": [
+      "Callback sets w1=0 and w2=0x460 before zeroing a newly built boot context via 0x434d0.",
+      "At 0x18a7c it passes this context in x0 to 0x1b00, checks the result, then the success path calls 0x1c620 at 0x18ac0 with the same context.",
+      "0x1c620 is the common boot function containing the inspected v3 vendor_boot DTB handling."
+    ],
+    "downloaded_image_boot_demonstrated": false,
+    "limitation": "Bounded callback inspection does not resolve every callee or indirect/global data source; continue is not established as a RAM-image boot workaround."
+  },
+  "observations": [
+    "Boot header version is read at +0x28; versions above 2 enter vendor_boot lookup.",
+    "The observed image-list lookup compares vendor_boot; its missing-image branch logs failure.",
+    "For the v3 path, the vendor image base is saved at stack-relative x19-0x80; vendor page size (+0xc) and ramdisk size (+0x18) are read.",
+    "At 0x1d470..0x1d4b0, DTB offset is (ceil(vendor_ramdisk_size / page_size) + 1) * page_size; size is read from vendor header +0x834.",
+    "The selector at 0x20640 is called with vendor image base, DTB-region end and DTB offset; its bounded loop checks FDT headers.",
+    "This identifies a vendor_boot DTB source in the inspected normal path, not a demonstrated custom-DTB delivery route."
+  ],
+  "limitations": [
+    "Matching OTA ABL, not a read-back of installed ABL.",
+    "Selected ranges and operations only, not exhaustive control-flow or data-flow verification.",
+    "No temporary-boot entry or its v3 image handling established.",
+    "No claim that appended DTB is impossible in every other path; do not assume it works.",
+    "No live RAM map, peripheral safety or recovery guarantee established."
+  ],
+  "readiness": {
+    "nonpersistent_boot_entry_confirmed": false,
+    "custom_dtb_delivery_confirmed": false,
+    "runtime_ram_fixups_confirmed": false,
+    "hardware_boot_ready": false
+  }
+}

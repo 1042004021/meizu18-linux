@@ -1,0 +1,139 @@
+{
+  "mode": "Host-only local file checks; no device access, boot, flash or slot changes",
+  "manifest": "build/usb-artifacts.json",
+  "manifest_sha256": "bb74f3ba7c4ffe4bf4502041e278eb3d5bd07e78dace8a6a2a5b4fe938e8ba5f",
+  "extraction_records_sha256": "4b44d87f7c33c1d4f029e8fa94e690121c8513978b35b6fb17c14f62ccc45f0a",
+  "usb_artifacts": [
+    {
+      "path": "build/kernel-usb/arch/arm64/boot/Image",
+      "passed": true,
+      "bytes": 40393216,
+      "sha256": "26e6d843a9fa52675a9133d56a4d27a4cbe50f5c09a9755ebaf3d9a74c738ce9"
+    },
+    {
+      "path": "build/kernel-usb/.config",
+      "passed": true,
+      "bytes": 315320,
+      "sha256": "3c40ec9d2b7886cbbfda2966a3102a4fbb7fa0e412ade43b85d15fb6f60c855d"
+    },
+    {
+      "path": "build/kernel-usb/embedded.config",
+      "passed": true,
+      "bytes": 315320,
+      "sha256": "3c40ec9d2b7886cbbfda2966a3102a4fbb7fa0e412ade43b85d15fb6f60c855d"
+    },
+    {
+      "path": "build/kernel-usb/config-audit.json",
+      "passed": true,
+      "bytes": 340,
+      "sha256": "28a36bf21454b7c54586e8ded88fe58c83c48e336c4e001e4b9d35ed733f8819"
+    },
+    {
+      "path": "build/kernel-usb/image-audit.json",
+      "passed": true,
+      "bytes": 460,
+      "sha256": "74201676696108e78be80efb67b35a561446eb9f36a33bd3916f51f81f8dd72a"
+    },
+    {
+      "path": "build/dtb/sm8350-meizu-m2181-usb.dtb",
+      "passed": true,
+      "bytes": 69099,
+      "sha256": "24192f6283adedd25009bc957bb794a86528e71df7786a77295307834a9c7c92"
+    },
+    {
+      "path": "build/dtb/audit.json",
+      "passed": true,
+      "bytes": 997,
+      "sha256": "24958fd71b742f084adf005519d561234264fc11ab2a1bc2084d129f45eb8daf"
+    },
+    {
+      "path": "build/initramfs/m2181-usb-debug.cpio.gz",
+      "passed": true,
+      "bytes": 654394,
+      "sha256": "a48621065f7c75a23ea5b9a205efffee9c52067f6eb6b2ab1ca5b13d7b1ce26a"
+    },
+    {
+      "path": "build/initramfs/manifest.json",
+      "passed": true,
+      "bytes": 305,
+      "sha256": "9950902e8d5f75de837a7bf88cef2ee4ee0148430683e1a09b29d523dc37b3a2"
+    },
+    {
+      "path": "config/usb-bringup.fragment",
+      "passed": true,
+      "bytes": 777,
+      "sha256": "b685fe90340a948b6240dd9dc32ace043b96598013070705a03b528c6533dfc7"
+    },
+    {
+      "path": "config/usb-platform-requirements.fragment",
+      "passed": true,
+      "bytes": 944,
+      "sha256": "f09e9c9285cda84da48c5b046dd374aa9062ddf2ac1d35bce7ae9eb2f934cd7b"
+    },
+    {
+      "path": "dts/sm8350-meizu-m2181-usb.dts",
+      "passed": true,
+      "bytes": 4199,
+      "sha256": "40d45baae74214214b412d8d8693622d4cb0b7684d14912eb01a4acef0a1f631"
+    },
+    {
+      "path": "initramfs/init",
+      "passed": true,
+      "bytes": 2743,
+      "sha256": "22056d21352a405ff2f761c9d83c788f04a84155bb6d5e5fe1fcf05605707876"
+    },
+    {
+      "path": "sources/linux-6.18-source.json",
+      "passed": true,
+      "bytes": 441,
+      "sha256": "e0adc020a30da678b80276ec684d9c9cfcd6c101d6d0c44b18369d234137b41d"
+    }
+  ],
+  "stock_recovery_candidates": [
+    {
+      "path": "firmware/Flyme-10.5.0.1A/images/boot.img",
+      "passed": true,
+      "bytes": 100663296,
+      "sha256": "cb59ca11af6a24b99876b87d5c6b76c43775652ab46ee6682e86b52ea5dde5b3"
+    },
+    {
+      "path": "firmware/Flyme-10.5.0.1A/images/dtbo.img",
+      "passed": true,
+      "bytes": 25165824,
+      "sha256": "39bac8bf12f1194ca7ab8db15519409a1c79c9421f1588ca760d36cdf2bc76ad"
+    },
+    {
+      "path": "firmware/Flyme-10.5.0.1A/images/vbmeta.img",
+      "passed": true,
+      "bytes": 8192,
+      "sha256": "841c2e5f76534ccf392d6e4831e1f6da157278882039c686090a4def5a7cdeb4"
+    },
+    {
+      "path": "firmware/Flyme-10.5.0.1A/images/vbmeta_system.img",
+      "passed": true,
+      "bytes": 4096,
+      "sha256": "963f887a3135c65e832988a3a209efb97cda7ab1387962886773f10d507f2107"
+    },
+    {
+      "path": "firmware/Flyme-10.5.0.1A/images/vendor_boot.img",
+      "passed": true,
+      "bytes": 100663296,
+      "sha256": "227610c644bb19227d77782e71f98917a6ca1d0d29e78c0c8eb2bd6c53e50243"
+    }
+  ],
+  "local_materials_passed": true,
+  "recovery_limitation": "OTA-extracted files, not read-back backups; compatibility and an executable restore route remain unverified. Listing a partition does not authorize writing it.",
+  "blocking_gates": [
+    "Actual nonpersistent boot entry and image handling not established",
+    "Custom mainline DTB delivery and live RAM fixup not established",
+    "Image placement and runtime RAM map not verified",
+    "Parent power rails and USB Type-C attach/role safety not validated",
+    "Physical recovery/forced-restart procedure not verified for this phone",
+    "Current device state not queried; historical slot evidence is not current state",
+    "Explicit authorization for an exact hardware experiment not obtained"
+  ],
+  "decision": "NO-GO",
+  "hardware_boot_ready": false,
+  "phone_operation_authorized": false,
+  "plan": "notes/FIRST-BOOT-PLAN.md"
+}

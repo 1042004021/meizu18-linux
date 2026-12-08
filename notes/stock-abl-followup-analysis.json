@@ -1,0 +1,228 @@
+{
+  "source": "firmware/Flyme-10.5.0.1A/bootloader-analysis/LinuxLoader.efi",
+  "source_sha256": "187ade1e95342cae4334b6a860e28b8761ed92bd121037af5c59a34007aa4f92",
+  "analysis_mode": "host-only static checks and local libfdt; no device commands or firmware execution",
+  "verification": {
+    "ranges": [
+      {
+        "start_rva": "0x153d8",
+        "end_rva_exclusive": "0x156ac",
+        "purpose": "ordinary dispatcher and pre-dispatch branches",
+        "original_words_checked": 181,
+        "original_bytes_sha256": "c0e5766dd4a3a7e3efff43d137831b8a7a600df0f7f75ac5e7929e9a46cfb73e"
+      },
+      {
+        "start_rva": "0x16bec",
+        "end_rva_exclusive": "0x16c38",
+        "purpose": "deferred callback re-enters ordinary dispatcher",
+        "original_words_checked": 19,
+        "original_bytes_sha256": "ffff643dc17f48de9125199438a7671269ea1f132b8a4c0bd96545ed4878f660"
+      },
+      {
+        "start_rva": "0x1ac08",
+        "end_rva_exclusive": "0x1ae28",
+        "purpose": "RAM protocol acquisition and cached wrapper",
+        "original_words_checked": 136,
+        "original_bytes_sha256": "c3854f78b669915813bc642b20850e16d034fbf4e47cbfa8e698a636f582de2b"
+      },
+      {
+        "start_rva": "0x224e0",
+        "end_rva_exclusive": "0x228b0",
+        "purpose": "32-bit and 64-bit memory property writers",
+        "original_words_checked": 244,
+        "original_bytes_sha256": "487b71d3c4b9c1c701fb1dcc1a6808d3efba55c878437315eb761023a0b065fb"
+      },
+      {
+        "start_rva": "0x22b80",
+        "end_rva_exclusive": "0x23000",
+        "purpose": "memory lookup, root cells and RAM iteration",
+        "original_words_checked": 288,
+        "original_bytes_sha256": "656fa429e538abc1fb8e90f94ea5026189d807ed03a38418a7facae28d87599f"
+      },
+      {
+        "start_rva": "0x312c0",
+        "end_rva_exclusive": "0x31730",
+        "purpose": "path lookup including unit-address suffix handling",
+        "original_words_checked": 284,
+        "original_bytes_sha256": "127dd401424c2d0ccea6583dba19a0f47adba7ae989b6f3aa259ec011af4b389"
+      }
+    ],
+    "total_original_words_checked": 1152,
+    "verified_bl_targets": {
+      "0x22b8c": "0x312c0",
+      "0x22bd4": "0x32af8",
+      "0x22c08": "0x32af8",
+      "0x22d58": "0x1adc0",
+      "0x1ae1c": "0x1ac08",
+      "0x22e18": "0x224e0",
+      "0x22fb4": "0x22740",
+      "0x22558": "0x34bfc",
+      "0x227b8": "0x34bc4",
+      "0x22574": "0x33058",
+      "0x225f8": "0x32c30",
+      "0x227d4": "0x33058",
+      "0x22858": "0x32c30",
+      "0x16c24": "0x153d8"
+    },
+    "verified_selected_words": {
+      "0x22b90": "0xb9003be0",
+      "0x22d44": "0x6b1c015f",
+      "0x22d48": "0x540008a1",
+      "0x1ac78": "0xf9400c08",
+      "0x1ac8c": "0xd63f0100",
+      "0x1aca0": "0xd37ced00",
+      "0x1acbc": "0xf9400c08",
+      "0x1acc0": "0xd63f0100",
+      "0x22dbc": "0x9100439c",
+      "0x22fb0": "0xa9400d02",
+      "0x314cc": "0x34000e08",
+      "0x314d4": "0x52800801",
+      "0x314ec": "0x7101011f",
+      "0x31664": "0x34000148",
+      "0x3166c": "0x52800801",
+      "0x31684": "0x7101011f"
+    },
+    "string_references": [
+      {
+        "adrp_rva": "0x22b80",
+        "add_rva": "0x22b88",
+        "string_rva": "0x5353f",
+        "text": "/memory"
+      },
+      {
+        "adrp_rva": "0x22b98",
+        "add_rva": "0x22ba0",
+        "string_rva": "0x5433b",
+        "text": "/"
+      },
+      {
+        "adrp_rva": "0x22bc0",
+        "add_rva": "0x22bc4",
+        "string_rva": "0x53d12",
+        "text": "#address-cells"
+      },
+      {
+        "adrp_rva": "0x22bf0",
+        "add_rva": "0x22bf8",
+        "string_rva": "0x53d48",
+        "text": "#size-cells"
+      },
+      {
+        "adrp_rva": "0x22798",
+        "add_rva": "0x227a0",
+        "string_rva": "0x53434",
+        "text": "reg"
+      },
+      {
+        "adrp_rva": "0x1546c",
+        "add_rva": "0x15474",
+        "string_rva": "0x50924",
+        "text": "download"
+      },
+      {
+        "adrp_rva": "0x15578",
+        "add_rva": "0x15580",
+        "string_rva": "0x4fc2f",
+        "text": "flash"
+      },
+      {
+        "adrp_rva": "0x155d4",
+        "add_rva": "0x155dc",
+        "string_rva": "0x4f8ea",
+        "text": "erase"
+      },
+      {
+        "adrp_rva": "0x15650",
+        "add_rva": "0x15658",
+        "string_rva": "0x4f938",
+        "text": "getvar:partition-type"
+      }
+    ]
+  },
+  "memory_fixup": {
+    "lookup": {
+      "path": "/memory",
+      "call_rva": "0x22b8c",
+      "function_rva": "0x312c0",
+      "node_offset_store_rva": "0x22b90"
+    },
+    "root_cells": "Path reads #address-cells and #size-cells; each must be 1 or 2 and they must be equal.",
+    "ram_wrapper_rva": "0x1adc0",
+    "cache_pointer_rva": "0x65da8",
+    "cache_count_rva": "0x65db0",
+    "protocol_reader_rva": "0x1ac08",
+    "protocol_guid_bytes_rva": "0x5c3c0",
+    "protocol_guid_bytes_hex": "b5ff72515342517dc641a701f973103c",
+    "protocol_method_offset": "0x18",
+    "ram_acquisition": "Protocol method queried with NULL buffer, then allocated count << 4 bytes and queried again.",
+    "ram_record_bytes": 16,
+    "writer_32_rva": "0x224e0",
+    "writer_64_rva": "0x22740",
+    "property": "reg",
+    "writer_observation": "Separate first/subsequent-record paths use property update/append helpers and byte-order conversions.",
+    "embedded_lookup_observation": "Prefix comparison is followed by NUL acceptance or, when requested component lacks @, acceptance of @ in candidate name; see 0x314b0..0x314f4 and 0x31648..0x31688.",
+    "actual_runtime_ram_map_recovered": false,
+    "custom_dtb_fixup_confirmed": false
+  },
+  "local_fdt_compatibility": {
+    "path": "build/dtb/sm8350-meizu-m2181-usb.dtb",
+    "sha256": "24192f6283adedd25009bc957bb794a86528e71df7786a77295307834a9c7c92",
+    "local_libfdt": "tools/src/dtc/libfdt/libfdt.so.1.7.2",
+    "local_libfdt_sha256": "cd55f09397ad797bed39545eae7b4faa50382957a4c5f09d6137f83f0240d312",
+    "path_offsets": {
+      "/": 0,
+      "/memory": 4360,
+      "/memory@80000000": 4360,
+      "/memory@0": -1
+    },
+    "root_cells": {
+      "#address-cells": 2,
+      "#size-cells": 2
+    },
+    "memory_reg_hex": "00000000800000000000000000000000",
+    "result": "Local libfdt accepts omitted unit address; no DTB edit needed for this check.",
+    "limitation": "Not execution of embedded ABL lookup or a live RAM-fixup test."
+  },
+  "predispatch": {
+    "inspected_range": [
+      "0x153d8",
+      "0x1566c"
+    ],
+    "observed_command_related_literals": [
+      "download",
+      "flash",
+      "erase",
+      "getvar:partition-type"
+    ],
+    "deferred_event_callback_rva": "0x16bec",
+    "callback_reenters_dispatcher_call_rva": "0x16c24",
+    "observation": "Observed deferred path calls the same dispatcher; no separate temporary kernel boot path identified in this bounded inspection.",
+    "direct_registration_branch_candidates": [
+      "0x16690",
+      "0x46bf8",
+      "0x46c0c",
+      "0x46c20",
+      "0x46c34",
+      "0x46c48",
+      "0x46c5c",
+      "0x46c70",
+      "0x46c84",
+      "0x46c98",
+      "0x46cac",
+      "0x46cc0",
+      "0x46cd4",
+      "0x46ce8",
+      "0x46cfc",
+      "0x46d10",
+      "0x46d24"
+    ],
+    "direct_registration_candidates_count": 17,
+    "limitations": "Raw B/BL scan includes possible data in .text. Indirect calls, computed strings, other callers/paths and installed ABL identity are not exhaustively resolved."
+  },
+  "readiness": {
+    "nonpersistent_boot_entry_confirmed": false,
+    "dtb_delivery_confirmed": false,
+    "runtime_ram_fixups_confirmed": false,
+    "hardware_boot_ready": false
+  }
+}

@@ -1,0 +1,13 @@
+make: 进入目录“/home/elder/satam2/meizu18-linux/tools/src/dtc”
+	CHK version_gen.h
+	 CC libfdt/fdt_overlay.o
+libfdt/fdt_overlay.c: 在函数‘overlay_fixup_phandle’中:
+libfdt/fdt_overlay.c:424:21: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+  424 |                 sep = memchr(fixup_str, ':', fixup_len);
+      |                     ^
+libfdt/fdt_overlay.c:434:21: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+  434 |                 sep = memchr(name, ':', fixup_len);
+      |                     ^
+	 LD libfdt/libfdt.so.1.7.2
+	 LD fdtoverlay
+make: 离开目录“/home/elder/satam2/meizu18-linux/tools/src/dtc”

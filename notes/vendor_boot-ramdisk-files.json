@@ -1,0 +1,272 @@
+[
+  {
+    "name": "first_stage_ramdisk",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "first_stage_ramdisk/fstab.qcom",
+    "size": 5555,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "lib/modules",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "lib/modules/5.4-gki",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "lib/modules/5.4-gki/_qcom_scm.ko",
+    "size": 186920,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/clk-dummy.ko",
+    "size": 16312,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/clk-qcom.ko",
+    "size": 342800,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/clk-rpmh.ko",
+    "size": 93984,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/cmd-db.ko",
+    "size": 16688,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/cqhci-crypto-qti.ko",
+    "size": 19200,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/cqhci-crypto.ko",
+    "size": 28160,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/cqhci.ko",
+    "size": 47000,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/crypto-qti-common.ko",
+    "size": 28064,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/crypto-qti-hwkm.ko",
+    "size": 18800,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/gcc-lahaina.ko",
+    "size": 202872,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/gcc-shima.ko",
+    "size": 159672,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/gcc-yupik.ko",
+    "size": 169848,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/hwkm.ko",
+    "size": 36608,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/icc-bcm-voter.ko",
+    "size": 19216,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/icc-rpmh.ko",
+    "size": 13664,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/iommu-logger.ko",
+    "size": 12528,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/memory_dump_v2.ko",
+    "size": 29896,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/modules.alias",
+    "size": 7304,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/modules.dep",
+    "size": 4426,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/modules.load",
+    "size": 717,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/modules.softdep",
+    "size": 89,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/msm-poweroff.ko",
+    "size": 32280,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/phy-qcom-ufs-qmp-v4-lahaina.ko",
+    "size": 21376,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/phy-qcom-ufs-qmp-v4-yupik.ko",
+    "size": 21376,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/phy-qcom-ufs-qrbtc-sdm845.ko",
+    "size": 16496,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/phy-qcom-ufs.ko",
+    "size": 33792,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/pinctrl-lahaina.ko",
+    "size": 168840,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/pinctrl-msm.ko",
+    "size": 62072,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/pinctrl-shima.ko",
+    "size": 165624,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/pinctrl-yupik.ko",
+    "size": 151152,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/proxy-consumer.ko",
+    "size": 21392,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/qbt_handler.ko",
+    "size": 58816,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/qcom-arm-smmu-mod.ko",
+    "size": 223632,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/qcom-pdc.ko",
+    "size": 29528,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/qcom_rpmh.ko",
+    "size": 61944,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/qnoc-lahaina.ko",
+    "size": 209696,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/qnoc-qos.ko",
+    "size": 11296,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/qnoc-shima.ko",
+    "size": 202616,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/qnoc-yupik.ko",
+    "size": 206600,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/qpnp-power-on.ko",
+    "size": 71392,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/refgen.ko",
+    "size": 17112,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/rpmh-regulator.ko",
+    "size": 43240,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/rpmhpd.ko",
+    "size": 29744,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/sdhci-msm.ko",
+    "size": 102920,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/secure_buffer.ko",
+    "size": 50088,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/stub-regulator.ko",
+    "size": 16464,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/ufs-qcom.ko",
+    "size": 103768,
+    "mode": "0o100644"
+  },
+  {
+    "name": "lib/modules/5.4-gki/ufshcd-crypto-qti.ko",
+    "size": 18960,
+    "mode": "0o100644"
+  }
+]

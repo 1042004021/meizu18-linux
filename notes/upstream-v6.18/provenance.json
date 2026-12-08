@@ -1,0 +1,18 @@
+[
+  {
+    "path": "arch/arm64/boot/dts/qcom/sm8350.dtsi",
+    "error": "HTTP Error 403: rate limit exceeded"
+  },
+  {
+    "path": "arch/arm64/boot/dts/qcom/sm8350-hdk.dts",
+    "error": "HTTP Error 403: rate limit exceeded"
+  },
+  {
+    "path": "drivers/phy/qualcomm/phy-qcom-snps-femto-v2.c",
+    "error": "HTTP Error 403: rate limit exceeded"
+  },
+  {
+    "path": "drivers/usb/dwc3/dwc3-qcom.c",
+    "error": "HTTP Error 403: rate limit exceeded"
+  }
+]

@@ -1,0 +1,70 @@
+{
+  "source": "matching Flyme 10.5.0.1A full OTA, not read back from live ABL",
+  "source_partition_sha256": "22cf16a976e1a64131dc71a55169c54c6ae9604e83773d0eda1d73e795cbb3c8",
+  "decompression": {
+    "format": "LZMA_ALONE",
+    "offset_in_abl": "0x3078",
+    "bounded_output_limit_bytes": 16777216,
+    "stream_eof_verified": true,
+    "output_bytes": 487624,
+    "output_sha256": "632644fa08c91f0a05f50d9260e1cc89e066ddec70720680637f093e3507eb95"
+  },
+  "efi": {
+    "machine": "0xaa64",
+    "efi_offset_in_decompressed": 184,
+    "efi_bytes": 487424,
+    "sha256": "187ade1e95342cae4334b6a860e28b8761ed92bd121037af5c59a34007aa4f92",
+    "sections": [
+      {
+        "name": ".text",
+        "virtual_size": 376832,
+        "rva": 4096,
+        "raw_size": 376832,
+        "raw_pointer": 4096
+      },
+      {
+        "name": ".data",
+        "virtual_size": 102400,
+        "rva": 380928,
+        "raw_size": 102400,
+        "raw_pointer": 380928
+      },
+      {
+        "name": ".reloc",
+        "virtual_size": 4096,
+        "rva": 483328,
+        "raw_size": 4096,
+        "raw_pointer": 483328
+      }
+    ]
+  },
+  "exact_printable_command_string_offsets_in_decompressed": {
+    "boot": [],
+    "boot:": [],
+    "continue": [
+      "0x4faf0"
+    ],
+    "download:": [
+      "0x4fb43"
+    ],
+    "getvar:": [
+      "0x4fb3b"
+    ],
+    "flash:": [
+      "0x4fa2b"
+    ],
+    "erase:": [
+      "0x4fa32"
+    ],
+    "reboot": [],
+    "reboot-bootloader": [
+      "0x4fb29"
+    ],
+    "set_active": [
+      "0x4fa39"
+    ]
+  },
+  "fastboot_boot_support_confirmed": false,
+  "interpretation": "No exact boot or boot: printable command string found. Other command strings are present. Static string evidence alone does not establish complete registration/control flow, and firmware ABL has not been compared with the live device partition. Do not attempt a boot command on this basis.",
+  "device_commands_executed_in_analysis": false
+}

@@ -1,0 +1,58 @@
+make: 进入目录“/home/elder/satam2/meizu18-linux/sources/linux-6.18”
+make[1]: 进入目录“/home/elder/satam2/meizu18-linux/build/kernel-usb”
+  GEN     Makefile
+*** Default configuration is based on 'defconfig'
+#
+# configuration written to .config
+#
+make[1]: 离开目录“/home/elder/satam2/meizu18-linux/build/kernel-usb”
+make: 离开目录“/home/elder/satam2/meizu18-linux/sources/linux-6.18”
+Using /home/elder/satam2/meizu18-linux/build/kernel-usb/.config as base
+Merging /home/elder/satam2/meizu18-linux/config/usb-bringup.fragment
+Value of CONFIG_PHY_QCOM_USB_SNPS_FEMTO_V2 is redefined by fragment /home/elder/satam2/meizu18-linux/config/usb-bringup.fragment:
+Previous value: CONFIG_PHY_QCOM_USB_SNPS_FEMTO_V2=m
+New value: CONFIG_PHY_QCOM_USB_SNPS_FEMTO_V2=y
+
+Value of CONFIG_USB_CONFIGFS is redefined by fragment /home/elder/satam2/meizu18-linux/config/usb-bringup.fragment:
+Previous value: CONFIG_USB_CONFIGFS=m
+New value: CONFIG_USB_CONFIGFS=y
+
+Value of CONFIG_PSTORE_RAM is redefined by fragment /home/elder/satam2/meizu18-linux/config/usb-bringup.fragment:
+Previous value: CONFIG_PSTORE_RAM=m
+New value: CONFIG_PSTORE_RAM=y
+
+Value of CONFIG_PSTORE_CONSOLE is redefined by fragment /home/elder/satam2/meizu18-linux/config/usb-bringup.fragment:
+Previous value: # CONFIG_PSTORE_CONSOLE is not set
+New value: CONFIG_PSTORE_CONSOLE=y
+
+#
+# merged configuration written to /home/elder/satam2/meizu18-linux/build/kernel-usb/.config (needs make)
+#
+make: 进入目录“/home/elder/satam2/meizu18-linux/sources/linux-6.18”
+make[1]: 进入目录“/home/elder/satam2/meizu18-linux/build/kernel-usb”
+  GEN     Makefile
+#
+# configuration written to .config
+#
+make[1]: 离开目录“/home/elder/satam2/meizu18-linux/build/kernel-usb”
+make: 离开目录“/home/elder/satam2/meizu18-linux/sources/linux-6.18”
+{
+  "config": "/home/elder/satam2/meizu18-linux/build/kernel-usb/.config",
+  "fragments": [
+    "/home/elder/satam2/meizu18-linux/config/usb-bringup.fragment",
+    "/home/elder/satam2/meizu18-linux/config/usb-platform-requirements.fragment"
+  ],
+  "requested_symbols": 65,
+  "mismatches": [],
+  "passed": true,
+  "hardware_tested": false
+}
+make: 进入目录“/home/elder/satam2/meizu18-linux/sources/linux-6.18”
+make[1]: 进入目录“/home/elder/satam2/meizu18-linux/build/kernel-usb”
+  SYNC    include/config/auto.conf
+  GEN     Makefile
+  GEN     Makefile
+  CALL    /home/elder/satam2/meizu18-linux/sources/linux-6.18/scripts/checksyscalls.sh
+make[1]: 离开目录“/home/elder/satam2/meizu18-linux/build/kernel-usb”
+make: 离开目录“/home/elder/satam2/meizu18-linux/sources/linux-6.18”
+Host compilation completed. No boot image packaged; no hardware boot tested.

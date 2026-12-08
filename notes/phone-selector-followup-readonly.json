@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-11-21T05:38:10.852031+00:00",
+  "mode": "Ordinary ADB shell read-only; no su execution or reboot",
+  "queries": {
+    "boot_properties": {
+      "command": "getprop | grep -iE \"ro.boot.|meizu.*(project|hw|rf)|pmic|soc\"",
+      "returncode": 0,
+      "stdout": "[ro.boot.avb_version]: [1.1]\n[ro.boot.baseband]: [msm]\n[ro.boot.boot_devices]: [soc/1d84000.ufshc]\n[ro.boot.bootdevice]: [1d84000.ufshc]\n[ro.boot.bootreason]: [bootloader]\n[ro.boot.console]: [ttyMSM0]\n[ro.boot.dtb_idx]: [2]\n[ro.boot.dtbo_idx]: [7]\n[ro.boot.dynamic_partitions]: [true]\n[ro.boot.flash.locked]: [0]\n[ro.boot.force_normal_boot]: [1]\n[ro.boot.fstab_suffix]: [default]\n[ro.boot.hardware]: [qcom]\n[ro.boot.imei1]: [865579051983556]\n[ro.boot.imei2]: [865579051983564]\n[ro.boot.keymaster]: [1]\n[ro.boot.meid]: [86557905198355]\n[ro.boot.memcg]: [1]\n[ro.boot.mz_rooted]: [unrooted]\n[ro.boot.net_sn]: [0123456789ABCDEF]\n[ro.boot.product.vendor.sku]: [lahaina]\n[ro.boot.psn]: [181QZ86F6G005363]\n[ro.boot.scramble]: [0123456789ABCDEF]\n[ro.boot.secstage]: [stage2]\n[ro.boot.serialno]: [181QGFYJ226PW]\n[ro.boot.slot_suffix]: [_b]\n[ro.boot.usbcontroller]: [a600000.dwc3]\n[ro.boot.vbmeta.avb_version]: [1.0]\n[ro.boot.vbmeta.device_state]: [unlocked]\n[ro.boot.vbmeta.digest]: [73ac57727b0a60ec03a24ac52f3e131c9acea77729513f0713a9460f1b36a810]\n[ro.boot.vbmeta.hash_alg]: [sha256]\n[ro.boot.vbmeta.invalidate_on_error]: [yes]\n[ro.boot.vbmeta.size]: [7936]\n[ro.boot.verifiedbootstate]: [orange]\n[ro.boot.verify_scramble]: [-1]\n[ro.boot.veritymode]: [enforcing]\n[ro.bootimage.build.date]: [Mon Jan 6 22:16:57 CST 2025]\n[ro.bootimage.build.date.utc]: [1736173017]\n[ro.bootimage.build.fingerprint]: [meizu/meizu_18_CN/meizu18:13/TKQ1.221114.001/1682814786:user/release-keys]\n[ro.bootloader]: [unknown]\n[ro.bootmode]: [unknown]\n[ro.meizu.hardware.soc]: [SM8350]\n[ro.meizu.project.id]: [M2181-10]\n[ro.soc.manufacturer]: [QTI]\n[ro.soc.model]: [SM8350]\n[ro.soc.vendor]: [qcom]\n[ro.soc_id]: [63738E810000]\n",
+      "stderr": ""
+    },
+    "soc_information": {
+      "command": "for f in soc_id revision hw_platform platform_subtype platform_version foundry_id serial_number; do echo \"$f\"; cat \"/sys/devices/soc0/$f\"; done",
+      "returncode": 1,
+      "stdout": "soc_id\n415\nrevision\n2.1\nhw_platform\nMTP\nplatform_subtype\nUnknown\nplatform_version\n65536\nfoundry_id\n3\nserial_number\n",
+      "stderr": "cat: /sys/devices/soc0/serial_number: Permission denied\n"
+    },
+    "available_firmware_paths": {
+      "command": "ls -ld /sys/firmware/efi /sys/firmware/efi/efivars /sys/firmware/devicetree/base /sys/fs/pstore; ls /sys/fs/pstore",
+      "returncode": 1,
+      "stdout": "drwxr-xr-x 13 root   root 0 2026-11-21 13:31 /sys/firmware/devicetree/base\ndr-xr-x---  2 system log  0 1970-02-22 09:52 /sys/fs/pstore\n",
+      "stderr": "ls: /sys/firmware/efi: No such file or directory\nls: /sys/firmware/efi/efivars: No such file or directory\nls: /sys/fs/pstore: Permission denied\n"
+    },
+    "root_tool_presence": {
+      "command": "id; command -v su; getprop ro.boot.slot_suffix; getprop sys.boot_completed",
+      "returncode": 0,
+      "stdout": "uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0\n_b\n1\n",
+      "stderr": ""
+    }
+  }
+}

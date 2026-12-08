@@ -1,0 +1,24 @@
+Skipped timed-out base-00/overlay-01
+Skipped timed-out base-00/overlay-02
+Skipped timed-out base-00/overlay-03
+Skipped timed-out base-00/overlay-04
+Skipped timed-out base-00/overlay-05
+Skipped timed-out base-00/overlay-06
+Skipped timed-out base-00/overlay-07
+Skipped timed-out base-01/overlay-01
+Skipped timed-out base-01/overlay-02
+Skipped timed-out base-01/overlay-03
+Skipped timed-out base-01/overlay-04
+Skipped timed-out base-01/overlay-05
+Skipped timed-out base-01/overlay-06
+Skipped timed-out base-01/overlay-07
+Skipped timed-out base-02/overlay-01
+Skipped timed-out base-02/overlay-02
+Skipped timed-out base-02/overlay-03
+Skipped timed-out base-02/overlay-04
+Skipped timed-out base-02/overlay-05
+Skipped timed-out base-02/overlay-06
+Skipped timed-out base-02/overlay-07
+Merged 3/24 base/overlay combinations for analysis only.
+overlay-00 ['0x3', '0x0'] {'compatible': ['snps,dwc3'], 'reg': ['0xa600000', '0xd93c'], 'maximum-speed': ['super-speed-plus'], 'dr_mode': ['otg']}
+Distinct critical hardware maps (paths/handles may vary): 1

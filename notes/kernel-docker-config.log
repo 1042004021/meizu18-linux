@@ -1,0 +1,139 @@
+make: 进入目录“/home/elder/satam2/meizu18-linux/sources/linux-6.18”
+make[1]: 进入目录“/home/elder/satam2/meizu18-linux/build/kernel-docker”
+  GEN     Makefile
+*** Default configuration is based on 'defconfig'
+#
+# configuration written to .config
+#
+make[1]: 离开目录“/home/elder/satam2/meizu18-linux/build/kernel-docker”
+make: 离开目录“/home/elder/satam2/meizu18-linux/sources/linux-6.18”
+Using /home/elder/satam2/meizu18-linux/build/kernel-docker/.config as base
+Merging /home/elder/satam2/meizu18-linux/config/usb-bringup.fragment
+Value of CONFIG_PHY_QCOM_USB_SNPS_FEMTO_V2 is redefined by fragment /home/elder/satam2/meizu18-linux/config/usb-bringup.fragment:
+Previous value: CONFIG_PHY_QCOM_USB_SNPS_FEMTO_V2=m
+New value: CONFIG_PHY_QCOM_USB_SNPS_FEMTO_V2=y
+
+Value of CONFIG_USB_CONFIGFS is redefined by fragment /home/elder/satam2/meizu18-linux/config/usb-bringup.fragment:
+Previous value: CONFIG_USB_CONFIGFS=m
+New value: CONFIG_USB_CONFIGFS=y
+
+Value of CONFIG_PSTORE_RAM is redefined by fragment /home/elder/satam2/meizu18-linux/config/usb-bringup.fragment:
+Previous value: CONFIG_PSTORE_RAM=m
+New value: CONFIG_PSTORE_RAM=y
+
+Value of CONFIG_PSTORE_CONSOLE is redefined by fragment /home/elder/satam2/meizu18-linux/config/usb-bringup.fragment:
+Previous value: # CONFIG_PSTORE_CONSOLE is not set
+New value: CONFIG_PSTORE_CONSOLE=y
+
+Merging /home/elder/satam2/meizu18-linux/config/docker.fragment
+Value of CONFIG_CFS_BANDWIDTH is redefined by fragment /home/elder/satam2/meizu18-linux/config/docker.fragment:
+Previous value: # CONFIG_CFS_BANDWIDTH is not set
+New value: CONFIG_CFS_BANDWIDTH=y
+
+Value of CONFIG_CHECKPOINT_RESTORE is redefined by fragment /home/elder/satam2/meizu18-linux/config/docker.fragment:
+Previous value: # CONFIG_CHECKPOINT_RESTORE is not set
+New value: CONFIG_CHECKPOINT_RESTORE=y
+
+Value of CONFIG_OVERLAY_FS is redefined by fragment /home/elder/satam2/meizu18-linux/config/docker.fragment:
+Previous value: CONFIG_OVERLAY_FS=m
+New value: CONFIG_OVERLAY_FS=y
+
+Value of CONFIG_VETH is redefined by fragment /home/elder/satam2/meizu18-linux/config/docker.fragment:
+Previous value: CONFIG_VETH=m
+New value: CONFIG_VETH=y
+
+Value of CONFIG_IPV6 is redefined by fragment /home/elder/satam2/meizu18-linux/config/docker.fragment:
+Previous value: CONFIG_IPV6=m
+New value: CONFIG_IPV6=y
+
+Value of CONFIG_BRIDGE is redefined by fragment /home/elder/satam2/meizu18-linux/config/docker.fragment:
+Previous value: CONFIG_BRIDGE=m
+New value: CONFIG_BRIDGE=y
+
+Value of CONFIG_BRIDGE_NETFILTER is redefined by fragment /home/elder/satam2/meizu18-linux/config/docker.fragment:
+Previous value: CONFIG_BRIDGE_NETFILTER=m
+New value: CONFIG_BRIDGE_NETFILTER=y
+
+Value of CONFIG_NF_CONNTRACK is redefined by fragment /home/elder/satam2/meizu18-linux/config/docker.fragment:
+Previous value: CONFIG_NF_CONNTRACK=m
+New value: CONFIG_NF_CONNTRACK=y
+
+Value of CONFIG_NF_NAT is redefined by fragment /home/elder/satam2/meizu18-linux/config/docker.fragment:
+Previous value: # CONFIG_NF_NAT is not set
+New value: CONFIG_NF_NAT=y
+
+Value of CONFIG_NF_TABLES is redefined by fragment /home/elder/satam2/meizu18-linux/config/docker.fragment:
+Previous value: # CONFIG_NF_TABLES is not set
+New value: CONFIG_NF_TABLES=y
+
+Value of CONFIG_NETFILTER_XTABLES is redefined by fragment /home/elder/satam2/meizu18-linux/config/docker.fragment:
+Previous value: CONFIG_NETFILTER_XTABLES=m
+New value: CONFIG_NETFILTER_XTABLES=y
+
+Value of CONFIG_NETFILTER_XTABLES_LEGACY is redefined by fragment /home/elder/satam2/meizu18-linux/config/docker.fragment:
+Previous value: # CONFIG_NETFILTER_XTABLES_LEGACY is not set
+New value: CONFIG_NETFILTER_XTABLES_LEGACY=y
+
+Value of CONFIG_IP_NF_IPTABLES is redefined by fragment /home/elder/satam2/meizu18-linux/config/docker.fragment:
+Previous value: CONFIG_IP_NF_IPTABLES=m
+New value: CONFIG_IP_NF_IPTABLES=y
+
+Value of CONFIG_NETFILTER_XT_MATCH_ADDRTYPE is redefined by fragment /home/elder/satam2/meizu18-linux/config/docker.fragment:
+Previous value: CONFIG_NETFILTER_XT_MATCH_ADDRTYPE=m
+New value: CONFIG_NETFILTER_XT_MATCH_ADDRTYPE=y
+
+Value of CONFIG_NETFILTER_XT_MATCH_CONNTRACK is redefined by fragment /home/elder/satam2/meizu18-linux/config/docker.fragment:
+Previous value: CONFIG_NETFILTER_XT_MATCH_CONNTRACK=m
+New value: CONFIG_NETFILTER_XT_MATCH_CONNTRACK=y
+
+Value of CONFIG_NET_CLS_CGROUP is redefined by fragment /home/elder/satam2/meizu18-linux/config/docker.fragment:
+Previous value: # CONFIG_NET_CLS_CGROUP is not set
+New value: CONFIG_NET_CLS_CGROUP=y
+
+Value of CONFIG_NET_ACT_MIRRED is redefined by fragment /home/elder/satam2/meizu18-linux/config/docker.fragment:
+Previous value: CONFIG_NET_ACT_MIRRED=m
+New value: CONFIG_NET_ACT_MIRRED=y
+
+Value of CONFIG_NET_SCH_INGRESS is redefined by fragment /home/elder/satam2/meizu18-linux/config/docker.fragment:
+Previous value: CONFIG_NET_SCH_INGRESS=m
+New value: CONFIG_NET_SCH_INGRESS=y
+
+Value of CONFIG_NET_SCH_HTB is redefined by fragment /home/elder/satam2/meizu18-linux/config/docker.fragment:
+Previous value: # CONFIG_NET_SCH_HTB is not set
+New value: CONFIG_NET_SCH_HTB=y
+
+Value of CONFIG_NET_SCH_FQ_CODEL is redefined by fragment /home/elder/satam2/meizu18-linux/config/docker.fragment:
+Previous value: # CONFIG_NET_SCH_FQ_CODEL is not set
+New value: CONFIG_NET_SCH_FQ_CODEL=y
+
+Value of CONFIG_CGROUP_NET_PRIO is redefined by fragment /home/elder/satam2/meizu18-linux/config/docker.fragment:
+Previous value: # CONFIG_CGROUP_NET_PRIO is not set
+New value: CONFIG_CGROUP_NET_PRIO=y
+
+Value of CONFIG_CGROUP_NET_CLASSID is redefined by fragment /home/elder/satam2/meizu18-linux/config/docker.fragment:
+Previous value: # CONFIG_CGROUP_NET_CLASSID is not set
+New value: CONFIG_CGROUP_NET_CLASSID=y
+
+#
+# merged configuration written to /home/elder/satam2/meizu18-linux/build/kernel-docker/.config (needs make)
+#
+make: 进入目录“/home/elder/satam2/meizu18-linux/sources/linux-6.18”
+make[1]: 进入目录“/home/elder/satam2/meizu18-linux/build/kernel-docker”
+  GEN     Makefile
+#
+# configuration written to .config
+#
+make[1]: 离开目录“/home/elder/satam2/meizu18-linux/build/kernel-docker”
+make: 离开目录“/home/elder/satam2/meizu18-linux/sources/linux-6.18”
+{
+  "config": "/home/elder/satam2/meizu18-linux/build/kernel-docker/.config",
+  "fragments": [
+    "/home/elder/satam2/meizu18-linux/config/usb-bringup.fragment",
+    "/home/elder/satam2/meizu18-linux/config/docker.fragment"
+  ],
+  "requested_symbols": 98,
+  "mismatches": [],
+  "passed": true,
+  "hardware_tested": false
+}
+Resolved configuration audit passed; compilation not requested.

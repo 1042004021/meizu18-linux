@@ -1,0 +1,144 @@
+{
+  "mode": "Host-only original bundle selector with real FDT lookups and mocked getters",
+  "source_sha256": "187ade1e95342cae4334b6a860e28b8761ed92bd121037af5c59a34007aa4f92",
+  "bundle": "firmware/Flyme-10.5.0.1A/device-trees/base/base-02.dtb",
+  "bundle_sha256": "2808df8738c7acfcadd3454a2f0226de25c874a202a85feeab6f9aa6d5f58288",
+  "hypothetical_environment": {
+    "soc_id": 415,
+    "soc_revision": 131073,
+    "foundry_id": 3,
+    "platform_type": 8,
+    "platform_subtype": 0,
+    "target_id": 65544,
+    "ddr_bits": 0,
+    "meizu_project_id": 1,
+    "meizu_hw_id": 15,
+    "pmic_models": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "pmic_revisions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "result": {
+    "selected_bundle_offset": 0,
+    "selected_index_global": 0,
+    "exact_match_flag": 0,
+    "scratch_context_restored": true,
+    "execution": {
+      "mocked_calls": {
+        "0x1c3a8": 3,
+        "0x1c3b8": 1,
+        "0x1c3c8": 1,
+        "0x1c3e8": 1,
+        "0x1c3f8": 1,
+        "0x1c408": 3,
+        "0x1c570": 1,
+        "0x31f40": 2,
+        "0x34b30": 12,
+        "0xd5a8": 1,
+        "0xd668": 1,
+        "boot-services-copy": 2
+      },
+      "log_formats": [],
+      "per_call_instruction_budget": 60000000,
+      "per_call_timeout_us": 90000000,
+      "allowed_execution_ranges": [
+        [
+          "0x31000",
+          "0x34c94"
+        ],
+        [
+          "0x365a0",
+          "0x36b00"
+        ],
+        [
+          "0x36f0c",
+          "0x3715c"
+        ],
+        [
+          "0x37474",
+          "0x374c4"
+        ],
+        [
+          "0x375b0",
+          "0x375c4"
+        ],
+        [
+          "0x3c7d8",
+          "0x4341c"
+        ],
+        [
+          "0x4341c",
+          "0x43500"
+        ],
+        [
+          "0x44bf4",
+          "0x45178"
+        ],
+        [
+          "0x45240",
+          "0x45508"
+        ],
+        [
+          "0x48458",
+          "0x48a04"
+        ],
+        [
+          "0x20640",
+          "0x21728"
+        ],
+        [
+          "0x223c0",
+          "0x224e0"
+        ],
+        [
+          "0x43500",
+          "0x43524"
+        ]
+      ],
+      "original_instruction_count": 81407,
+      "unique_original_instructions": 1179,
+      "executed_rvas_sha256_le32_sorted": "1d46fdec1ed853d254965c9a25cbe2a732d079b8247c7adffa6c7cde4f3b3749",
+      "original_executable_bytes_sha256": "14b123b7bf6eda1310bb42f5a6db6a1cd9f62217a294cd079e6599fa6c123e18",
+      "original_executable_bytes_modified": false
+    }
+  },
+  "limitations": [
+    "Not installed ABL read-back; hardware values are explicitly hypothetical",
+    "Synthetic scratch/context and mocked boot-service copy/debug/getters",
+    "Does not execute DTBO selection, AVB, RAM fixups or Linux boot"
+  ],
+  "hardware_boot_ready": false,
+  "device_operations_performed": false
+}

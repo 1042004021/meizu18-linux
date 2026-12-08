@@ -1,0 +1,321 @@
+{
+  "mode": "Host-only bounded static analysis and mask arithmetic, not firmware execution",
+  "source": "firmware/Flyme-10.5.0.1A/bootloader-analysis/LinuxLoader.efi",
+  "source_sha256": "187ade1e95342cae4334b6a860e28b8761ed92bd121037af5c59a34007aa4f92",
+  "verification": {
+    "ranges": [
+      {
+        "start_rva": "0x20640",
+        "end_rva_exclusive": "0x208e0",
+        "purpose": "DTB bundle selector, match mask and exact-match flag",
+        "original_words_checked": 168,
+        "original_bytes_sha256": "52cb2209600cdcd48bf8f976b2d41dc0dd764b3f0d67d433616b9cbe8c124688"
+      },
+      {
+        "start_rva": "0x208e0",
+        "end_rva_exclusive": "0x21728",
+        "purpose": "bounded matcher including Qualcomm and Meizu properties",
+        "original_words_checked": 914,
+        "original_bytes_sha256": "b0bbcf0e07057b41237a773979ba3acd81a1eaa6578de711ca040f0833df18e3"
+      },
+      {
+        "start_rva": "0x1f048",
+        "end_rva_exclusive": "0x1f05c",
+        "purpose": "reads exact-match flag and returns inverted low bit",
+        "original_words_checked": 5,
+        "original_bytes_sha256": "e748e3393714fe106ea25d7480b14bd6913f6f87421a3f3d2e41233e7cc95030"
+      },
+      {
+        "start_rva": "0x1d4b4",
+        "end_rva_exclusive": "0x1d52c",
+        "purpose": "normal boot selector and conditional stock overlay selection",
+        "original_words_checked": 30,
+        "original_bytes_sha256": "13e7480a765390443a0c0c36c91e94a35a52f3a885ec61622b353cca05f94fd5"
+      },
+      {
+        "start_rva": "0x1d5e0",
+        "end_rva_exclusive": "0x1d630",
+        "purpose": "post-overlay branch",
+        "original_words_checked": 20,
+        "original_bytes_sha256": "febf0e6480bdfce0559e37f3988bb5a3c1c3f812fa56e0f0465c54f2840dec51"
+      },
+      {
+        "start_rva": "0xd5a8",
+        "end_rva_exclusive": "0xd728",
+        "purpose": "Meizu hardware/project variable getters",
+        "original_words_checked": 96,
+        "original_bytes_sha256": "7f037bdcb5acfc509fc83fda5a6223c35457958730d5d62b963e339ca3623684"
+      }
+    ],
+    "original_words_checked": 1233,
+    "bl_targets": {
+      "0x20768": "0x208e0",
+      "0x20994": "0x32af8",
+      "0x20d1c": "0x32af8",
+      "0x210d8": "0x32af8",
+      "0x21108": "0x32af8",
+      "0x214b4": "0x32af8",
+      "0x21524": "0xd668",
+      "0x21540": "0xd5a8",
+      "0x1d4d8": "0x20640",
+      "0x1d4e4": "0x1f048",
+      "0x1d4fc": "0x21728",
+      "0x1d520": "0x222d8"
+    },
+    "selected_words": {
+      "0x2077c": "0xf85e8388",
+      "0x20780": "0xb40002a8",
+      "0x20790": "0xea28013f",
+      "0x20794": "0x54000281",
+      "0x207c4": "0xb0000228",
+      "0x207c8": "0x52800029",
+      "0x207cc": "0x39382109",
+      "0x1f048": "0xd0000228",
+      "0x1f04c": "0x39782108",
+      "0x1f050": "0x2a2803e8",
+      "0x1f054": "0x12000100",
+      "0x1d4e8": "0x12001c08",
+      "0x1d4ec": "0x7100051f",
+      "0x1d4f0": "0x540001e1",
+      "0x209a8": "0x710007bf",
+      "0x209b0": "0x12000ba8",
+      "0x2110c": "0x5280009b",
+      "0x21130": "0x531e7776",
+      "0x210dc": "0xb40004e0",
+      "0x211a4": "0x140000b9",
+      "0x214c0": "0x7100051f",
+      "0x214c8": "0x12000908",
+      "0x21528": "0x6b0002df",
+      "0x21538": "0xb2490108",
+      "0x21544": "0x6b0002bf",
+      "0x21554": "0xb24a0108",
+      "0x215c4": "0x9ac92509",
+      "0x215c8": "0x36000549",
+      "0xd5dc": "0xf9475d28",
+      "0xd5e0": "0x52800089",
+      "0xd5e4": "0xb90017ff",
+      "0xd5e8": "0xf90007e9",
+      "0xd5ec": "0xf9402508",
+      "0xd5f0": "0xd63f0100",
+      "0xd640": "0xb94017e0",
+      "0xd69c": "0xf9475d28",
+      "0xd6a0": "0x52800089",
+      "0xd6a4": "0xb90017ff",
+      "0xd6a8": "0xf90007e9",
+      "0xd6ac": "0xf9402508",
+      "0xd6b0": "0xd63f0100",
+      "0xd700": "0xb94017e0"
+    },
+    "mask_mov_words": {
+      "0x20784": "0xd2aaaaa9",
+      "0x20788": "0xf2caaaa9",
+      "0x2078c": "0xf2e01ea9"
+    },
+    "references": [
+      {
+        "adrp_rva": "0x2097c",
+        "add_rva": "0x20984",
+        "target_rva": "0x52d5d",
+        "text": "qcom,msm-id"
+      },
+      {
+        "adrp_rva": "0x20d08",
+        "add_rva": "0x20d10",
+        "target_rva": "0x52cbe",
+        "text": "qcom,board-id"
+      },
+      {
+        "adrp_rva": "0x210c4",
+        "add_rva": "0x210c8",
+        "target_rva": "0x52cb1",
+        "text": "qcom,pmic-id"
+      },
+      {
+        "adrp_rva": "0x210f0",
+        "add_rva": "0x210f8",
+        "target_rva": "0x5307d",
+        "text": "qcom,pmic-id-size"
+      },
+      {
+        "adrp_rva": "0x214a0",
+        "add_rva": "0x214ac",
+        "target_rva": "0x5339f",
+        "text": "meizu,board-id"
+      },
+      {
+        "adrp_rva": "0x207b4",
+        "add_rva": "0x207bc",
+        "target_rva": "0x5292f",
+        "text": "Exact DTB match found. DTBO search is not required\n"
+      }
+    ]
+  },
+  "trees": {
+    "mainline": {
+      "path": "build/dtb/sm8350-meizu-m2181-usb.dtb",
+      "sha256": "24192f6283adedd25009bc957bb794a86528e71df7786a77295307834a9c7c92",
+      "properties": {
+        "qcom,msm-id": null,
+        "qcom,board-id": null,
+        "qcom,pmic-id": null,
+        "qcom,pmic-id-size": null,
+        "meizu,board-id": null
+      },
+      "property_lengths": {
+        "qcom,msm-id": null,
+        "qcom,board-id": null,
+        "qcom,pmic-id": null,
+        "qcom,pmic-id-size": null,
+        "meizu,board-id": null
+      }
+    },
+    "stock_base02": {
+      "path": "firmware/Flyme-10.5.0.1A/device-trees/base/base-02.dtb",
+      "sha256": "2808df8738c7acfcadd3454a2f0226de25c874a202a85feeab6f9aa6d5f58288",
+      "properties": {
+        "qcom,msm-id": [
+          "0x19f",
+          "0x20001",
+          "0x1c8",
+          "0x20001",
+          "0x1f5",
+          "0x20001"
+        ],
+        "qcom,board-id": [
+          "0x0",
+          "0x0"
+        ],
+        "qcom,pmic-id": null,
+        "qcom,pmic-id-size": null,
+        "meizu,board-id": [
+          "0x3",
+          "0x0"
+        ]
+      },
+      "property_lengths": {
+        "qcom,msm-id": 24,
+        "qcom,board-id": 8,
+        "qcom,pmic-id": null,
+        "qcom,pmic-id-size": null,
+        "meizu,board-id": 8
+      }
+    },
+    "stock_overlay07_input": {
+      "path": "firmware/Flyme-10.5.0.1A/device-trees/overlays/overlay-07.dtb",
+      "sha256": "4275854bb76e3074ab220e5d31054decfce588730d9d5f4b395841ddf7def48d",
+      "properties": {
+        "qcom,msm-id": null,
+        "qcom,board-id": [
+          "0x10008",
+          "0x0"
+        ],
+        "qcom,pmic-id": null,
+        "qcom,pmic-id-size": null,
+        "meizu,board-id": [
+          "0x1",
+          "0xf"
+        ]
+      },
+      "property_lengths": {
+        "qcom,msm-id": null,
+        "qcom,board-id": 8,
+        "qcom,pmic-id": null,
+        "qcom,pmic-id-size": null,
+        "meizu,board-id": 8
+      }
+    }
+  },
+  "meizu_getters": {
+    "first_cell": {
+      "getter_rva": "0xd668",
+      "variable": "meizu_project_id",
+      "score_bit_on_equality": 55
+    },
+    "second_cell": {
+      "getter_rva": "0xd5a8",
+      "variable": "meizu_hw_id",
+      "score_bit_on_equality": 54
+    },
+    "name_references": [
+      {
+        "adrp_rva": "0xd5b8",
+        "add_rva": "0xd5c0",
+        "name_rva": "0x4e39c",
+        "utf16le_name": "meizu_hw_id"
+      },
+      {
+        "adrp_rva": "0xd678",
+        "add_rva": "0xd680",
+        "name_rva": "0x4e3cc",
+        "utf16le_name": "meizu_project_id"
+      }
+    ],
+    "vendor_guid_rva": "0x5c1f0",
+    "vendor_guid_raw_hex": "2b8c2f8846965f438de5f208ff80c1bd",
+    "observed_call": "Indirect call through table member +0x48, with name/GUID/null attributes/size/data arguments, consistent with UEFI GetVariable",
+    "buffer": "4-byte data buffer initialized to zero; returned buffer value is not proof of successful variable retrieval",
+    "runtime_values_known": false
+  },
+  "exact_match_gate": {
+    "required_mask": "0xf5555555550000",
+    "required_bits": [
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      32,
+      34,
+      36,
+      38,
+      40,
+      42,
+      44,
+      46,
+      48,
+      50,
+      52,
+      53,
+      54,
+      55
+    ],
+    "predicate": "score != 0 and (required_mask & ~score) == 0",
+    "flag_rva": "0x65e08",
+    "flag_set_rva": "0x207cc",
+    "inverted_flag_reader_rva": "0x1f048",
+    "caller_overlay_selector_call_rva": "0x1d4fc",
+    "illustration_only_meizu_matches": {
+      "passes_mask_only": false,
+      "missing_mask": "0x35555555550000"
+    },
+    "illustration_only_soc_board_meizu_matches": {
+      "passes_mask_only": false,
+      "missing_mask": "0x555555550000"
+    },
+    "illustration_limitation": "Illustrative bitsets, not computed hardware scores or exhaustive matcher emulation."
+  },
+  "observations": [
+    "Matcher reads qcom,msm-id in 8-byte records; missing/invalid data continues to board parsing, not immediate proof of rejection.",
+    "qcom,board-id uses an 8-byte-length check. qcom,pmic-id-size defaults to 4 cells per PMIC record if absent.",
+    "Absent qcom,pmic-id reaches the Meizu-property stage without executing the observed PMIC score loop.",
+    "meizu,board-id is length-checked in multiples of 8; the inspected code reads the first two cells and compares via 0xd668 and 0xd5a8.",
+    "Those Meizu comparisons can add score bits 55 and 54; these alone do not satisfy the required exact-match mask.",
+    "The first Meizu cell is compared with the meizu_project_id getter; the second with meizu_hw_id, using UTF-16LE variable names and the same vendor GUID.",
+    "The bundle selector sets 0x65e08 only on the observed nonzero score satisfying the required-mask gate.",
+    "The flag reader returns (~flag)&1; the normal caller invokes the stock overlay selector when this equals 1, and skips that call otherwise.",
+    "Neither a single DTB bundle nor just adding soc/board/Meizu identity proves the stock overlay path will be skipped."
+  ],
+  "limitations": [
+    "Matching OTA EFI, not installed ABL read-back; no hardware execution.",
+    "No complete score model, runtime PMIC/foundry/DDR records or Meizu getter return values recovered.",
+    "DTBO skip statement concerns the observed selector call only, not every DTBO load or later overlay stage.",
+    "Stock input-overlay identity is selection metadata, not proof that its root properties were applied."
+  ],
+  "decision": "Do not fabricate exact-match metadata or mark review-01 flash-ready",
+  "custom_dtb_selection_confirmed": false,
+  "stock_dtbo_skip_confirmed": false,
+  "hardware_boot_ready": false
+}

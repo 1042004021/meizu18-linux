@@ -1,0 +1,13 @@
+{
+  "soc_id": 415,
+  "soc_revision": 131073,
+  "foundry_id": 3,
+  "platform_type": 8,
+  "platform_subtype": 0,
+  "target_id": 65544,
+  "ddr_bits": 0,
+  "meizu_project_id": 1,
+  "meizu_hw_id": 15,
+  "pmic_models": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  "pmic_revisions": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+}

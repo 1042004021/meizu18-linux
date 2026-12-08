@@ -1,0 +1,363 @@
+{
+  "base_count": 4,
+  "dtbo": {
+    "total_size": 1999791,
+    "header_size": 32,
+    "entry_size": 32,
+    "entries": 8,
+    "page_size": 4096,
+    "version": 0
+  },
+  "trees": [
+    {
+      "name": "base-00",
+      "bytes": 467159,
+      "identity": {
+        "model": [
+          "Qualcomm Technologies, Inc. lahaina v1 SoC"
+        ],
+        "compatible": [
+          "qcom,lahaina"
+        ],
+        "qcom,msm-id": [
+          "0x19f",
+          "0x10000",
+          "0x1c8",
+          "0x10000",
+          "0x1f5",
+          "0x10000"
+        ],
+        "qcom,board-id": [
+          "0x0",
+          "0x0"
+        ],
+        "meizu,board-id": [
+          "0x3",
+          "0x0"
+        ],
+        "meizu,chip-version": [
+          "lahaina v1 SoC"
+        ]
+      },
+      "nodes": 2993
+    },
+    {
+      "name": "base-01",
+      "bytes": 476188,
+      "identity": {
+        "model": [
+          "Qualcomm Technologies, Inc. Lahaina V2 SoC"
+        ],
+        "compatible": [
+          "qcom,lahaina"
+        ],
+        "qcom,msm-id": [
+          "0x19f",
+          "0x20000",
+          "0x1c8",
+          "0x20000",
+          "0x1f5",
+          "0x20000"
+        ],
+        "qcom,board-id": [
+          "0x0",
+          "0x0"
+        ],
+        "meizu,board-id": [
+          "0x3",
+          "0x0"
+        ],
+        "meizu,chip-version": [
+          "lahaina v2 SoC"
+        ]
+      },
+      "nodes": 3042
+    },
+    {
+      "name": "base-02",
+      "bytes": 476184,
+      "identity": {
+        "model": [
+          "Qualcomm Technologies, Inc. Lahaina V2.1 SoC"
+        ],
+        "compatible": [
+          "qcom,lahaina"
+        ],
+        "qcom,msm-id": [
+          "0x19f",
+          "0x20001",
+          "0x1c8",
+          "0x20001",
+          "0x1f5",
+          "0x20001"
+        ],
+        "qcom,board-id": [
+          "0x0",
+          "0x0"
+        ],
+        "meizu,board-id": [
+          "0x3",
+          "0x0"
+        ],
+        "meizu,chip-version": [
+          "lahaina v2.1 SoC"
+        ]
+      },
+      "nodes": 3042
+    },
+    {
+      "name": "base-03",
+      "bytes": 173,
+      "identity": {},
+      "nodes": 1
+    },
+    {
+      "name": "overlay-00",
+      "bytes": 225183,
+      "identity": {
+        "model": [
+          "Meizu M2181 (lahaina MTP) meizu,board-id = <0x3 0x0>"
+        ],
+        "compatible": [
+          "qcom,lahaina-mtp",
+          "qcom,lahaina",
+          "qcom,mtp"
+        ],
+        "qcom,board-id": [
+          "0x10008",
+          "0x0"
+        ],
+        "meizu,board-id": [
+          "0x3",
+          "0x0"
+        ]
+      },
+      "nodes": 1370,
+      "table_id": "0x0",
+      "table_rev": "0x0",
+      "custom": [
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ]
+    },
+    {
+      "name": "overlay-01",
+      "bytes": 248548,
+      "identity": {
+        "model": [
+          "Meizu M2181 (lahaina MTP) meizu,board-id = <0x1 0x1>"
+        ],
+        "compatible": [
+          "qcom,lahaina-mtp",
+          "qcom,lahaina",
+          "qcom,mtp"
+        ],
+        "qcom,board-id": [
+          "0x10008",
+          "0x0"
+        ],
+        "meizu,board-id": [
+          "0x1",
+          "0x1"
+        ]
+      },
+      "nodes": 1520,
+      "table_id": "0x0",
+      "table_rev": "0x0",
+      "custom": [
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ]
+    },
+    {
+      "name": "overlay-02",
+      "bytes": 248548,
+      "identity": {
+        "model": [
+          "Meizu M2181 (lahaina MTP) meizu,board-id = <0x1 0x3>"
+        ],
+        "compatible": [
+          "qcom,lahaina-mtp",
+          "qcom,lahaina",
+          "qcom,mtp"
+        ],
+        "qcom,board-id": [
+          "0x10008",
+          "0x0"
+        ],
+        "meizu,board-id": [
+          "0x1",
+          "0x3"
+        ]
+      },
+      "nodes": 1520,
+      "table_id": "0x0",
+      "table_rev": "0x0",
+      "custom": [
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ]
+    },
+    {
+      "name": "overlay-03",
+      "bytes": 248548,
+      "identity": {
+        "model": [
+          "Meizu M2181 (lahaina MTP) meizu,board-id = <0x1 0x2>"
+        ],
+        "compatible": [
+          "qcom,lahaina-mtp",
+          "qcom,lahaina",
+          "qcom,mtp"
+        ],
+        "qcom,board-id": [
+          "0x10008",
+          "0x0"
+        ],
+        "meizu,board-id": [
+          "0x1",
+          "0x2"
+        ]
+      },
+      "nodes": 1520,
+      "table_id": "0x0",
+      "table_rev": "0x0",
+      "custom": [
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ]
+    },
+    {
+      "name": "overlay-04",
+      "bytes": 257480,
+      "identity": {
+        "model": [
+          "Meizu M2181 (lahaina MTP) meizu,board-id = <0x1 0x6>"
+        ],
+        "compatible": [
+          "qcom,lahaina-mtp",
+          "qcom,lahaina",
+          "qcom,mtp"
+        ],
+        "qcom,board-id": [
+          "0x10008",
+          "0x0"
+        ],
+        "meizu,board-id": [
+          "0x1",
+          "0x6"
+        ]
+      },
+      "nodes": 1528,
+      "table_id": "0x0",
+      "table_rev": "0x0",
+      "custom": [
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ]
+    },
+    {
+      "name": "overlay-05",
+      "bytes": 257052,
+      "identity": {
+        "model": [
+          "Meizu M2181 (lahaina MTP) meizu,board-id = <0x1 0x4>"
+        ],
+        "compatible": [
+          "qcom,lahaina-mtp",
+          "qcom,lahaina",
+          "qcom,mtp"
+        ],
+        "qcom,board-id": [
+          "0x10008",
+          "0x0"
+        ],
+        "meizu,board-id": [
+          "0x1",
+          "0x4"
+        ]
+      },
+      "nodes": 1528,
+      "table_id": "0x0",
+      "table_rev": "0x0",
+      "custom": [
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ]
+    },
+    {
+      "name": "overlay-06",
+      "bytes": 257480,
+      "identity": {
+        "model": [
+          "Meizu M2181 (lahaina MTP) meizu,board-id = <0x1 0x5>"
+        ],
+        "compatible": [
+          "qcom,lahaina-mtp",
+          "qcom,lahaina",
+          "qcom,mtp"
+        ],
+        "qcom,board-id": [
+          "0x10008",
+          "0x0"
+        ],
+        "meizu,board-id": [
+          "0x1",
+          "0x5"
+        ]
+      },
+      "nodes": 1528,
+      "table_id": "0x0",
+      "table_rev": "0x0",
+      "custom": [
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ]
+    },
+    {
+      "name": "overlay-07",
+      "bytes": 256664,
+      "identity": {
+        "model": [
+          "Meizu M2181 (lahaina MTP) meizu,board-id = <0x1 0xf>"
+        ],
+        "compatible": [
+          "qcom,lahaina-mtp",
+          "qcom,lahaina",
+          "qcom,mtp"
+        ],
+        "qcom,board-id": [
+          "0x10008",
+          "0x0"
+        ],
+        "meizu,board-id": [
+          "0x1",
+          "0xf"
+        ]
+      },
+      "nodes": 1528,
+      "table_id": "0x0",
+      "table_rev": "0x0",
+      "custom": [
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ]
+    }
+  ]
+}

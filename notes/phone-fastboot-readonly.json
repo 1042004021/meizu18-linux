@@ -1,0 +1,145 @@
+{
+  "captured_at": "2026-11-19T13:34:17.573474+00:00",
+  "authorization": "User approved reboot to bootloader and read-only queries only",
+  "adb_reboot": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "fastboot_devices": {
+    "exit": 0,
+    "stdout": "181QGFYJ226PW\t fastboot\n",
+    "stderr": ""
+  },
+  "queries": [
+    {
+      "variable": "all",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "(bootloader) fastboot-reason:pmic\n(bootloader) kernel-log-enable:false\n(bootloader) lock_state:unlocked\n(bootloader) secure_state:secure\n(bootloader) socid:63738E81\n(bootloader) chipid:181QZ86F6G00536363738E81000000000000000000000000\n(bootloader) serialno:181QGFYJ226PW\n(bootloader) product:M2181\n(bootloader) rooted:false\n(bootloader) version:0.2\n(bootloader) parallel-download-flash:yes\n(bootloader) hw-revision:20001\n(bootloader) unlocked:yes\n(bootloader) off-mode-charge:1\n(bootloader) charger-screen-enabled:1\n(bootloader) battery-soc-ok:yes\n(bootloader) battery-voltage:4325\n(bootloader) version-baseband:\n(bootloader) version-bootloader:\n(bootloader) erase-block-size: 0x1000\n(bootloader) logical-block-size: 0x1000\n(bootloader) variant:SM_ UFS\n(bootloader) partition-type:fsc:raw\n(bootloader) partition-size:fsc: 0x20000\n(bootloader) partition-type:fsg:raw\n(bootloader) partition-size:fsg: 0x300000\n(bootloader) partition-type:modemst2:raw\n(bootloader) partition-size:modemst2: 0x300000\n(bootloader) partition-type:modemst1:raw\n(bootloader) partition-size:modemst1: 0x300000\n(bootloader) partition-type:ALIGN_TO_128K_2:raw\n(bootloader) partition-size:ALIGN_TO_128K_2: 0x1A000\n(bootloader) partition-type:rtice:raw\n(bootloader) partition-size:rtice: 0x80000\n(bootloader) partition-type:spunvm:raw\n(bootloader) partition-size:spunvm: 0x2000000\n(bootloader) partition-type:tzsc:raw\n(bootloader) partition-size:tzsc: 0x20000\n(bootloader) partition-type:connsec:raw\n(bootloader) partition-size:connsec: 0x20000\n(bootloader) partition-type:mdcompress:raw\n(bootloader) partition-size:mdcompress: 0x1400000\n(bootloader) partition-type:vm-data:raw\n(bootloader) partition-size:vm-data: 0x20A4000\n(bootloader) partition-type:secdata:raw\n(bootloader) partition-size:secdata: 0x7000\n(bootloader) partition-type:uefivarstore:raw\n(bootloader) partition-size:uefivarstore: 0x80000\n(bootloader) partition-type:storsec:raw\n(bootloader) partition-size:storsec: 0x20000\n(bootloader) partition-type:logdump:raw\n(bootloader) partition-size:logdump: 0x20000000\n(bootloader) partition-type:logfs:raw\n(bootloader) partition-size:logfs: 0x800000\n(bootloader) partition-type:limits-cdsp:raw\n(bootloader) partition-size:limits-cdsp: 0x1000\n(bootloader) partition-type:limits:raw\n(bootloader) partition-size:limits: 0x1000\n(bootloader) partition-type:splash:raw\n(bootloader) partition-size:splash: 0x20A4000\n(bootloader) partition-type:apdp:raw\n(bootloader) partition-size:apdp: 0x40000\n(bootloader) partition-type:dip:raw\n(bootloader) partition-size:dip: 0x100000\n(bootloader) partition-type:devinfo:raw\n(bootloader) partition-size:devinfo: 0x1000\n(bootloader) partition-type:qweslicstore_b:raw\n(bootloader) partition-size:qweslicstore_b: 0x40000\n(bootloader) partition-type:vendor_boot_b:raw\n(bootloader) partition-size:vendor_boot_b: 0x6000000\n(bootloader) partition-type:featenabler_b:raw\n(bootloader) partition-size:featenabler_b: 0x20000\n(bootloader) partition-type:cpucp_b:raw\n(bootloader) partition-size:cpucp_b: 0x100000\n(bootloader) partition-type:multiimgoem_b:raw\n(bootloader) partition-size:multiimgoem_b: 0x8000\n(bootloader) partition-type:vm-bootsys_b:raw\n(bootloader) partition-size:vm-bootsys_b: 0x10625000\n(bootloader) partition-type:shrm_b:raw\n(bootloader) partition-size:shrm_b: 0x20000\n(bootloader) partition-type:imagefv_b:raw\n(bootloader) partition-size:imagefv_b: 0x200000\n(bootloader) partition-type:uefisecapp_b:raw\n(bootloader) partition-size:uefisecapp_b: 0x200000\n(bootloader) partition-type:dtbo_b:raw\n(bootloader) partition-size:dtbo_b: 0x1800000\n(bootloader) partition-type:vbmeta_b:raw\n(bootloader) partition-size:vbmeta_b: 0x10000\n(bootloader) partition-type:qupfw_b:raw\n(bootloader) partition-size:qupfw_b: 0x14000\n(bootloader) partition-type:devcfg_b:raw\n(bootloader) partition-size:devcfg_b: 0x20000\n(bootloader) partition-type:boot_b:raw\n(bootloader) partition-size:boot_b: 0x6000000\n(bootloader) partition-type:keymaster_b:raw\n(bootloader) partition-size:keymaster_b: 0x80000\n(bootloader) partition-type:dsp_b:raw\n(bootloader) partition-size:dsp_b: 0x4000000\n(bootloader) partition-type:abl_b:raw\n(bootloader) partition-size:abl_b: 0x100000\n(bootloader) partition-type:mdtp_b:raw\n(bootloader) partition-size:mdtp_b: 0x2000000\n(bootloader) partition-type:mdtpsecapp_b:raw\n(bootloader) partition-size:mdtpsecapp_b: 0x400000\n(bootloader) partition-type:bluetooth_b:raw\n(bootloader) partition-size:bluetooth_b: 0x200000\n(bootloader) partition-type:modem_b:raw\n(bootloader) partition-size:modem_b: 0xDC00000\n(bootloader) partition-type:hyp_b:raw\n(bootloader) partition-size:hyp_b: 0x800000\n(bootloader) partition-type:tz_b:raw\n(bootloader) partition-size:tz_b: 0x400000\n(bootloader) partition-type:aop_b:raw\n(bootloader) partition-size:aop_b: 0x80000\n(bootloader) partition-type:qweslicstore_a:raw\n(bootloader) partition-size:qweslicstore_a: 0x40000\n(bootloader) partition-type:qmcs:raw\n(bootloader) partition-size:qmcs: 0x1E00000\n(bootloader) partition-type:vendor_boot_a:raw\n(bootloader) partition-size:vendor_boot_a: 0x6000000\n(bootloader) partition-type:featenabler_a:raw\n(bootloader) partition-size:featenabler_a: 0x20000\n(bootloader) partition-type:cpucp_a:raw\n(bootloader) partition-size:cpucp_a: 0x100000\n(bootloader) partition-type:multiimgoem_a:raw\n(bootloader) partition-size:multiimgoem_a: 0x8000\n(bootloader) partition-type:vm-bootsys_a:raw\n(bootloader) partition-size:vm-bootsys_a: 0x10625000\n(bootloader) partition-type:shrm_a:raw\n(bootloader) partition-size:shrm_a: 0x20000\n(bootloader) partition-type:imagefv_a:raw\n(bootloader) partition-size:imagefv_a: 0x200000\n(bootloader) partition-type:uefisecapp_a:raw\n(bootloader) partition-size:uefisecapp_a: 0x200000\n(bootloader) partition-type:dtbo_a:raw\n(bootloader) partition-size:dtbo_a: 0x1800000\n(bootloader) partition-type:vbmeta_a:raw\n(bootloader) partition-size:vbmeta_a: 0x10000\n(bootloader) partition-type:qupfw_a:raw\n(bootloader) partition-size:qupfw_a: 0x14000\n(bootloader) partition-type:devcfg_a:raw\n(bootloader) partition-size:devcfg_a: 0x20000\n(bootloader) partition-type:boot_a:raw\n(bootloader) partition-size:boot_a: 0x6000000\n(bootloader) partition-type:keymaster_a:raw\n(bootloader) partition-size:keymaster_a: 0x80000\n(bootloader) partition-type:dsp_a:raw\n(bootloader) partition-size:dsp_a: 0x4000000\n(bootloader) partition-type:abl_a:raw\n(bootloader) partition-size:abl_a: 0x100000\n(bootloader) partition-type:mdtp_a:raw\n(bootloader) partition-size:mdtp_a: 0x2000000\n(bootloader) partition-type:mdtpsecapp_a:raw\n(bootloader) partition-size:mdtpsecapp_a: 0x400000\n(bootloader) partition-type:bluetooth_a:raw\n(bootloader) partition-size:bluetooth_a: 0x200000\n(bootloader) partition-type:modem_a:raw\n(bootloader) partition-size:modem_a: 0xDC00000\n(bootloader) partition-type:hyp_a:raw\n(bootloader) partition-size:hyp_a: 0x800000\n(bootloader) partition-type:tz_a:raw\n(bootloader) partition-size:tz_a: 0x400000\n(bootloader) partition-type:aop_a:raw\n(bootloader) partition-size:aop_a: 0x80000\n(bootloader) partition-type:ddr:raw\n(bootloader) partition-size:ddr: 0x100000\n(bootloader) partition-type:cdt:raw\n(bootloader) partition-size:cdt: 0x20000\n(bootloader) partition-type:ALIGN_TO_128K_1:raw\n(bootloader) partition-size:ALIGN_TO_128K_1: 0x1A000\n(bootloader) partition-type:xbl_config_b:raw\n(bootloader) partition-size:xbl_config_b: 0x3A000\n(bootloader) partition-type:xbl_b:raw\n(bootloader) partition-size:xbl_b: 0x385000\n(bootloader) partition-type:xbl_config_a:raw\n(bootloader) partition-size:xbl_config_a: 0x3A000\n(bootloader) partition-type:xbl_a:raw\n(bootloader) partition-size:xbl_a: 0x385000\n(bootloader) partition-type:userdata:f2fs\n(bootloader) partition-size:userdata: 0x3769093000\n(bootloader) partition-type:rawdump:raw\n(bootloader) partition-size:rawdump: 0x8000000\n(bootloader) partition-type:metadata:ext4\n(bootloader) partition-size:metadata: 0x1000000\n(bootloader) partition-type:vbmeta_system_b:raw\n(bootloader) partition-size:vbmeta_system_b: 0x10000\n(bootloader) partition-type:vbmeta_system_a:raw\n(bootloader) partition-size:vbmeta_system_a: 0x10000\n(bootloader) partition-type:super:raw\n(bootloader) partition-size:super: 0x280000000\n(bootloader) partition-type:ftest:raw\n(bootloader) partition-size:ftest: 0x100000\n(bootloader) partition-type:proinfo:raw\n(bootloader) partition-size:proinfo: 0x40000\n(bootloader) partition-type:logo_b:raw\n(bootloader) partition-size:logo_b: 0x8000000\n(bootloader) partition-type:logo_a:raw\n(bootloader) partition-size:logo_a: 0x8000000\n(bootloader) partition-type:erf:raw\n(bootloader) partition-size:erf: 0x500000\n(bootloader) partition-type:display:raw\n(bootloader) partition-size:display: 0x6400000\n(bootloader) partition-type:camera:raw\n(bootloader) partition-size:camera: 0x6400000\n(bootloader) partition-type:reserved:raw\n(bootloader) partition-size:reserved: 0x4000000\n(bootloader) partition-type:rstinfo:raw\n(bootloader) partition-size:rstinfo: 0x1400000\n(bootloader) partition-type:param:raw\n(bootloader) partition-size:param: 0x400000\n(bootloader) partition-type:private:raw\n(bootloader) partition-size:private: 0x700000\n(bootloader) partition-type:frp:raw\n(bootloader) partition-size:frp: 0x80000\n(bootloader) partition-type:keystore:raw\n(bootloader) partition-size:keystore: 0x80000\n(bootloader) partition-type:misc:raw\n(bootloader) partition-size:misc: 0x100000\n(bootloader) partition-type:persist:raw\n(bootloader) partition-size:persist: 0x2000000\n(bootloader) partition-type:ssd:raw\n(bootloader) partition-size:ssd: 0x2000\n(bootloader) has-slot:modem:yes\n(bootloader) has-slot:system:no\n(bootloader) current-slot:b\n(bootloader) has-slot:boot:yes\n(bootloader) slot-retry-count:b:6\n(bootloader) slot-unbootable:b:no\n(bootloader) slot-successful:b:yes\n(bootloader) slot-retry-count:a:6\n(bootloader) slot-unbootable:a:no\n(bootloader) slot-successful:a:yes\n(bootloader) slot-count:2\n(bootloader) secure:yes\n(bootloader) serialno:181QGFYJ226PW\n(bootloader) product:lahaina\n(bootloader) snapshot-update-status:none\n(bootloader) is-userspace:no\n(bootloader) max-download-size:805306368\n(bootloader) kernel:uefi\nall: \nFinished. Total time: 0.013s\n",
+      "reported_remote_failure": false,
+      "query_success": true
+    },
+    {
+      "variable": "is-userspace",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "is-userspace: no\nFinished. Total time: 0.003s\n",
+      "reported_remote_failure": false,
+      "query_success": true
+    },
+    {
+      "variable": "current-slot",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "current-slot: b\nFinished. Total time: 0.003s\n",
+      "reported_remote_failure": false,
+      "query_success": true
+    },
+    {
+      "variable": "slot-count",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "slot-count: 2\nFinished. Total time: 0.003s\n",
+      "reported_remote_failure": false,
+      "query_success": true
+    },
+    {
+      "variable": "unlocked",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "unlocked: yes\nFinished. Total time: 0.002s\n",
+      "reported_remote_failure": false,
+      "query_success": true
+    },
+    {
+      "variable": "secure",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "secure: yes\nFinished. Total time: 0.002s\n",
+      "reported_remote_failure": false,
+      "query_success": true
+    },
+    {
+      "variable": "product",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "product: M2181\nFinished. Total time: 0.002s\n",
+      "reported_remote_failure": false,
+      "query_success": true
+    },
+    {
+      "variable": "max-download-size",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "max-download-size: 805306368\nFinished. Total time: 0.003s\n",
+      "reported_remote_failure": false,
+      "query_success": true
+    },
+    {
+      "variable": "has-slot:boot",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "has-slot:boot: yes\nFinished. Total time: 0.003s\n",
+      "reported_remote_failure": false,
+      "query_success": true
+    },
+    {
+      "variable": "has-slot:vendor_boot",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "getvar:has-slot:vendor_boot                        FAILED (remote: 'GetVar Variable Not found')\nFinished. Total time: 0.003s\n",
+      "reported_remote_failure": true,
+      "query_success": false
+    },
+    {
+      "variable": "has-slot:dtbo",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "getvar:has-slot:dtbo                               FAILED (remote: 'GetVar Variable Not found')\nFinished. Total time: 0.003s\n",
+      "reported_remote_failure": true,
+      "query_success": false
+    },
+    {
+      "variable": "partition-size:boot_b",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "partition-size:boot_b:  0x6000000\nFinished. Total time: 0.003s\n",
+      "reported_remote_failure": false,
+      "query_success": true
+    },
+    {
+      "variable": "partition-size:vendor_boot_b",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "partition-size:vendor_boot_b:  0x6000000\nFinished. Total time: 0.003s\n",
+      "reported_remote_failure": false,
+      "query_success": true
+    },
+    {
+      "variable": "partition-size:dtbo_b",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "partition-size:dtbo_b:  0x1800000\nFinished. Total time: 0.003s\n",
+      "reported_remote_failure": false,
+      "query_success": true
+    }
+  ],
+  "persistent_writes_performed": false,
+  "experimental_boot_attempted": false,
+  "return_to_android": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": "Rebooting                                          OKAY [  0.001s]\nFinished. Total time: 0.051s\n",
+    "adb_readback": [
+      "_b"
+    ],
+    "final_adb_readback": {
+      "exit": 0,
+      "values": [
+        "_b",
+        "1"
+      ]
+    }
+  }
+}

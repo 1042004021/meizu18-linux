@@ -1,0 +1,7 @@
+boot magic: ANDROID!
+kernel_size: 45484544
+ramdisk size: 12752175
+os version: 11.0.0
+os patch level: 2022-11
+boot image header version: 3
+command line args: 

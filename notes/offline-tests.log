@@ -1,0 +1,23 @@
+test_direct_branch_decode (test_tools.AblStaticTests.test_direct_branch_decode) ... ok
+test_disassembly_must_match_original_without_gaps (test_tools.AblStaticTests.test_disassembly_must_match_original_without_gaps) ... ok
+test_explicit_string_reference_decode (test_tools.AblStaticTests.test_explicit_string_reference_decode) ... ok
+test_missing_and_modular_are_not_builtin (test_tools.ConfigTests.test_missing_and_modular_are_not_builtin) ... ok
+test_actual_memory_lookup_with_omitted_unit_address (test_tools.DeviceTreeTests.test_actual_memory_lookup_with_omitted_unit_address) ... ok
+test_dtc_roundtrip (test_tools.DeviceTreeTests.test_dtc_roundtrip) ... ok
+test_reserved_range_coverage (test_tools.DeviceTreeTests.test_reserved_range_coverage) ... ok
+test_values (test_tools.DeviceTreeTests.test_values) ... ok
+test_reject_malformed_headers (test_tools.ImageTests.test_reject_malformed_headers) ... ok
+test_runtime_size_is_not_disk_size (test_tools.ImageTests.test_runtime_size_is_not_disk_size) ... ok
+test_actual_archive (test_tools.InitramfsTests.test_actual_archive) ... ok
+test_archive_alignment_modes_nodes_and_data (test_tools.InitramfsTests.test_archive_alignment_modes_nodes_and_data) ... ok
+test_static_elf_and_reject_interpreter (test_tools.InitramfsTests.test_static_elf_and_reject_interpreter) ... ok
+test_all_supported_operations (test_tools.PayloadTests.test_all_supported_operations) ... ok
+test_hash_failure_never_publishes_image (test_tools.PayloadTests.test_hash_failure_never_publishes_image) ... ok
+test_reject_malformed (test_tools.WireTests.test_reject_malformed) ... ok
+test_repeated_fields (test_tools.WireTests.test_repeated_fields) ... ok
+test_varints (test_tools.WireTests.test_varints) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.098s
+
+OK

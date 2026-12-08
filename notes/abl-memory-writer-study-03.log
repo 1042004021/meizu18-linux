@@ -1,0 +1,120 @@
+{
+  "mode": "Host-only original 64-bit FDT memory writer, explicitly hypothetical ranges",
+  "source_sha256": "187ade1e95342cae4334b6a860e28b8761ed92bd121037af5c59a34007aa4f92",
+  "base": "build/dtb/sm8350-meizu-m2181-selected-noop-native-study.dtb",
+  "base_sha256": "47c3907c22ce40b2f29732c9595f49cfd573052bb688e207e97ddcc21afd3986",
+  "hypothetical_ranges": [
+    {
+      "address": "0x80000000",
+      "size": "0x10000000"
+    },
+    {
+      "address": "0x100000000",
+      "size": "0x20000000"
+    }
+  ],
+  "only_expected_memory_reg_changed": true,
+  "reservations_unchanged": true,
+  "output_sha256": "df92c666cb3f20329279e1f39b4583226b7023274cd5e82542fa61e5ca6a2d82",
+  "original_cached_node_offsets_checked": [
+    {
+      "path": "/",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "path": "/chosen",
+      "before": 188,
+      "after": 188
+    },
+    {
+      "path": "/memory",
+      "before": 4380,
+      "after": 4380
+    },
+    {
+      "path": "/reserved-memory",
+      "before": 6064,
+      "after": 6080
+    },
+    {
+      "path": "/soc",
+      "before": 9532,
+      "after": 9548
+    }
+  ],
+  "node_cache_created_by_original_lookup": true,
+  "execution": {
+    "mocked_calls": {
+      "0x31f40": 16,
+      "0xc9a4": 34
+    },
+    "log_formats": [],
+    "native_overlay_list_helpers_used": false,
+    "per_call_instruction_budget": 60000000,
+    "per_call_timeout_us": 90000000,
+    "allowed_execution_ranges": [
+      [
+        "0x31000",
+        "0x34c94"
+      ],
+      [
+        "0x365a0",
+        "0x36b00"
+      ],
+      [
+        "0x36f0c",
+        "0x3715c"
+      ],
+      [
+        "0x37474",
+        "0x374c4"
+      ],
+      [
+        "0x375b0",
+        "0x375c4"
+      ],
+      [
+        "0x3c7d8",
+        "0x4341c"
+      ],
+      [
+        "0x4341c",
+        "0x43500"
+      ],
+      [
+        "0x44bf4",
+        "0x45178"
+      ],
+      [
+        "0x45240",
+        "0x45508"
+      ],
+      [
+        "0x48458",
+        "0x48a04"
+      ],
+      [
+        "0x222d8",
+        "0x223c0"
+      ],
+      [
+        "0x22740",
+        "0x229a0"
+      ]
+    ],
+    "original_instruction_count": 4591686,
+    "unique_original_instructions": 1696,
+    "executed_rvas_sha256_le32_sorted": "758619cc83de234db9db457cb86abce581af6f704e144aeb0698fab7f149d1ed",
+    "original_executable_bytes_sha256": "14b123b7bf6eda1310bb42f5a6db6a1cd9f62217a294cd079e6599fa6c123e18",
+    "original_executable_bytes_modified": false
+  },
+  "limitations": [
+    "Synthetic scratch context and host-expanded FDT free space",
+    "Does not execute RAM protocol acquisition or full RAM-fixup caller",
+    "Node cache is built by original lookup with mocked pool allocation",
+    "Not a real RAM map, safe image placement or hardware validation"
+  ],
+  "hardware_boot_ready": false,
+  "device_operations_performed": false
+}

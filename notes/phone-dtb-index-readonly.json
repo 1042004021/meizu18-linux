@@ -1,0 +1,18 @@
+{
+  "captured_at": "2026-11-19T13:56:29.330172+00:00",
+  "mode": "ordinary read-only ADB properties only; no reboot/root/bootloader command/storage write",
+  "device_state_exit": 0,
+  "device_state": "device",
+  "stderr": "",
+  "query": {
+    "exit": 0,
+    "stdout": "ro.boot.dtb_idx=2\nro.boot.dtbo_idx=7\nro.boot.slot_suffix=_b\nsys.boot_completed=1\n",
+    "stderr": ""
+  },
+  "properties": {
+    "ro.boot.dtb_idx": "2",
+    "ro.boot.dtbo_idx": "7",
+    "ro.boot.slot_suffix": "_b",
+    "sys.boot_completed": "1"
+  }
+}

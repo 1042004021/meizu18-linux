@@ -1,0 +1,5837 @@
+[
+  {
+    "name": "acct",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "apex",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "bin",
+    "size": 11,
+    "mode": "0o120644"
+  },
+  {
+    "name": "bugreports",
+    "size": 50,
+    "mode": "0o120644"
+  },
+  {
+    "name": "config",
+    "size": 0,
+    "mode": "0o40555"
+  },
+  {
+    "name": "d",
+    "size": 17,
+    "mode": "0o120644"
+  },
+  {
+    "name": "data",
+    "size": 0,
+    "mode": "0o40771"
+  },
+  {
+    "name": "data_mirror",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "debug_ramdisk",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "default.prop",
+    "size": 12,
+    "mode": "0o120600"
+  },
+  {
+    "name": "dev",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "etc",
+    "size": 11,
+    "mode": "0o120644"
+  },
+  {
+    "name": "first_stage_ramdisk",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "first_stage_ramdisk/avb",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "first_stage_ramdisk/avb/q-gsi.avbpubkey",
+    "size": 1032,
+    "mode": "0o100644"
+  },
+  {
+    "name": "first_stage_ramdisk/avb/r-gsi.avbpubkey",
+    "size": 1032,
+    "mode": "0o100644"
+  },
+  {
+    "name": "first_stage_ramdisk/avb/s-gsi.avbpubkey",
+    "size": 1032,
+    "mode": "0o100644"
+  },
+  {
+    "name": "first_stage_ramdisk/system",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "first_stage_ramdisk/system/bin",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "first_stage_ramdisk/system/bin/e2fsck",
+    "size": 848456,
+    "mode": "0o100755"
+  },
+  {
+    "name": "init",
+    "size": 16,
+    "mode": "0o120750"
+  },
+  {
+    "name": "init.recovery.qcom.rc",
+    "size": 2025,
+    "mode": "0o100750"
+  },
+  {
+    "name": "linkerconfig",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "metadata",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "mnt",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "odm",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "odm/app",
+    "size": 15,
+    "mode": "0o120644"
+  },
+  {
+    "name": "odm/bin",
+    "size": 15,
+    "mode": "0o120644"
+  },
+  {
+    "name": "odm/etc",
+    "size": 15,
+    "mode": "0o120644"
+  },
+  {
+    "name": "odm/firmware",
+    "size": 20,
+    "mode": "0o120644"
+  },
+  {
+    "name": "odm/framework",
+    "size": 21,
+    "mode": "0o120644"
+  },
+  {
+    "name": "odm/lib",
+    "size": 15,
+    "mode": "0o120644"
+  },
+  {
+    "name": "odm/lib64",
+    "size": 17,
+    "mode": "0o120644"
+  },
+  {
+    "name": "odm/overlay",
+    "size": 19,
+    "mode": "0o120644"
+  },
+  {
+    "name": "odm/priv-app",
+    "size": 20,
+    "mode": "0o120644"
+  },
+  {
+    "name": "odm/usr",
+    "size": 15,
+    "mode": "0o120644"
+  },
+  {
+    "name": "odm_file_contexts",
+    "size": 0,
+    "mode": "0o100644"
+  },
+  {
+    "name": "odm_property_contexts",
+    "size": 0,
+    "mode": "0o100644"
+  },
+  {
+    "name": "oem",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "plat_file_contexts",
+    "size": 41578,
+    "mode": "0o100644"
+  },
+  {
+    "name": "plat_property_contexts",
+    "size": 47590,
+    "mode": "0o100644"
+  },
+  {
+    "name": "postinstall",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "proc",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "product",
+    "size": 15,
+    "mode": "0o120644"
+  },
+  {
+    "name": "product_file_contexts",
+    "size": 107,
+    "mode": "0o100644"
+  },
+  {
+    "name": "product_property_contexts",
+    "size": 3349,
+    "mode": "0o100644"
+  },
+  {
+    "name": "prop.default",
+    "size": 24416,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "res/charge_images",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "res/charge_images/charge",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "res/charge_images/charge/charge_bg.png",
+    "size": 5841,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/charge_images/charge/charge_charge.png",
+    "size": 7804,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/charge_images/charge/charge_cover.png",
+    "size": 1546,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/charge_images/charge/charge_digit_0.png",
+    "size": 490,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/charge_images/charge/charge_digit_1.png",
+    "size": 259,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/charge_images/charge/charge_digit_2.png",
+    "size": 468,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/charge_images/charge/charge_digit_3.png",
+    "size": 554,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/charge_images/charge/charge_digit_4.png",
+    "size": 401,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/charge_images/charge/charge_digit_5.png",
+    "size": 528,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/charge_images/charge/charge_digit_6.png",
+    "size": 562,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/charge_images/charge/charge_digit_7.png",
+    "size": 362,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/charge_images/charge/charge_digit_8.png",
+    "size": 608,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/charge_images/charge/charge_digit_9.png",
+    "size": 564,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/charge_images/charge/charge_digit_percent.png",
+    "size": 653,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/charge_images/charge/charge_text.png",
+    "size": 4596,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/charge_images/charge/charge_text_en.png",
+    "size": 4930,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/charge_images/charge/charge_tips.png",
+    "size": 6535,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/charge_images/charge/charge_tips_en.png",
+    "size": 6817,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "res/flyme7_images/Fastbootdmode.png",
+    "size": 4770,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_cancel_and_reboot_focused.png",
+    "size": 4146,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_cancel_and_reboot_focused_en.png",
+    "size": 4405,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_cancel_and_reboot_normal.png",
+    "size": 3202,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_cancel_and_reboot_normal_en.png",
+    "size": 3420,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_cancel_and_reboot_pressed.png",
+    "size": 3099,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_cancel_and_reboot_pressed_en.png",
+    "size": 3331,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_cancel_focused.png",
+    "size": 4146,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_cancel_focused_en.png",
+    "size": 4405,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_cancel_normal.png",
+    "size": 3202,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_cancel_normal_en.png",
+    "size": 3420,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_cancel_pressed.png",
+    "size": 3099,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_cancel_pressed_en.png",
+    "size": 3331,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_confirm_focused.png",
+    "size": 4529,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_confirm_focused_en.png",
+    "size": 4005,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_confirm_normal.png",
+    "size": 3326,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_confirm_normal_en.png",
+    "size": 2790,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_confirm_pressed.png",
+    "size": 3248,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_confirm_pressed_en.png",
+    "size": 2662,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_confirm_update_focused.png",
+    "size": 6016,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_confirm_update_focused_en.png",
+    "size": 4498,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_confirm_update_normal.png",
+    "size": 4796,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_confirm_update_normal_en.png",
+    "size": 3287,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_confirm_update_pressed.png",
+    "size": 4791,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_confirm_update_pressed_en.png",
+    "size": 3179,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_error_battery_low.png",
+    "size": 14201,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_error_battery_low_en.png",
+    "size": 15982,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_error_firmware_corrupt.png",
+    "size": 12334,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_error_firmware_corrupt_en.png",
+    "size": 12008,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_error_firmware_not_found.png",
+    "size": 12864,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_error_firmware_not_found_en.png",
+    "size": 12244,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_error_firmware_too_old.png",
+    "size": 16692,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_error_firmware_too_old_en.png",
+    "size": 17940,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_error_update_failed.png",
+    "size": 18261,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_error_update_failed_en.png",
+    "size": 17812,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_flyme_logo.png",
+    "size": 20028,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_new_up_restart_focused.png",
+    "size": 5361,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_new_up_restart_focused_en.png",
+    "size": 6417,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_new_up_restart_normal.png",
+    "size": 3936,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_new_up_restart_normal_en.png",
+    "size": 5038,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_new_up_restart_pressed.png",
+    "size": 3835,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_new_up_restart_pressed_en.png",
+    "size": 4970,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_restart_focused.png",
+    "size": 4146,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_restart_focused_en.png",
+    "size": 4405,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_restart_normal.png",
+    "size": 3202,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_restart_normal_en.png",
+    "size": 3420,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_restart_pressed.png",
+    "size": 3099,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/btn_restart_pressed_en.png",
+    "size": 3331,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_across_versions_clear_all.png",
+    "size": 92505,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_across_versions_clear_all_en.png",
+    "size": 71616,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_clear_all.png",
+    "size": 81687,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_clear_all_en.png",
+    "size": 61888,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_clear_data_pressed.png",
+    "size": 10680,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_clear_data_pressed_en.png",
+    "size": 10207,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_clear_data_pressed_focused.png",
+    "size": 10327,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_clear_data_pressed_focused_en.png",
+    "size": 9984,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_downgrade_clear_all.png",
+    "size": 94393,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_downgrade_clear_all_en.png",
+    "size": 71578,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_new_up_avu_wipe_data.png",
+    "size": 66487,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_new_up_avu_wipe_data_en.png",
+    "size": 52768,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_new_up_format_data.png",
+    "size": 78487,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_new_up_format_data_en.png",
+    "size": 62567,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_new_up_rooted.png",
+    "size": 61972,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_new_up_rooted_en.png",
+    "size": 46590,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_new_up_sp_down.png",
+    "size": 65294,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_new_up_sp_down_en.png",
+    "size": 64547,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_new_up_timestamp_down.png",
+    "size": 61902,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_new_up_timestamp_down_en.png",
+    "size": 56741,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_system_upgrade.png",
+    "size": 9569,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_system_upgrade_en.png",
+    "size": 8816,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_system_upgrade_focused.png",
+    "size": 9328,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_system_upgrade_focused_en.png",
+    "size": 8627,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_system_upgrade_pressed.png",
+    "size": 9695,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_system_upgrade_pressed_en.png",
+    "size": 8940,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_system_upgrade_pressed_focused.png",
+    "size": 9465,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_system_upgrade_pressed_focused_en.png",
+    "size": 8752,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/font_upgrading.png",
+    "size": 1092,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_0_focused.png",
+    "size": 3538,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_0_normal.png",
+    "size": 3814,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_0_pressed.png",
+    "size": 2576,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_1_focused.png",
+    "size": 3222,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_1_normal.png",
+    "size": 3480,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_1_pressed.png",
+    "size": 2229,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_2_focused.png",
+    "size": 3450,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_2_normal.png",
+    "size": 3740,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_2_pressed.png",
+    "size": 2472,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_3_focused.png",
+    "size": 3586,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_3_normal.png",
+    "size": 3878,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_3_pressed.png",
+    "size": 2633,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_4_focused.png",
+    "size": 3339,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_4_normal.png",
+    "size": 3609,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_4_pressed.png",
+    "size": 2352,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_5_focused.png",
+    "size": 3513,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_5_normal.png",
+    "size": 3783,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_5_pressed.png",
+    "size": 2551,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_6_focused.png",
+    "size": 3665,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_6_normal.png",
+    "size": 3946,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_6_pressed.png",
+    "size": 2712,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_7_focused.png",
+    "size": 3295,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_7_normal.png",
+    "size": 3611,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_7_pressed.png",
+    "size": 2312,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_8_focused.png",
+    "size": 3705,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_8_normal.png",
+    "size": 3976,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_8_pressed.png",
+    "size": 2753,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_9_focused.png",
+    "size": 3676,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_9_normal.png",
+    "size": 3958,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_9_pressed.png",
+    "size": 2722,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_del_focused.png",
+    "size": 1120,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_del_normal.png",
+    "size": 1002,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/btn_digit_del_pressed.png",
+    "size": 860,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/flyme7_images/kb/digit/icon_digit_pwd.png",
+    "size": 248,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "res/images/Fastbootdmode.png",
+    "size": 4770,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/battery_0.png",
+    "size": 611,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/battery_1.png",
+    "size": 285,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/battery_2.png",
+    "size": 628,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/battery_3.png",
+    "size": 697,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/battery_4.png",
+    "size": 459,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/battery_5.png",
+    "size": 607,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/battery_6.png",
+    "size": 686,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/battery_7.png",
+    "size": 510,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/battery_8.png",
+    "size": 739,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/battery_9.png",
+    "size": 713,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/battery_icon.png",
+    "size": 897,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_cancel_and_reboot_focused.png",
+    "size": 4146,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_cancel_and_reboot_focused_en.png",
+    "size": 4405,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_cancel_and_reboot_normal.png",
+    "size": 3202,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_cancel_and_reboot_normal_en.png",
+    "size": 3420,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_cancel_and_reboot_pressed.png",
+    "size": 3099,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_cancel_and_reboot_pressed_en.png",
+    "size": 3331,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_cancel_focused.png",
+    "size": 5619,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_cancel_focused_en.png",
+    "size": 6988,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_cancel_normal.png",
+    "size": 4993,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_cancel_normal_en.png",
+    "size": 6392,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_cancel_pressed.png",
+    "size": 4864,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_cancel_pressed_en.png",
+    "size": 5348,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_clear_focused.png",
+    "size": 5757,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_clear_focused_en.png",
+    "size": 5909,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_clear_normal.png",
+    "size": 4298,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_clear_normal_en.png",
+    "size": 4515,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_clear_pressed.png",
+    "size": 4248,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_clear_pressed_en.png",
+    "size": 4465,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_confirm_focused.png",
+    "size": 4529,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_confirm_focused_en.png",
+    "size": 4005,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_confirm_normal.png",
+    "size": 3326,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_confirm_normal_en.png",
+    "size": 2790,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_confirm_pressed.png",
+    "size": 3248,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_confirm_pressed_en.png",
+    "size": 2662,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_confirm_update_focused.png",
+    "size": 6016,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_confirm_update_focused_en.png",
+    "size": 4498,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_confirm_update_normal.png",
+    "size": 4796,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_confirm_update_normal_en.png",
+    "size": 3287,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_confirm_update_pressed.png",
+    "size": 4791,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_confirm_update_pressed_en.png",
+    "size": 3179,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_error_battery_low.png",
+    "size": 14201,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_error_battery_low_en.png",
+    "size": 15982,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_error_battery_low_txt.png",
+    "size": 2570,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_error_battery_low_txt_en.png",
+    "size": 2978,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_error_firmware_corrupt.png",
+    "size": 12334,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_error_firmware_corrupt_en.png",
+    "size": 12008,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_error_firmware_not_found.png",
+    "size": 12864,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_error_firmware_not_found_en.png",
+    "size": 12244,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_error_firmware_too_old.png",
+    "size": 16692,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_error_firmware_too_old_en.png",
+    "size": 17940,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_error_update_failed.png",
+    "size": 18261,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_error_update_failed_en.png",
+    "size": 17812,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_flyme_logo.png",
+    "size": 7208,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_flyme_logo1.png",
+    "size": 7208,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_new_up_restart_focused.png",
+    "size": 5361,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_new_up_restart_focused_en.png",
+    "size": 6417,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_new_up_restart_normal.png",
+    "size": 3936,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_new_up_restart_normal_en.png",
+    "size": 5038,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_new_up_restart_pressed.png",
+    "size": 3835,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_new_up_restart_pressed_en.png",
+    "size": 4970,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_restart_focused.png",
+    "size": 4146,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_restart_focused_en.png",
+    "size": 4405,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_restart_normal.png",
+    "size": 3202,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_restart_normal_en.png",
+    "size": 3420,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_restart_pressed.png",
+    "size": 3099,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_restart_pressed_en.png",
+    "size": 3331,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_rollback_focused.png",
+    "size": 6422,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_rollback_focused_en.png",
+    "size": 8595,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_rollback_normal.png",
+    "size": 5840,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_rollback_normal_en.png",
+    "size": 8159,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_rollback_pressed.png",
+    "size": 5563,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_rollback_pressed_en.png",
+    "size": 7830,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_rollback_return.png",
+    "size": 0,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_rollback_return_focused.png",
+    "size": 4047,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_rollback_return_focused_en.png",
+    "size": 4042,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_rollback_return_normal.png",
+    "size": 3309,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_rollback_return_normal_en.png",
+    "size": 3308,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_rollback_return_pressed.png",
+    "size": 3216,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_rollback_return_pressed_en.png",
+    "size": 3237,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_start_disable.png",
+    "size": 4035,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_start_disable_en.png",
+    "size": 4068,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_start_focused.png",
+    "size": 4161,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_start_focused_en.png",
+    "size": 4195,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_start_normal.png",
+    "size": 3433,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_start_normal_en.png",
+    "size": 3424,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_start_pressed.png",
+    "size": 3157,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/btn_start_pressed_en.png",
+    "size": 3213,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_across_versions_clear_all.png",
+    "size": 92505,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_across_versions_clear_all_en.png",
+    "size": 71616,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_check.png",
+    "size": 4637,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_check_en.png",
+    "size": 5928,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_clear.png",
+    "size": 5085,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_clear_all.png",
+    "size": 81687,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_clear_all_en.png",
+    "size": 61888,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_clear_data.png",
+    "size": 21107,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_clear_data_en.png",
+    "size": 20860,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_clear_data_focused.png",
+    "size": 22350,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_clear_data_focused_en.png",
+    "size": 22575,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_clear_data_pressed.png",
+    "size": 20712,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_clear_data_pressed_en.png",
+    "size": 20444,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_clear_data_pressed_focused.png",
+    "size": 21883,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_clear_data_pressed_focused_en.png",
+    "size": 21693,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_clear_en.png",
+    "size": 3819,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_downgrade_clear_all.png",
+    "size": 94393,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_downgrade_clear_all_en.png",
+    "size": 71578,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_new_up_avu_wipe_data.png",
+    "size": 66487,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_new_up_avu_wipe_data_en.png",
+    "size": 52768,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_new_up_format_data.png",
+    "size": 78487,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_new_up_format_data_en.png",
+    "size": 62567,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_new_up_rooted.png",
+    "size": 61972,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_new_up_rooted_en.png",
+    "size": 46590,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_new_up_sp_down.png",
+    "size": 65294,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_new_up_sp_down_en.png",
+    "size": 64547,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_new_up_timestamp_down.png",
+    "size": 61902,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_new_up_timestamp_down_en.png",
+    "size": 56741,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_system_upgrade.png",
+    "size": 9569,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_system_upgrade_en.png",
+    "size": 8816,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_system_upgrade_focused.png",
+    "size": 9328,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_system_upgrade_focused_en.png",
+    "size": 8627,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_system_upgrade_pressed.png",
+    "size": 9695,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_system_upgrade_pressed_en.png",
+    "size": 8940,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_system_upgrade_pressed_focused.png",
+    "size": 9465,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_system_upgrade_pressed_focused_en.png",
+    "size": 8752,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_upgrading.png",
+    "size": 1092,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_upgrading_en.png",
+    "size": 3603,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_warning.png",
+    "size": 8452,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_warning_en.png",
+    "size": 8426,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_warning_red.png",
+    "size": 9938,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/font_warning_red_en.png",
+    "size": 10254,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/icon_digit_pwd.png",
+    "size": 457,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/icon_error.png",
+    "size": 10492,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/icon_error_en.png",
+    "size": 11563,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/icon_info.png",
+    "size": 13656,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/icon_info_en.png",
+    "size": 16071,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "res/images/kb/countdown_0.png",
+    "size": 1776,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/countdown_1.png",
+    "size": 1591,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/countdown_2.png",
+    "size": 1782,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/countdown_3.png",
+    "size": 1886,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/countdown_4.png",
+    "size": 1730,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/countdown_5.png",
+    "size": 1812,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/countdown_6.png",
+    "size": 1868,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/countdown_7.png",
+    "size": 1693,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/countdown_8.png",
+    "size": 2104,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/countdown_9.png",
+    "size": 1848,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_0_focused.png",
+    "size": 3620,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_0_normal.png",
+    "size": 3501,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_0_pressed.png",
+    "size": 3620,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_1_focused.png",
+    "size": 2785,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_1_normal.png",
+    "size": 2712,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_1_pressed.png",
+    "size": 2785,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_2_focused.png",
+    "size": 3461,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_2_normal.png",
+    "size": 3372,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_2_pressed.png",
+    "size": 3461,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_3_focused.png",
+    "size": 3818,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_3_normal.png",
+    "size": 3695,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_3_pressed.png",
+    "size": 3818,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_4_focused.png",
+    "size": 2950,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_4_normal.png",
+    "size": 2890,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_4_pressed.png",
+    "size": 2950,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_5_focused.png",
+    "size": 3555,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_5_normal.png",
+    "size": 3484,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_5_pressed.png",
+    "size": 3555,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_6_focused.png",
+    "size": 3716,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_6_normal.png",
+    "size": 3594,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_6_pressed.png",
+    "size": 3716,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_7_focused.png",
+    "size": 3009,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_7_normal.png",
+    "size": 2967,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_7_pressed.png",
+    "size": 3009,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_8_focused.png",
+    "size": 3964,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_8_normal.png",
+    "size": 3874,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_8_pressed.png",
+    "size": 3964,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_9_focused.png",
+    "size": 3778,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_9_normal.png",
+    "size": 3653,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_9_pressed.png",
+    "size": 3778,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_del_focused.png",
+    "size": 1323,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_del_normal.png",
+    "size": 974,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/btn_digit_del_pressed.png",
+    "size": 954,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/digit/icon_digit_pwd.png",
+    "size": 457,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/font_retry.png",
+    "size": 5712,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/font_retry_en.png",
+    "size": 6485,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/icon_clear_pwd.png",
+    "size": 311,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/icon_error.png",
+    "size": 8008,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/icon_error_en.png",
+    "size": 8521,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/icon_info.png",
+    "size": 10199,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/icon_info_en.png",
+    "size": 7827,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_0_focused.png",
+    "size": 3038,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_0_normal.png",
+    "size": 2713,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_0_pressed.png",
+    "size": 2692,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_123_focused.png",
+    "size": 3588,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_123_normal.png",
+    "size": 3298,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_123_pressed.png",
+    "size": 3290,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_1_focused.png",
+    "size": 2539,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_1_normal.png",
+    "size": 2243,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_1_pressed.png",
+    "size": 2221,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_2_focused.png",
+    "size": 3009,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_2_normal.png",
+    "size": 2682,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_2_pressed.png",
+    "size": 2689,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_3_focused.png",
+    "size": 3185,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_3_normal.png",
+    "size": 2875,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_3_pressed.png",
+    "size": 2859,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_4_focused.png",
+    "size": 2792,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_4_normal.png",
+    "size": 2495,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_4_pressed.png",
+    "size": 2478,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_5_focused.png",
+    "size": 3072,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_5_normal.png",
+    "size": 2756,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_5_pressed.png",
+    "size": 2758,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_6_focused.png",
+    "size": 3147,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_6_normal.png",
+    "size": 2854,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_6_pressed.png",
+    "size": 2824,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_7_focused.png",
+    "size": 2814,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_7_normal.png",
+    "size": 2525,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_7_pressed.png",
+    "size": 2561,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_8_focused.png",
+    "size": 3346,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_8_normal.png",
+    "size": 3000,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_8_pressed.png",
+    "size": 2996,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_9_focused.png",
+    "size": 3129,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_9_normal.png",
+    "size": 2860,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_9_pressed.png",
+    "size": 2844,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_A_focused.png",
+    "size": 2963,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_A_normal.png",
+    "size": 2663,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_A_pressed.png",
+    "size": 2671,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_B_focused.png",
+    "size": 2933,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_B_normal.png",
+    "size": 2638,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_B_pressed.png",
+    "size": 2645,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_C_focused.png",
+    "size": 3198,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_C_normal.png",
+    "size": 2836,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_C_pressed.png",
+    "size": 2813,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_D_focused.png",
+    "size": 2888,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_D_normal.png",
+    "size": 2604,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_D_pressed.png",
+    "size": 2583,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_E_focused.png",
+    "size": 2488,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_E_normal.png",
+    "size": 2187,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_E_pressed.png",
+    "size": 2170,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_F_focused.png",
+    "size": 2467,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_F_normal.png",
+    "size": 2171,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_F_pressed.png",
+    "size": 2162,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_G_focused.png",
+    "size": 3154,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_G_normal.png",
+    "size": 2828,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_G_pressed.png",
+    "size": 2832,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_H_focused.png",
+    "size": 2495,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_H_normal.png",
+    "size": 2195,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_H_pressed.png",
+    "size": 2179,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_I_focused.png",
+    "size": 2400,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_I_normal.png",
+    "size": 2107,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_I_pressed.png",
+    "size": 2086,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_J_focused.png",
+    "size": 2737,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_J_normal.png",
+    "size": 2441,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_J_pressed.png",
+    "size": 2402,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_K_focused.png",
+    "size": 2972,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_K_normal.png",
+    "size": 2671,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_K_pressed.png",
+    "size": 2657,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_L_focused.png",
+    "size": 2448,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_L_normal.png",
+    "size": 2151,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_L_pressed.png",
+    "size": 2130,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_M_focused.png",
+    "size": 2977,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_M_normal.png",
+    "size": 2673,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_M_pressed.png",
+    "size": 2677,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_N_focused.png",
+    "size": 2807,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_N_normal.png",
+    "size": 2509,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_N_pressed.png",
+    "size": 2494,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_O_focused.png",
+    "size": 3200,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_O_normal.png",
+    "size": 2870,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_O_pressed.png",
+    "size": 2892,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_P_focused.png",
+    "size": 2772,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_P_normal.png",
+    "size": 2478,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_P_pressed.png",
+    "size": 2459,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_Q_focused.png",
+    "size": 3316,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_Q_normal.png",
+    "size": 3041,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_Q_pressed.png",
+    "size": 3028,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_R_focused.png",
+    "size": 2945,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_R_normal.png",
+    "size": 2634,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_R_pressed.png",
+    "size": 2620,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_S_focused.png",
+    "size": 3405,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_S_normal.png",
+    "size": 3046,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_S_pressed.png",
+    "size": 3046,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_T_focused.png",
+    "size": 2449,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_T_normal.png",
+    "size": 2152,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_T_pressed.png",
+    "size": 2135,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_U_focused.png",
+    "size": 2794,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_U_normal.png",
+    "size": 2455,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_U_pressed.png",
+    "size": 2445,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_V_focused.png",
+    "size": 2959,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_V_normal.png",
+    "size": 2665,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_V_pressed.png",
+    "size": 2690,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_W_focused.png",
+    "size": 3185,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_W_normal.png",
+    "size": 2885,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_W_pressed.png",
+    "size": 2864,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_X_focused.png",
+    "size": 3090,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_X_normal.png",
+    "size": 2856,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_X_pressed.png",
+    "size": 2890,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_Y_focused.png",
+    "size": 2824,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_Y_normal.png",
+    "size": 2566,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_Y_pressed.png",
+    "size": 2584,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_Z_focused.png",
+    "size": 2797,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_Z_normal.png",
+    "size": 2505,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_Z_pressed.png",
+    "size": 2547,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_and_focused.png",
+    "size": 3417,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_and_normal.png",
+    "size": 3087,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_and_pressed.png",
+    "size": 3118,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_asterisk_focused.png",
+    "size": 2925,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_asterisk_normal.png",
+    "size": 2665,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_asterisk_pressed.png",
+    "size": 2682,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_at_focused.png",
+    "size": 3956,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_at_normal.png",
+    "size": 3627,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_at_pressed.png",
+    "size": 3593,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_back_focused.png",
+    "size": 3836,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_back_focused_en.png",
+    "size": 4077,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_back_normal.png",
+    "size": 3509,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_back_normal_en.png",
+    "size": 3814,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_back_pressed.png",
+    "size": 3509,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_back_pressed_en.png",
+    "size": 3825,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_backslash_focused.png",
+    "size": 2759,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_backslash_normal.png",
+    "size": 2473,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_backslash_pressed.png",
+    "size": 2457,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_backspace_focused.png",
+    "size": 3458,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_backspace_normal.png",
+    "size": 3163,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_backspace_pressed.png",
+    "size": 3176,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_caret_focused.png",
+    "size": 2717,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_caret_normal.png",
+    "size": 2416,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_caret_pressed.png",
+    "size": 2434,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_colon_focused.png",
+    "size": 2613,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_colon_normal.png",
+    "size": 2331,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_colon_pressed.png",
+    "size": 2284,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_comma_focused.png",
+    "size": 2531,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_comma_normal.png",
+    "size": 2244,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_comma_pressed.png",
+    "size": 2256,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_dollar_focused.png",
+    "size": 3372,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_dollar_normal.png",
+    "size": 3035,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_dollar_pressed.png",
+    "size": 3008,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_dot_focused.png",
+    "size": 2499,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_dot_normal.png",
+    "size": 2193,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_dot_pressed.png",
+    "size": 2194,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_double_quote_left_focused.png",
+    "size": 2673,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_double_quote_left_normal.png",
+    "size": 2371,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_double_quote_left_pressed.png",
+    "size": 2355,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_double_quote_right_focused.png",
+    "size": 2656,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_double_quote_right_normal.png",
+    "size": 2357,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_double_quote_right_pressed.png",
+    "size": 2332,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_enter_focused.png",
+    "size": 3031,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_enter_normal.png",
+    "size": 2732,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_enter_pressed.png",
+    "size": 2724,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_equal_focused.png",
+    "size": 2463,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_equal_normal.png",
+    "size": 2163,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_equal_pressed.png",
+    "size": 2140,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_euro_focused.png",
+    "size": 3013,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_euro_normal.png",
+    "size": 2670,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_euro_pressed.png",
+    "size": 2685,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_exclamation_focused.png",
+    "size": 2583,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_exclamation_normal.png",
+    "size": 2277,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_exclamation_pressed.png",
+    "size": 2279,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_left_brace_focused.png",
+    "size": 2929,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_left_brace_normal.png",
+    "size": 2650,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_left_brace_pressed.png",
+    "size": 2657,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_left_bracket_focused.png",
+    "size": 2979,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_left_bracket_normal.png",
+    "size": 2694,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_left_bracket_pressed.png",
+    "size": 2676,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_left_single_quote_focused.png",
+    "size": 2533,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_left_single_quote_normal.png",
+    "size": 2237,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_left_single_quote_pressed.png",
+    "size": 2227,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_left_square_bracket_focused.png",
+    "size": 2457,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_left_square_bracket_normal.png",
+    "size": 2161,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_left_square_bracket_pressed.png",
+    "size": 2146,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_less_focused.png",
+    "size": 2866,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_less_normal.png",
+    "size": 2512,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_less_pressed.png",
+    "size": 2497,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_minus_focused.png",
+    "size": 2395,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_minus_normal.png",
+    "size": 2107,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_minus_pressed.png",
+    "size": 2093,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_more_focused.png",
+    "size": 2850,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_more_normal.png",
+    "size": 2523,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_more_pressed.png",
+    "size": 2510,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_pentagon_focused.png",
+    "size": 4079,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_pentagon_focused_en.png",
+    "size": 3856,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_pentagon_normal.png",
+    "size": 3736,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_pentagon_normal_en.png",
+    "size": 3519,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_pentagon_pressed.png",
+    "size": 3641,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_pentagon_pressed_en.png",
+    "size": 3525,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_percent_focused.png",
+    "size": 3341,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_percent_normal.png",
+    "size": 3032,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_percent_pressed.png",
+    "size": 3085,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_plus_focused.png",
+    "size": 2509,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_plus_normal.png",
+    "size": 2210,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_plus_pressed.png",
+    "size": 2196,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_pound_focused.png",
+    "size": 2920,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_pound_normal.png",
+    "size": 2616,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_pound_pressed.png",
+    "size": 2615,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_qe123_focused.png",
+    "size": 4106,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_qe123_normal.png",
+    "size": 3790,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_qe123_pressed.png",
+    "size": 3782,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_question_focused.png",
+    "size": 2944,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_question_normal.png",
+    "size": 2625,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_question_pressed.png",
+    "size": 2654,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_right_brace_focused.png",
+    "size": 2934,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_right_brace_normal.png",
+    "size": 2642,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_right_brace_pressed.png",
+    "size": 2621,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_right_bracket_focused.png",
+    "size": 2960,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_right_bracket_normal.png",
+    "size": 2690,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_right_bracket_pressed.png",
+    "size": 2701,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_right_single_quote_focused.png",
+    "size": 2538,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_right_single_quote_normal.png",
+    "size": 2246,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_right_single_quote_pressed.png",
+    "size": 2221,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_right_square_bracket_focused.png",
+    "size": 2443,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_right_square_bracket_normal.png",
+    "size": 2150,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_right_square_bracket_pressed.png",
+    "size": 2129,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_rmb_focused.png",
+    "size": 2896,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_rmb_normal.png",
+    "size": 2631,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_rmb_pressed.png",
+    "size": 2645,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_semicolon_focused.png",
+    "size": 2652,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_semicolon_normal.png",
+    "size": 2338,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_semicolon_pressed.png",
+    "size": 2364,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_slash_focused.png",
+    "size": 2688,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_slash_normal.png",
+    "size": 2394,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_slash_pressed.png",
+    "size": 2405,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_space_focused.png",
+    "size": 2827,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_space_normal.png",
+    "size": 2485,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_space_pressed.png",
+    "size": 2477,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_underline_focused.png",
+    "size": 2404,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_underline_normal.png",
+    "size": 2117,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_underline_pressed.png",
+    "size": 2097,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_upper_focused.png",
+    "size": 2727,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_upper_normal.png",
+    "size": 2471,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_upper_pressed.png",
+    "size": 2450,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_upper_pressed_focused.png",
+    "size": 2789,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_vertical_bar_focused.png",
+    "size": 2404,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_vertical_bar_normal.png",
+    "size": 2122,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_vertical_bar_pressed.png",
+    "size": 2102,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_wavy_focused.png",
+    "size": 2777,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_wavy_normal.png",
+    "size": 2469,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/btn_wavy_pressed.png",
+    "size": 2466,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/icon_qwerty_pwd.png",
+    "size": 1798,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/kb/qwerty/keyboard_bg.png",
+    "size": 4953,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "res/images/loading/loading_000.png",
+    "size": 2167,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_001.png",
+    "size": 2192,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_002.png",
+    "size": 2203,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_003.png",
+    "size": 2260,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_004.png",
+    "size": 2282,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_005.png",
+    "size": 2341,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_006.png",
+    "size": 2286,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_007.png",
+    "size": 2295,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_008.png",
+    "size": 2329,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_009.png",
+    "size": 2294,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_010.png",
+    "size": 2310,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_011.png",
+    "size": 2232,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_012.png",
+    "size": 2218,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_013.png",
+    "size": 2215,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_014.png",
+    "size": 2212,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_015.png",
+    "size": 2220,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_016.png",
+    "size": 2307,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_017.png",
+    "size": 2305,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_018.png",
+    "size": 2403,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_019.png",
+    "size": 2432,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_020.png",
+    "size": 2422,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_021.png",
+    "size": 2418,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_022.png",
+    "size": 2414,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_023.png",
+    "size": 2410,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_024.png",
+    "size": 2411,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_025.png",
+    "size": 2416,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_026.png",
+    "size": 2390,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_027.png",
+    "size": 2313,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_028.png",
+    "size": 2272,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_029.png",
+    "size": 2205,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_030.png",
+    "size": 2288,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_031.png",
+    "size": 2305,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_032.png",
+    "size": 2329,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_033.png",
+    "size": 2354,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_034.png",
+    "size": 2395,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_035.png",
+    "size": 2422,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_036.png",
+    "size": 2464,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_037.png",
+    "size": 2511,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_038.png",
+    "size": 2532,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_039.png",
+    "size": 2545,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_040.png",
+    "size": 2552,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_041.png",
+    "size": 2654,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_042.png",
+    "size": 2650,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_043.png",
+    "size": 2654,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_044.png",
+    "size": 2519,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_045.png",
+    "size": 2635,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_046.png",
+    "size": 2622,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_047.png",
+    "size": 2639,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_048.png",
+    "size": 2589,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_049.png",
+    "size": 2546,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_050.png",
+    "size": 2466,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_051.png",
+    "size": 2437,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_052.png",
+    "size": 2403,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_053.png",
+    "size": 2386,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_054.png",
+    "size": 2372,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_055.png",
+    "size": 2362,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_056.png",
+    "size": 2349,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_057.png",
+    "size": 2259,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_058.png",
+    "size": 2294,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_059.png",
+    "size": 2264,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_060.png",
+    "size": 2298,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_061.png",
+    "size": 2253,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_062.png",
+    "size": 2344,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_063.png",
+    "size": 2306,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_064.png",
+    "size": 2367,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_065.png",
+    "size": 2381,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_066.png",
+    "size": 2389,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_067.png",
+    "size": 2434,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_068.png",
+    "size": 2551,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_069.png",
+    "size": 2584,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_070.png",
+    "size": 2575,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_071.png",
+    "size": 2633,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_072.png",
+    "size": 2586,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_073.png",
+    "size": 2659,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_074.png",
+    "size": 2607,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_075.png",
+    "size": 2675,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_076.png",
+    "size": 2559,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_077.png",
+    "size": 2572,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_078.png",
+    "size": 2563,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_079.png",
+    "size": 2456,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_080.png",
+    "size": 2449,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_081.png",
+    "size": 2503,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_082.png",
+    "size": 2443,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_083.png",
+    "size": 2435,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_084.png",
+    "size": 2363,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_085.png",
+    "size": 2369,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_086.png",
+    "size": 2355,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_087.png",
+    "size": 2319,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_088.png",
+    "size": 2283,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_089.png",
+    "size": 2236,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_090.png",
+    "size": 2245,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_091.png",
+    "size": 2326,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_092.png",
+    "size": 2358,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_093.png",
+    "size": 2407,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_094.png",
+    "size": 2458,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_095.png",
+    "size": 2501,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_096.png",
+    "size": 2483,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_097.png",
+    "size": 2516,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_098.png",
+    "size": 2497,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_099.png",
+    "size": 2478,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_100.png",
+    "size": 2413,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_101.png",
+    "size": 2352,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_102.png",
+    "size": 2344,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_103.png",
+    "size": 2269,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_104.png",
+    "size": 2215,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_105.png",
+    "size": 2246,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_106.png",
+    "size": 2224,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_107.png",
+    "size": 2258,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_108.png",
+    "size": 2262,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_109.png",
+    "size": 2205,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_110.png",
+    "size": 2274,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_111.png",
+    "size": 2297,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_112.png",
+    "size": 2270,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_113.png",
+    "size": 2271,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_114.png",
+    "size": 2288,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_115.png",
+    "size": 2275,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_116.png",
+    "size": 2257,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_117.png",
+    "size": 2216,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/loading/loading_118.png",
+    "size": 2164,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "res/images/progress/progress_rate_001.png",
+    "size": 195,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_002.png",
+    "size": 212,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_003.png",
+    "size": 221,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_004.png",
+    "size": 232,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_005.png",
+    "size": 247,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_006.png",
+    "size": 253,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_007.png",
+    "size": 265,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_008.png",
+    "size": 277,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_009.png",
+    "size": 288,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_010.png",
+    "size": 300,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_011.png",
+    "size": 312,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_012.png",
+    "size": 328,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_013.png",
+    "size": 343,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_014.png",
+    "size": 359,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_015.png",
+    "size": 369,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_016.png",
+    "size": 375,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_017.png",
+    "size": 383,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_018.png",
+    "size": 405,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_019.png",
+    "size": 427,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_020.png",
+    "size": 432,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_021.png",
+    "size": 451,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_022.png",
+    "size": 464,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_023.png",
+    "size": 480,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_024.png",
+    "size": 502,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_025.png",
+    "size": 500,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_026.png",
+    "size": 507,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_027.png",
+    "size": 534,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_028.png",
+    "size": 524,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_029.png",
+    "size": 533,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_030.png",
+    "size": 547,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_031.png",
+    "size": 564,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_032.png",
+    "size": 579,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_033.png",
+    "size": 592,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_034.png",
+    "size": 598,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_035.png",
+    "size": 614,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_036.png",
+    "size": 627,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_037.png",
+    "size": 637,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_038.png",
+    "size": 651,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_039.png",
+    "size": 663,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_040.png",
+    "size": 667,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_041.png",
+    "size": 676,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_042.png",
+    "size": 696,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_043.png",
+    "size": 705,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_044.png",
+    "size": 718,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_045.png",
+    "size": 724,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_046.png",
+    "size": 738,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_047.png",
+    "size": 748,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_048.png",
+    "size": 753,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_049.png",
+    "size": 767,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_050.png",
+    "size": 777,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_051.png",
+    "size": 778,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_052.png",
+    "size": 738,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_053.png",
+    "size": 633,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_054.png",
+    "size": 645,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_055.png",
+    "size": 648,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_056.png",
+    "size": 660,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_057.png",
+    "size": 667,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_058.png",
+    "size": 673,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_059.png",
+    "size": 690,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_060.png",
+    "size": 702,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_061.png",
+    "size": 714,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_062.png",
+    "size": 734,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_063.png",
+    "size": 747,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_064.png",
+    "size": 753,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_065.png",
+    "size": 762,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_066.png",
+    "size": 768,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_067.png",
+    "size": 784,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_068.png",
+    "size": 816,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_069.png",
+    "size": 831,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_070.png",
+    "size": 839,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_071.png",
+    "size": 853,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_072.png",
+    "size": 853,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_073.png",
+    "size": 881,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_074.png",
+    "size": 882,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_075.png",
+    "size": 868,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_076.png",
+    "size": 907,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_077.png",
+    "size": 863,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_078.png",
+    "size": 867,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_079.png",
+    "size": 881,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_080.png",
+    "size": 895,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_081.png",
+    "size": 920,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_082.png",
+    "size": 933,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_083.png",
+    "size": 926,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_084.png",
+    "size": 951,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_085.png",
+    "size": 970,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_086.png",
+    "size": 985,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_087.png",
+    "size": 1026,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_088.png",
+    "size": 1014,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_089.png",
+    "size": 1011,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_090.png",
+    "size": 1027,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_091.png",
+    "size": 1052,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_092.png",
+    "size": 1058,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_093.png",
+    "size": 1078,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_094.png",
+    "size": 1088,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_095.png",
+    "size": 1099,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_096.png",
+    "size": 1106,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_097.png",
+    "size": 1078,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_098.png",
+    "size": 1078,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_099.png",
+    "size": 1072,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_100.png",
+    "size": 1048,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/progress_rate_bg.png",
+    "size": 2022,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/upgrade_0.png",
+    "size": 447,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/upgrade_1.png",
+    "size": 259,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/upgrade_2.png",
+    "size": 420,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/upgrade_3.png",
+    "size": 505,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/upgrade_4.png",
+    "size": 402,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/upgrade_5.png",
+    "size": 479,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/upgrade_6.png",
+    "size": 532,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/upgrade_7.png",
+    "size": 379,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/upgrade_8.png",
+    "size": 529,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/upgrade_9.png",
+    "size": 499,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/images/progress/upgrade_icon.png",
+    "size": 633,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/mtp_images",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "res/mtp_images/mtp",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "res/mtp_images/mtp/btn_return_focused.png",
+    "size": 3205,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/mtp_images/mtp/btn_return_focused_en.png",
+    "size": 3311,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/mtp_images/mtp/btn_return_normal.png",
+    "size": 2252,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/mtp_images/mtp/btn_return_normal_en.png",
+    "size": 2361,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/mtp_images/mtp/btn_return_pressed.png",
+    "size": 2169,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/mtp_images/mtp/btn_return_pressed_en.png",
+    "size": 2262,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/mtp_images/mtp/btn_usb_focused.png",
+    "size": 2379,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/mtp_images/mtp/btn_usb_focused_en.png",
+    "size": 2434,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/mtp_images/mtp/btn_usb_normal.png",
+    "size": 2367,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/mtp_images/mtp/btn_usb_normal_en.png",
+    "size": 2394,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/mtp_images/mtp/btn_usb_pressed.png",
+    "size": 2379,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/mtp_images/mtp/btn_usb_pressed_en.png",
+    "size": 2434,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/mtp_images/mtp/font_usb_connected.png",
+    "size": 33845,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/mtp_images/mtp/font_usb_connected_en.png",
+    "size": 36857,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/mtp_images/mtp/font_usb_disconnected.png",
+    "size": 44011,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/mtp_images/mtp/font_usb_disconnected_en.png",
+    "size": 41678,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/mtp_images/mtp/font_waiting_for_connection.png",
+    "size": 17508,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/mtp_images/mtp/font_waiting_for_connection_en.png",
+    "size": 15780,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/mtp_images/mtp/font_write_data_is_not_allowed.png",
+    "size": 51115,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/mtp_images/mtp/font_write_data_is_not_allowed_en.png",
+    "size": 55557,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/mtp_images/mtp/icon_mtp_info.png",
+    "size": 5823,
+    "mode": "0o100644"
+  },
+  {
+    "name": "res/mtp_images/mtp/icon_mtp_info_en.png",
+    "size": 5886,
+    "mode": "0o100644"
+  },
+  {
+    "name": "sdcard",
+    "size": 0,
+    "mode": "0o40777"
+  },
+  {
+    "name": "sepolicy",
+    "size": 948152,
+    "mode": "0o100644"
+  },
+  {
+    "name": "storage",
+    "size": 0,
+    "mode": "0o40751"
+  },
+  {
+    "name": "sys",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "system",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "system/bin",
+    "size": 0,
+    "mode": "0o40751"
+  },
+  {
+    "name": "system/bin/acpi",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/adbd",
+    "size": 1540768,
+    "mode": "0o100755"
+  },
+  {
+    "name": "system/bin/base64",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/basename",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/blockdev",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/cal",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/cat",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/charger",
+    "size": 75904,
+    "mode": "0o100755"
+  },
+  {
+    "name": "system/bin/chattr",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/chcon",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/chgrp",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/chmod",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/chown",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/chroot",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/chrt",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/cksum",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/clear",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/cmp",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/comm",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/cp",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/cpio",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/cut",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/date",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/dd",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/devmem",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/df",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/diff",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/dirname",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/dmesg",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/dos2unix",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/du",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/e2fsdroid",
+    "size": 29648,
+    "mode": "0o100755"
+  },
+  {
+    "name": "system/bin/echo",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/egrep",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/env",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/expand",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/expr",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/fallocate",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/false",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/fastbootd",
+    "size": 303160,
+    "mode": "0o100755"
+  },
+  {
+    "name": "system/bin/fgrep",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/file",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/find",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/flock",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/fmt",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/free",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/fsync",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/getconf",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/getenforce",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/getevent",
+    "size": 7,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/getprop",
+    "size": 7,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/grep",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/groups",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/gunzip",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/gzip",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/head",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/hostname",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/hwclock",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/i2cdetect",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/i2cdump",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/i2cget",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/i2cset",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/iconv",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/id",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/ifconfig",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/init",
+    "size": 1072632,
+    "mode": "0o100755"
+  },
+  {
+    "name": "system/bin/inotifyd",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/insmod",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/install",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/ionice",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/iorenice",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/kill",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/killall",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/linker64",
+    "size": 1462672,
+    "mode": "0o100755"
+  },
+  {
+    "name": "system/bin/linker_asan64",
+    "size": 8,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/ln",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/load_policy",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/log",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/logname",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/losetup",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/ls",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/lsattr",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/lsmod",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/lsof",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/lspci",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/lsusb",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/make_f2fs",
+    "size": 433776,
+    "mode": "0o100755"
+  },
+  {
+    "name": "system/bin/md5sum",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/microcom",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/minadbd",
+    "size": 245592,
+    "mode": "0o100755"
+  },
+  {
+    "name": "system/bin/mkdir",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/mke2fs",
+    "size": 71400,
+    "mode": "0o100755"
+  },
+  {
+    "name": "system/bin/mkfifo",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/mkfs.ext2",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/mkfs.ext3",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/mkfs.ext4",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/mknod",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/mkswap",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/mktemp",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/modinfo",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/modprobe",
+    "size": 7,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/more",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/mount",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/mountpoint",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/mv",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/nc",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/netcat",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/netstat",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/nice",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/nl",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/nohup",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/nproc",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/nsenter",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/od",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/paste",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/patch",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/pgrep",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/pidof",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/pkill",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/pmap",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/printenv",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/printf",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/ps",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/pwd",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/readelf",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/readlink",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/realpath",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/reboot",
+    "size": 11688,
+    "mode": "0o100755"
+  },
+  {
+    "name": "system/bin/recovery",
+    "size": 264440,
+    "mode": "0o100755"
+  },
+  {
+    "name": "system/bin/renice",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/restorecon",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/rm",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/rmdir",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/rmmod",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/runcon",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/sed",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/sendevent",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/seq",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/setenforce",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/setprop",
+    "size": 7,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/setsid",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/sh",
+    "size": 318320,
+    "mode": "0o100755"
+  },
+  {
+    "name": "system/bin/sha1sum",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/sha224sum",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/sha256sum",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/sha384sum",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/sha512sum",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/sleep",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/sload_f2fs",
+    "size": 233856,
+    "mode": "0o100755"
+  },
+  {
+    "name": "system/bin/sort",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/split",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/start",
+    "size": 7,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/stat",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/stop",
+    "size": 7,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/strings",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/stty",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/swapoff",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/swapon",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/sync",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/sysctl",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/tac",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/tail",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/tar",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/taskset",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/tee",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/test",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/time",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/timeout",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/toolbox",
+    "size": 126456,
+    "mode": "0o100755"
+  },
+  {
+    "name": "system/bin/top",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/touch",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/toybox",
+    "size": 489592,
+    "mode": "0o100755"
+  },
+  {
+    "name": "system/bin/tr",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/true",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/truncate",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/tty",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/ueventd",
+    "size": 4,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/ulimit",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/umount",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/uname",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/uniq",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/unix2dos",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/unlink",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/unshare",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/update_engine_sideload",
+    "size": 1414792,
+    "mode": "0o100755"
+  },
+  {
+    "name": "system/bin/uptime",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/usleep",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/uudecode",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/uuencode",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/uuidgen",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/vmstat",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/watch",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/watchdogd",
+    "size": 16392,
+    "mode": "0o100755"
+  },
+  {
+    "name": "system/bin/wc",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/which",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/whoami",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/xargs",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/xxd",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/yes",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/bin/zcat",
+    "size": 6,
+    "mode": "0o120755"
+  },
+  {
+    "name": "system/etc",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "system/etc/cgroups.json",
+    "size": 110,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/etc/init",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "system/etc/init/hw",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "system/etc/init/hw/init.rc",
+    "size": 6199,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/etc/ld.config.txt",
+    "size": 121,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/etc/mke2fs.conf",
+    "size": 1157,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/etc/recovery.fstab",
+    "size": 3695,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/etc/security",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "system/etc/security/otacerts.zip",
+    "size": 1258,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/etc/ueventd.rc",
+    "size": 2608,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "system/lib64/android.hardware.boot@1.0.so",
+    "size": 129408,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/android.hardware.boot@1.1.so",
+    "size": 120400,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/android.hardware.fastboot@1.0.so",
+    "size": 125648,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/android.hardware.health@1.0.so",
+    "size": 111952,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/android.hardware.health@2.0.so",
+    "size": 217552,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/android.hardware.health@2.1.so",
+    "size": 204864,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/hw",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "system/lib64/hw/android.hardware.boot@1.0-impl-1.1-qti.so",
+    "size": 25584,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/hw/android.hardware.fastboot@1.0-impl-mock.so",
+    "size": 20768,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/hw/android.hardware.health@2.0-impl-default.so",
+    "size": 121464,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/ld-android.so",
+    "size": 9632,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libadb_protos.so",
+    "size": 151584,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libadbd_auth.so",
+    "size": 265936,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libadbd_fs.so",
+    "size": 28320,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libasyncio.so",
+    "size": 10880,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libbacktrace.so",
+    "size": 168728,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libbase.so",
+    "size": 303256,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libboot_control_qti.so",
+    "size": 143896,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libbootloader_message.so",
+    "size": 96072,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libc++.so",
+    "size": 718736,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libc.so",
+    "size": 995864,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libcgrouprc.so",
+    "size": 16080,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libcrypto.so",
+    "size": 1226368,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libcrypto_utils.so",
+    "size": 11096,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libcutils.so",
+    "size": 70408,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libdl.so",
+    "size": 14176,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libext2_blkid.so",
+    "size": 49592,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libext2_com_err.so",
+    "size": 15808,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libext2_e2p.so",
+    "size": 34056,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libext2_misc.so",
+    "size": 19904,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libext2_quota.so",
+    "size": 62712,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libext2_uuid.so",
+    "size": 19728,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libext2fs.so",
+    "size": 361960,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libext4_utils.so",
+    "size": 15712,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libfec.so",
+    "size": 87152,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libfs_mgr.so",
+    "size": 565928,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libfusesideload.so",
+    "size": 57760,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libgsi.so",
+    "size": 15576,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libhardware.so",
+    "size": 11192,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libhidl-gen-utils.so",
+    "size": 62256,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libhidlbase.so",
+    "size": 682120,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libion.so",
+    "size": 11208,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libjsoncpp.so",
+    "size": 137496,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libkeyutils.so",
+    "size": 10864,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/liblog.so",
+    "size": 76032,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/liblogwrap.so",
+    "size": 19976,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/liblp.so",
+    "size": 166896,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/liblzma.so",
+    "size": 165912,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libm.so",
+    "size": 222344,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libpackagelistparser.so",
+    "size": 11088,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libpcre2.so",
+    "size": 328552,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libpng.so",
+    "size": 232728,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libprocessgroup.so",
+    "size": 274056,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libprocessgroup_setup.so",
+    "size": 32784,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libprotobuf-cpp-lite.so",
+    "size": 499392,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/librecovery_ui.so",
+    "size": 349768,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/librecovery_ui_ext.so",
+    "size": 10904,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/librecovery_updater.so",
+    "size": 87856,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libselinux.so",
+    "size": 102096,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libsparse.so",
+    "size": 37912,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libsquashfs_utils.so",
+    "size": 11016,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libtinyxml2.so",
+    "size": 110120,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libunwindstack.so",
+    "size": 468200,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libutils.so",
+    "size": 122880,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libz.so",
+    "size": 98824,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system/lib64/libziparchive.so",
+    "size": 71448,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system_ext",
+    "size": 18,
+    "mode": "0o120644"
+  },
+  {
+    "name": "system_ext_file_contexts",
+    "size": 5897,
+    "mode": "0o100644"
+  },
+  {
+    "name": "system_ext_property_contexts",
+    "size": 10775,
+    "mode": "0o100644"
+  },
+  {
+    "name": "tmp",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "vendor",
+    "size": 0,
+    "mode": "0o40755"
+  },
+  {
+    "name": "vendor_file_contexts",
+    "size": 92730,
+    "mode": "0o100644"
+  },
+  {
+    "name": "vendor_property_contexts",
+    "size": 21921,
+    "mode": "0o100644"
+  }
+]

@@ -1,0 +1,104 @@
+  493b2 Fastboot=%d, Recovery:%d
+  49421 Launching fastboot
+  49435 Failed to Launch Fastboot App: %d
+  49671 Invalid boot image header:%r
+  498e5 Invalid vendor_boot partition. Skipping
+  49a30 Invalid boot image header size: %u
+  49a54 vendor_boot
+  49ac6 No bootable slots found enter fastboot mode
+  49af3 Non Multi-slot: Unbootable entering fastboot mode
+  4a0ac VBH not supported in keymaster
+  4a128 Date in patch level not supported in keymaster
+  4a7e2 ERROR_UNSUPPORTED_VERSION
+  4aab4 : Error verifying vbmeta image: unsupported AVB version
+  4afab : Unsupported hash algorithm.
+  4ba76 Overflow while computing size of boot image.
+  4bad7 Boot image location and length mismatch.
+  4df38 Fastboot
+  4e9f0 Fastboot USB: Unable to free Tx Buffer
+  4ea18 Fastboot USB: Unable to free Rx Buffer
+  4ea40 Fastboot Device connected
+  4ea5b Fastboot Device disconnected
+  4eaad Fastboot Build Info: %a %a
+  4eade couldnt Start fastboot usb device, exiting
+  4eb4f couldnt uninit fastboot
+  4ec28 couldnt init fastboot , exiting
+  4ec48 Error start the usb device, cannot enter fastboot mode
+  4ec80 Error Allocate RX buffer, cannot enter fastboot mode
+  4ecb6 Error Allocate TX buffer, cannot enter fastboot mode
+  4ecec Fastboot: Processing commands
+  4ef70 This Command not supported
+  4f054 Failed to free up fastboot buffer
+  4f077 Multi thread is not supported.
+  4f0e2 Fastboot: Initializing...
+  4f0fd Fastboot: Couldn't disable watchdog timer: %r
+  4f12c Couldn't create Fastboot protocol send event: %r
+  4f15e Failed to get free memory for fastboot buffer
+  4f18d ERROR: Allocation fail for minimim buffer for fastboot
+  4f1c5 Not enough memory to Allocate Fastboot Buffer
+  4f1f4 Fastboot Buffer Size allocated: %ld
+  4f33c Unsupported sparse block size %x
+  4f9a8 fastboot: battery voltage: %d
+  4fa07 Fastboot Send Fail
+  4fb09 reboot-fastboot
+  4fb43 download:
+  500fb Multi Slot boot is not supported
+  5029b UBI Image flashing not supported.
+  50638 Display is not supported
+  506f0 Enter fastboot oem off-mode-charge 0/1
+  5089a Failed to reboot to fastboot mode
+  508bc rebooting the device to fastbootd
+  50a52 CmdDownload: Send 12 %a
+  51464 WARNING: Unsupported EFI_RAMPARTITION_PROTOCOL
+  51692 This API not supported in Revision =%u
+  51b62 Invalid boot image header
+  51b86 Invalid vendor_boot image header
+  51d98 Invalid boot image header: %d
+  51e0f Recovery Dtbo Size too big %x, Allowed size %x
+  51e3f Integer Overflow: RecoveryDtboOffset=%u RecoveryDtboActual=%u
+  51e7e Integer Overflow: ImgSizeActual=%u, RecoveryDtboActual=%u
+  51eb9 Boot Image Header Info...
+  51f9a Failed to allocate for Boot image Hdr
+  52074 UpdateBootParamsSizeAndCmdLine: Failed to find vendor_boot image
+  523b4 Error: Board Dtbo blob not found
+  5241e HypInfo: Not overlaying hyp dtboDtbo :%d is null or Bad DT header
+  529e7 Exact DTB match found. DTBO search is not required
+  52a57 Override DTB: GetBlkIOHandles failed loading user_dtbo!
+  52ab9 Override DTB: DtboImgBuffer loading falied
+  52ae5 Override DTB: Integer overflow detected Dtbo address
+  52b9f Dtbo Img buffer is NULL
+  52bb8 Integer overflow deteced with Dtbo address
+  52be4 Integer overflow detected with Dtbo address
+  52c1f Dtbo count = %u LocalBoardDtMatch = %x
+  52c96 ERROR: Unsupported version (%d) in dt node check 
+  536f0 ddr_device_rank, HBB not supported in Revision=0x%x
+  53e30 Error unsupported cell size value: #address-cell %d#size-cell
+  54a42  PON Reason is %d cold_boot:%d charger path: %d
+  54e8f  androidboot.dtbo_idx=
+  55745 Unsupported menu type
+  55764 Failed to update fastboot option item
+  558c2 =>Fastboot mode(%a,%a,%a,%a)
+  55902 =>Fastboot mode(%a,%a,%a,%a)
+  55943 unsupported
+  55a71 Unsupported  boot device type
+  560fc BootLinux: failed to get dtbo image
+  56121 DtboImgBuffer is NULL
+  56137 Dtbo hdr magic mismatch %x, with %x
+  5615c Dtbo Table TotalSize got corrupted
+  56180 Dtbo Table HeaderSize got corrupted
+  561a5 Dtbo Table DtEntrySize got corrupted
+  561cb Dtbo Table DtEntryOffset got corrupted
+  561f3 DTB header is corrupted, DtEntryCount %x, DtEntrySize %x, DtboImgSize %x
+  5623d DTB header is corrupted, DtEntryOffset %x, DtEntryCount %x,DtEntrySize %x, DtboImgSize %x
+  56823 GetActiveSlot: First Boot: No boot partition entry for slot %s
+  56863 GetActiveSlot: First boot: set default slot _a
+  56ab5 Unsupported Device Type
+  56b3d Integer Overflow: RecoveryDtboOffset=%u RecoveryDtboSize=%u
+  56b7a Invalid recovery dtbo: RecoveryDtboOffset=%u, RecoveryDtboSize=%u, ImageSize=%u
+  56be7 Recovery Dtbo Offset: 0x%x
+  56c03 Recovery Dtbo Size: 0x%x
+  57b98 HypInfo: Invalid number of dtbos: %d max supported : %d
+  57bd1 HypInfo: Failed to allocate memory for DtboBaseAddr
+  57de2 multi stack is not supported, using global single stack.
+  5ac04 Unsupported
+  5bad9 fastboot-reason

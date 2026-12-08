@@ -1,0 +1,639 @@
+{
+  "purpose": "Synthetic original-instruction sweep, NOT a real-device score or flash candidate",
+  "source_sha256": "187ade1e95342cae4334b6a860e28b8761ed92bd121037af5c59a34007aa4f92",
+  "engine": "unicorn==2.1.4",
+  "hypothetical_environment": {
+    "soc_id": 415,
+    "soc_revision": 131073,
+    "foundry_id": 3,
+    "platform_type": 8,
+    "platform_subtype": 0,
+    "target_id": 65544,
+    "ddr_bits": 0,
+    "meizu_project_id": 1,
+    "meizu_hw_id": 15,
+    "pmic_models": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "pmic_revisions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "property_fixture": "MSM <0x3019f 0x20001>, board <0x10008 0>, Meizu <1 15>, N zero PMIC cells",
+  "cases": [
+    {
+      "pmic_cells": 1,
+      "result": {
+        "matcher_return": 1,
+        "current_score": "0xfc000000055404",
+        "best_score": "0xfc000000055404",
+        "required_bit": 53,
+        "exact_mask_arithmetic": {
+          "passes_mask_only": false,
+          "missing_mask": "0x1555555500000"
+        },
+        "instruction_hook_count": 496,
+        "mocked_calls": {
+          "0x1b6b8": 1,
+          "0x1b8d0": 1,
+          "0x1c3a8": 1,
+          "0x1c3b8": 1,
+          "0x1c3c8": 1,
+          "0x1c3e8": 1,
+          "0x1c3f8": 1,
+          "0x1c408": 2,
+          "0x1c570": 1,
+          "0x31f40": 1,
+          "0x32590": 2,
+          "0x32af8": 5,
+          "0x34b30": 9,
+          "0x34bfc": 10,
+          "0x4000004": 2,
+          "0x4341c": 3,
+          "0x44ebc": 2,
+          "0xd5a8": 1,
+          "0xd668": 1
+        }
+      }
+    },
+    {
+      "pmic_cells": 2,
+      "result": {
+        "matcher_return": 1,
+        "current_score": "0xfc000000155414",
+        "best_score": "0xfc000000155414",
+        "required_bit": 53,
+        "exact_mask_arithmetic": {
+          "passes_mask_only": false,
+          "missing_mask": "0x1555555400000"
+        },
+        "instruction_hook_count": 554,
+        "mocked_calls": {
+          "0x1b6b8": 2,
+          "0x1b8d0": 2,
+          "0x1c3a8": 1,
+          "0x1c3b8": 1,
+          "0x1c3c8": 1,
+          "0x1c3e8": 1,
+          "0x1c3f8": 1,
+          "0x1c408": 2,
+          "0x1c570": 1,
+          "0x31f40": 1,
+          "0x32590": 2,
+          "0x32af8": 5,
+          "0x34b30": 10,
+          "0x34bfc": 11,
+          "0x4000004": 2,
+          "0x4341c": 3,
+          "0x44ebc": 2,
+          "0xd5a8": 1,
+          "0xd668": 1
+        }
+      }
+    },
+    {
+      "pmic_cells": 3,
+      "result": {
+        "matcher_return": 1,
+        "current_score": "0xfc000000555454",
+        "best_score": "0xfc000000555454",
+        "required_bit": 53,
+        "exact_mask_arithmetic": {
+          "passes_mask_only": false,
+          "missing_mask": "0x1555555000000"
+        },
+        "instruction_hook_count": 612,
+        "mocked_calls": {
+          "0x1b6b8": 3,
+          "0x1b8d0": 3,
+          "0x1c3a8": 1,
+          "0x1c3b8": 1,
+          "0x1c3c8": 1,
+          "0x1c3e8": 1,
+          "0x1c3f8": 1,
+          "0x1c408": 2,
+          "0x1c570": 1,
+          "0x31f40": 1,
+          "0x32590": 2,
+          "0x32af8": 5,
+          "0x34b30": 11,
+          "0x34bfc": 12,
+          "0x4000004": 2,
+          "0x4341c": 3,
+          "0x44ebc": 2,
+          "0xd5a8": 1,
+          "0xd668": 1
+        }
+      }
+    },
+    {
+      "pmic_cells": 4,
+      "result": {
+        "matcher_return": 1,
+        "current_score": "0xfc000001555554",
+        "best_score": "0xfc000001555554",
+        "required_bit": 53,
+        "exact_mask_arithmetic": {
+          "passes_mask_only": false,
+          "missing_mask": "0x1555554000000"
+        },
+        "instruction_hook_count": 670,
+        "mocked_calls": {
+          "0x1b6b8": 4,
+          "0x1b8d0": 4,
+          "0x1c3a8": 1,
+          "0x1c3b8": 1,
+          "0x1c3c8": 1,
+          "0x1c3e8": 1,
+          "0x1c3f8": 1,
+          "0x1c408": 2,
+          "0x1c570": 1,
+          "0x31f40": 1,
+          "0x32590": 2,
+          "0x32af8": 5,
+          "0x34b30": 12,
+          "0x34bfc": 13,
+          "0x4000004": 2,
+          "0x4341c": 3,
+          "0x44ebc": 2,
+          "0xd5a8": 1,
+          "0xd668": 1
+        }
+      }
+    },
+    {
+      "pmic_cells": 5,
+      "result": {
+        "matcher_return": 1,
+        "current_score": "0xfc000005555554",
+        "best_score": "0xfc000005555554",
+        "required_bit": 53,
+        "exact_mask_arithmetic": {
+          "passes_mask_only": false,
+          "missing_mask": "0x1555550000000"
+        },
+        "instruction_hook_count": 715,
+        "mocked_calls": {
+          "0x1b6b8": 5,
+          "0x1b8d0": 4,
+          "0x1c3a8": 1,
+          "0x1c3b8": 1,
+          "0x1c3c8": 1,
+          "0x1c3e8": 1,
+          "0x1c3f8": 1,
+          "0x1c408": 2,
+          "0x1c570": 1,
+          "0x31f40": 1,
+          "0x32590": 2,
+          "0x32af8": 5,
+          "0x34b30": 13,
+          "0x34bfc": 14,
+          "0x4000004": 2,
+          "0x4341c": 3,
+          "0x44ebc": 2,
+          "0xd5a8": 1,
+          "0xd668": 1
+        }
+      }
+    },
+    {
+      "pmic_cells": 6,
+      "result": {
+        "matcher_return": 1,
+        "current_score": "0xfc000015555554",
+        "best_score": "0xfc000015555554",
+        "required_bit": 53,
+        "exact_mask_arithmetic": {
+          "passes_mask_only": false,
+          "missing_mask": "0x1555540000000"
+        },
+        "instruction_hook_count": 760,
+        "mocked_calls": {
+          "0x1b6b8": 6,
+          "0x1b8d0": 4,
+          "0x1c3a8": 1,
+          "0x1c3b8": 1,
+          "0x1c3c8": 1,
+          "0x1c3e8": 1,
+          "0x1c3f8": 1,
+          "0x1c408": 2,
+          "0x1c570": 1,
+          "0x31f40": 1,
+          "0x32590": 2,
+          "0x32af8": 5,
+          "0x34b30": 14,
+          "0x34bfc": 15,
+          "0x4000004": 2,
+          "0x4341c": 3,
+          "0x44ebc": 2,
+          "0xd5a8": 1,
+          "0xd668": 1
+        }
+      }
+    },
+    {
+      "pmic_cells": 7,
+      "result": {
+        "matcher_return": 1,
+        "current_score": "0xfc000055555554",
+        "best_score": "0xfc000055555554",
+        "required_bit": 53,
+        "exact_mask_arithmetic": {
+          "passes_mask_only": false,
+          "missing_mask": "0x1555500000000"
+        },
+        "instruction_hook_count": 805,
+        "mocked_calls": {
+          "0x1b6b8": 7,
+          "0x1b8d0": 4,
+          "0x1c3a8": 1,
+          "0x1c3b8": 1,
+          "0x1c3c8": 1,
+          "0x1c3e8": 1,
+          "0x1c3f8": 1,
+          "0x1c408": 2,
+          "0x1c570": 1,
+          "0x31f40": 1,
+          "0x32590": 2,
+          "0x32af8": 5,
+          "0x34b30": 15,
+          "0x34bfc": 16,
+          "0x4000004": 2,
+          "0x4341c": 3,
+          "0x44ebc": 2,
+          "0xd5a8": 1,
+          "0xd668": 1
+        }
+      }
+    },
+    {
+      "pmic_cells": 8,
+      "result": {
+        "matcher_return": 1,
+        "current_score": "0xfc000155555554",
+        "best_score": "0xfc000155555554",
+        "required_bit": 53,
+        "exact_mask_arithmetic": {
+          "passes_mask_only": false,
+          "missing_mask": "0x1555400000000"
+        },
+        "instruction_hook_count": 850,
+        "mocked_calls": {
+          "0x1b6b8": 8,
+          "0x1b8d0": 4,
+          "0x1c3a8": 1,
+          "0x1c3b8": 1,
+          "0x1c3c8": 1,
+          "0x1c3e8": 1,
+          "0x1c3f8": 1,
+          "0x1c408": 2,
+          "0x1c570": 1,
+          "0x31f40": 1,
+          "0x32590": 2,
+          "0x32af8": 5,
+          "0x34b30": 16,
+          "0x34bfc": 17,
+          "0x4000004": 2,
+          "0x4341c": 3,
+          "0x44ebc": 2,
+          "0xd5a8": 1,
+          "0xd668": 1
+        }
+      }
+    },
+    {
+      "pmic_cells": 9,
+      "result": {
+        "matcher_return": 1,
+        "current_score": "0xfc000555555554",
+        "best_score": "0xfc000555555554",
+        "required_bit": 53,
+        "exact_mask_arithmetic": {
+          "passes_mask_only": false,
+          "missing_mask": "0x1555000000000"
+        },
+        "instruction_hook_count": 895,
+        "mocked_calls": {
+          "0x1b6b8": 9,
+          "0x1b8d0": 4,
+          "0x1c3a8": 1,
+          "0x1c3b8": 1,
+          "0x1c3c8": 1,
+          "0x1c3e8": 1,
+          "0x1c3f8": 1,
+          "0x1c408": 2,
+          "0x1c570": 1,
+          "0x31f40": 1,
+          "0x32590": 2,
+          "0x32af8": 5,
+          "0x34b30": 17,
+          "0x34bfc": 18,
+          "0x4000004": 2,
+          "0x4341c": 3,
+          "0x44ebc": 2,
+          "0xd5a8": 1,
+          "0xd668": 1
+        }
+      }
+    },
+    {
+      "pmic_cells": 10,
+      "result": {
+        "matcher_return": 1,
+        "current_score": "0xfc001555555554",
+        "best_score": "0xfc001555555554",
+        "required_bit": 53,
+        "exact_mask_arithmetic": {
+          "passes_mask_only": false,
+          "missing_mask": "0x1554000000000"
+        },
+        "instruction_hook_count": 940,
+        "mocked_calls": {
+          "0x1b6b8": 10,
+          "0x1b8d0": 4,
+          "0x1c3a8": 1,
+          "0x1c3b8": 1,
+          "0x1c3c8": 1,
+          "0x1c3e8": 1,
+          "0x1c3f8": 1,
+          "0x1c408": 2,
+          "0x1c570": 1,
+          "0x31f40": 1,
+          "0x32590": 2,
+          "0x32af8": 5,
+          "0x34b30": 18,
+          "0x34bfc": 19,
+          "0x4000004": 2,
+          "0x4341c": 3,
+          "0x44ebc": 2,
+          "0xd5a8": 1,
+          "0xd668": 1
+        }
+      }
+    },
+    {
+      "pmic_cells": 11,
+      "result": {
+        "matcher_return": 1,
+        "current_score": "0xfc005555555554",
+        "best_score": "0xfc005555555554",
+        "required_bit": 53,
+        "exact_mask_arithmetic": {
+          "passes_mask_only": false,
+          "missing_mask": "0x1550000000000"
+        },
+        "instruction_hook_count": 985,
+        "mocked_calls": {
+          "0x1b6b8": 11,
+          "0x1b8d0": 4,
+          "0x1c3a8": 1,
+          "0x1c3b8": 1,
+          "0x1c3c8": 1,
+          "0x1c3e8": 1,
+          "0x1c3f8": 1,
+          "0x1c408": 2,
+          "0x1c570": 1,
+          "0x31f40": 1,
+          "0x32590": 2,
+          "0x32af8": 5,
+          "0x34b30": 19,
+          "0x34bfc": 20,
+          "0x4000004": 2,
+          "0x4341c": 3,
+          "0x44ebc": 2,
+          "0xd5a8": 1,
+          "0xd668": 1
+        }
+      }
+    },
+    {
+      "pmic_cells": 12,
+      "result": {
+        "matcher_return": 1,
+        "current_score": "0xfc015555555554",
+        "best_score": "0xfc015555555554",
+        "required_bit": 53,
+        "exact_mask_arithmetic": {
+          "passes_mask_only": false,
+          "missing_mask": "0x1540000000000"
+        },
+        "instruction_hook_count": 1030,
+        "mocked_calls": {
+          "0x1b6b8": 12,
+          "0x1b8d0": 4,
+          "0x1c3a8": 1,
+          "0x1c3b8": 1,
+          "0x1c3c8": 1,
+          "0x1c3e8": 1,
+          "0x1c3f8": 1,
+          "0x1c408": 2,
+          "0x1c570": 1,
+          "0x31f40": 1,
+          "0x32590": 2,
+          "0x32af8": 5,
+          "0x34b30": 20,
+          "0x34bfc": 21,
+          "0x4000004": 2,
+          "0x4341c": 3,
+          "0x44ebc": 2,
+          "0xd5a8": 1,
+          "0xd668": 1
+        }
+      }
+    },
+    {
+      "pmic_cells": 13,
+      "result": {
+        "matcher_return": 1,
+        "current_score": "0xfc055555555554",
+        "best_score": "0xfc055555555554",
+        "required_bit": 53,
+        "exact_mask_arithmetic": {
+          "passes_mask_only": false,
+          "missing_mask": "0x1500000000000"
+        },
+        "instruction_hook_count": 1075,
+        "mocked_calls": {
+          "0x1b6b8": 13,
+          "0x1b8d0": 4,
+          "0x1c3a8": 1,
+          "0x1c3b8": 1,
+          "0x1c3c8": 1,
+          "0x1c3e8": 1,
+          "0x1c3f8": 1,
+          "0x1c408": 2,
+          "0x1c570": 1,
+          "0x31f40": 1,
+          "0x32590": 2,
+          "0x32af8": 5,
+          "0x34b30": 21,
+          "0x34bfc": 22,
+          "0x4000004": 2,
+          "0x4341c": 3,
+          "0x44ebc": 2,
+          "0xd5a8": 1,
+          "0xd668": 1
+        }
+      }
+    },
+    {
+      "pmic_cells": 14,
+      "result": {
+        "matcher_return": 1,
+        "current_score": "0xfc155555555554",
+        "best_score": "0xfc155555555554",
+        "required_bit": 53,
+        "exact_mask_arithmetic": {
+          "passes_mask_only": false,
+          "missing_mask": "0x1400000000000"
+        },
+        "instruction_hook_count": 1120,
+        "mocked_calls": {
+          "0x1b6b8": 14,
+          "0x1b8d0": 4,
+          "0x1c3a8": 1,
+          "0x1c3b8": 1,
+          "0x1c3c8": 1,
+          "0x1c3e8": 1,
+          "0x1c3f8": 1,
+          "0x1c408": 2,
+          "0x1c570": 1,
+          "0x31f40": 1,
+          "0x32590": 2,
+          "0x32af8": 5,
+          "0x34b30": 22,
+          "0x34bfc": 23,
+          "0x4000004": 2,
+          "0x4341c": 3,
+          "0x44ebc": 2,
+          "0xd5a8": 1,
+          "0xd668": 1
+        }
+      }
+    },
+    {
+      "pmic_cells": 15,
+      "result": {
+        "matcher_return": 1,
+        "current_score": "0xfc555555555554",
+        "best_score": "0xfc555555555554",
+        "required_bit": 53,
+        "exact_mask_arithmetic": {
+          "passes_mask_only": false,
+          "missing_mask": "0x1000000000000"
+        },
+        "instruction_hook_count": 1165,
+        "mocked_calls": {
+          "0x1b6b8": 15,
+          "0x1b8d0": 4,
+          "0x1c3a8": 1,
+          "0x1c3b8": 1,
+          "0x1c3c8": 1,
+          "0x1c3e8": 1,
+          "0x1c3f8": 1,
+          "0x1c408": 2,
+          "0x1c570": 1,
+          "0x31f40": 1,
+          "0x32590": 2,
+          "0x32af8": 5,
+          "0x34b30": 23,
+          "0x34bfc": 24,
+          "0x4000004": 2,
+          "0x4341c": 3,
+          "0x44ebc": 2,
+          "0xd5a8": 1,
+          "0xd668": 1
+        }
+      }
+    },
+    {
+      "pmic_cells": 16,
+      "result": {
+        "matcher_return": 1,
+        "current_score": "0xfd555500015400",
+        "best_score": "0xfd555500015400",
+        "required_bit": 53,
+        "exact_mask_arithmetic": {
+          "passes_mask_only": false,
+          "missing_mask": "0x55540000"
+        },
+        "instruction_hook_count": 1210,
+        "mocked_calls": {
+          "0x1b6b8": 16,
+          "0x1b8d0": 4,
+          "0x1c3a8": 1,
+          "0x1c3b8": 1,
+          "0x1c3c8": 1,
+          "0x1c3e8": 1,
+          "0x1c3f8": 1,
+          "0x1c408": 2,
+          "0x1c570": 1,
+          "0x31f40": 1,
+          "0x32590": 2,
+          "0x32af8": 5,
+          "0x34b30": 24,
+          "0x34bfc": 25,
+          "0x4000004": 2,
+          "0x4341c": 3,
+          "0x44ebc": 2,
+          "0xd5a8": 1,
+          "0xd668": 1
+        }
+      }
+    }
+  ],
+  "sixteen_cell_scratch_trace": [
+    {
+      "pc": "0x212d4",
+      "pmic_index": 15,
+      "pending_store_address": "0x20efff0",
+      "scratch_score_address": "0x20efff0",
+      "scratch_score_before_instruction": "0x555555540154"
+    },
+    {
+      "pc": "0x212d8",
+      "pmic_index": 15,
+      "pending_store_address": "0x20effb4",
+      "scratch_score_address": "0x20efff0",
+      "scratch_score_before_instruction": "0x555500000000"
+    }
+  ],
+  "limitations": [
+    "All hardware getters and root property services are mocked",
+    "No full selector, overlay engine, AVB or RAM-placement execution",
+    "No claim that all possible matcher inputs fail the exact mask"
+  ],
+  "hardware_boot_ready": false,
+  "device_operations_performed": false,
+  "environment_file_sha256": "93ac25c4914570752ac868de1c486732b273f688482cbc83229fc7f3257e777b"
+}

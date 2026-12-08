@@ -1,0 +1,12 @@
+missing-base-symbols PASS
+missing-overlay-fixups PASS
+stock-root-identity-overwrites-base PASS
+base-identity-noop-00 PASS
+base-identity-noop-01 PASS
+base-identity-noop-02 PASS
+base-identity-noop-03 PASS
+base-identity-noop-04 PASS
+base-identity-noop-05 PASS
+base-identity-noop-06 PASS
+base-identity-noop-07 PASS
+{"out": "build/abl-overlay-engine-study-02", "cases": 11, "hardware_boot_ready": false}

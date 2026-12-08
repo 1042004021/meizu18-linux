@@ -1,0 +1,68 @@
+{
+  "scope": "Host-only ABL follow-up evidence; supplements, does not replace, existing kernel build manifests",
+  "files": {
+    "tools/audit_abl_followup.py": {
+      "bytes": 11704,
+      "sha256": "6aafd2c8c2d60d1f6484855eb7500ec900a625eb81bf38195bc20fa43b1c1c19"
+    },
+    "tests/test_tools.py": {
+      "bytes": 11192,
+      "sha256": "c365f7af0d7445cdf66fa6735daeeed502d185057314d25104c57d8d5822474b"
+    },
+    "notes/stock-abl-followup-analysis.json": {
+      "bytes": 7581,
+      "sha256": "7f3eccae6071513d55de4d4baa3ce1d686b3cf487f434cafee8a056462e371f1"
+    },
+    "notes/phone-dtb-index-readonly.json": {
+      "bytes": 523,
+      "sha256": "88e97b2fd84a50e0b9341fbcc672c815315af1581f05c661f41a7fee72570131"
+    },
+    "notes/BRINGUP.md": {
+      "bytes": 25545,
+      "sha256": "95c70cf4b3d5ab73dd9bba17fc858539b89eb03baad2be1130bbd5ee72749a62"
+    },
+    "notes/offline-tests.log": {
+      "bytes": 1825,
+      "sha256": "ed504e6337a0b355fe40f28a8c157f8bc232ad67ab446cc19d796bcd214874ef"
+    },
+    "notes/stock-abl-command-registration.json": {
+      "bytes": 7483,
+      "sha256": "797c0b817fb1c2de68954f03e81686930d49a29438feacefc44035371e4e41c3"
+    },
+    "notes/stock-abl-dispatch-analysis.json": {
+      "bytes": 2098,
+      "sha256": "c3700710e9857ff0c84eb268118432f6d99cd3e7ed07eb950bc43f49d1729e3f"
+    },
+    "firmware/Flyme-10.5.0.1A/bootloader-analysis/LinuxLoader.efi": {
+      "bytes": 487424,
+      "sha256": "187ade1e95342cae4334b6a860e28b8761ed92bd121037af5c59a34007aa4f92"
+    },
+    "firmware/Flyme-10.5.0.1A/bootloader-analysis/efi-layout.json": {
+      "bytes": 602,
+      "sha256": "bf933fc60e36ae950c1e69f08f3d885bfadbe05ffb0b5f9b417e20ce0cc5154c"
+    },
+    "build/abl-analysis/disassembly.txt": {
+      "bytes": 4193148,
+      "sha256": "a158b7da62d20155796bfeb16c04d936257bbef65ccfe57500f07caad768b71e"
+    },
+    "build/abl-analysis/disassembly-copy-provenance.json": {
+      "bytes": 603,
+      "sha256": "ce68d6ebae249c66cf73f5cf5b3c8c7dea5dcc334083eb45e1a88d33ed2df0c6"
+    }
+  },
+  "checks": {
+    "original_efi_words_compared": 1152,
+    "offline_regression_tests_passed": 18,
+    "shell_syntax_passed": true,
+    "usb_manifest_file_hashes_unchanged": 14,
+    "docker_manifest_file_hashes_unchanged": 22
+  },
+  "device_commands_this_followup": false,
+  "kernel_or_dtb_rebuilt": false,
+  "readiness": {
+    "nonpersistent_boot_entry_confirmed": false,
+    "dtb_delivery_confirmed": false,
+    "runtime_ram_fixups_confirmed": false,
+    "hardware_boot_ready": false
+  }
+}

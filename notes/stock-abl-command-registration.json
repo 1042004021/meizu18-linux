@@ -1,0 +1,319 @@
+{
+  "source": "matching OTA EFI, not a live phone partition dump",
+  "source_sha256": "187ade1e95342cae4334b6a860e28b8761ed92bd121037af5c59a34007aa4f92",
+  "address_convention": "EFI image-relative RVA; sections used have matching raw offsets; image base 0",
+  "registration_function_rva": "0x16874",
+  "registration_semantics_observed": "Allocates 0x20-byte record; stores command pointer at +8, length at +0x10, callback at +0x18, prepends record to list headed at RVA 0x65a78",
+  "primary_registration_loop": {
+    "start_rva": "0x16674",
+    "end_rva": "0x16698",
+    "table_start_rva": "0x50e48",
+    "table_end_exclusive_rva": "0x50f88",
+    "entry_bytes": 16,
+    "entry_count": 20,
+    "exact_loop_instructions_checked": true
+  },
+  "primary_commands": [
+    {
+      "entry_rva": "0x50e48",
+      "command": "flash:",
+      "string_rva": "0x4f973",
+      "callback_rva": "0x16c38"
+    },
+    {
+      "entry_rva": "0x50e58",
+      "command": "erase:",
+      "string_rva": "0x4f97a",
+      "callback_rva": "0x17f34"
+    },
+    {
+      "entry_rva": "0x50e68",
+      "command": "set_active",
+      "string_rva": "0x4f981",
+      "callback_rva": "0x14db0"
+    },
+    {
+      "entry_rva": "0x50e78",
+      "command": "flashing get_unlock_ability",
+      "string_rva": "0x4f98c",
+      "callback_rva": "0x18348"
+    },
+    {
+      "entry_rva": "0x50e88",
+      "command": "flashing unlock",
+      "string_rva": "0x4f9a8",
+      "callback_rva": "0x183c4"
+    },
+    {
+      "entry_rva": "0x50e98",
+      "command": "flashing lock",
+      "string_rva": "0x4f9b8",
+      "callback_rva": "0x183cc"
+    },
+    {
+      "entry_rva": "0x50ea8",
+      "command": "oem enable-charger-screen",
+      "string_rva": "0x4f9c6",
+      "callback_rva": "0x183d4"
+    },
+    {
+      "entry_rva": "0x50eb8",
+      "command": "oem disable-charger-screen",
+      "string_rva": "0x4f9e0",
+      "callback_rva": "0x1842c"
+    },
+    {
+      "entry_rva": "0x50ec8",
+      "command": "oem off-mode-charge",
+      "string_rva": "0x4f9fb",
+      "callback_rva": "0x18484"
+    },
+    {
+      "entry_rva": "0x50ed8",
+      "command": "oem select-display-panel",
+      "string_rva": "0x4fa0f",
+      "callback_rva": "0x185f0"
+    },
+    {
+      "entry_rva": "0x50ee8",
+      "command": "oem device-info",
+      "string_rva": "0x4fa28",
+      "callback_rva": "0x18964"
+    },
+    {
+      "entry_rva": "0x50ef8",
+      "command": "continue",
+      "string_rva": "0x4fa38",
+      "callback_rva": "0x18a38"
+    },
+    {
+      "entry_rva": "0x50f08",
+      "command": "reboot",
+      "string_rva": "0x5b92d",
+      "callback_rva": "0x18ae4"
+    },
+    {
+      "entry_rva": "0x50f18",
+      "command": "reboot-recovery",
+      "string_rva": "0x4fa41",
+      "callback_rva": "0x18b20"
+    },
+    {
+      "entry_rva": "0x50f28",
+      "command": "reboot-fastboot",
+      "string_rva": "0x4fa51",
+      "callback_rva": "0x18b78"
+    },
+    {
+      "entry_rva": "0x50f38",
+      "command": "snapshot-update",
+      "string_rva": "0x4fa61",
+      "callback_rva": "0x18bd0"
+    },
+    {
+      "entry_rva": "0x50f48",
+      "command": "reboot-bootloader",
+      "string_rva": "0x4fa71",
+      "callback_rva": "0x18d18"
+    },
+    {
+      "entry_rva": "0x50f58",
+      "command": "getvar:",
+      "string_rva": "0x4fa83",
+      "callback_rva": "0x18d5c"
+    },
+    {
+      "entry_rva": "0x50f68",
+      "command": "download:",
+      "string_rva": "0x4fa8b",
+      "callback_rva": "0x18fe8"
+    },
+    {
+      "entry_rva": "0x50f78",
+      "command": "oem display-cmdline",
+      "string_rva": "0x4fa95",
+      "callback_rva": "0x191c8"
+    }
+  ],
+  "additional_direct_registration_commands": [
+    {
+      "call_rva": "0x46bf8",
+      "command": "oem poweroff",
+      "string_rva": "0x5b91c",
+      "callback_rva": "0x46e88"
+    },
+    {
+      "call_rva": "0x46c0c",
+      "command": "oem reboot",
+      "string_rva": "0x5b929",
+      "callback_rva": "0x46ed0"
+    },
+    {
+      "call_rva": "0x46c20",
+      "command": "oem read_psn",
+      "string_rva": "0x5b934",
+      "callback_rva": "0x46f38"
+    },
+    {
+      "call_rva": "0x46c34",
+      "command": "oem write_psn:",
+      "string_rva": "0x5b941",
+      "callback_rva": "0x46f88"
+    },
+    {
+      "call_rva": "0x46c48",
+      "command": "oem edl",
+      "string_rva": "0x5b950",
+      "callback_rva": "0x47010"
+    },
+    {
+      "call_rva": "0x46c5c",
+      "command": "oem random",
+      "string_rva": "0x5b958",
+      "callback_rva": "0x47058"
+    },
+    {
+      "call_rva": "0x46c70",
+      "command": "oem verify:",
+      "string_rva": "0x5b963",
+      "callback_rva": "0x470d0"
+    },
+    {
+      "call_rva": "0x46c84",
+      "command": "oem lock",
+      "string_rva": "0x5b96f",
+      "callback_rva": "0x47300"
+    },
+    {
+      "call_rva": "0x46c98",
+      "command": "oem unlock:",
+      "string_rva": "0x5b978",
+      "callback_rva": "0x47370"
+    },
+    {
+      "call_rva": "0x46cac",
+      "command": "oem root",
+      "string_rva": "0x5b984",
+      "callback_rva": "0x476b0"
+    },
+    {
+      "call_rva": "0x46cc0",
+      "command": "oem unroot",
+      "string_rva": "0x5b98d",
+      "callback_rva": "0x47730"
+    },
+    {
+      "call_rva": "0x46cd4",
+      "command": "oem kernel-log-enable",
+      "string_rva": "0x5b998",
+      "callback_rva": "0x477a8"
+    },
+    {
+      "call_rva": "0x46ce8",
+      "command": "oem kernel-log-disable",
+      "string_rva": "0x5b9ae",
+      "callback_rva": "0x47850"
+    },
+    {
+      "call_rva": "0x46cfc",
+      "command": "oem logfs",
+      "string_rva": "0x5b9c5",
+      "callback_rva": "0x478c8"
+    },
+    {
+      "call_rva": "0x46d10",
+      "command": "oem color:",
+      "string_rva": "0x5b9cf",
+      "callback_rva": "0x47910"
+    },
+    {
+      "call_rva": "0x46d24",
+      "command": "oem erase-bootinfo",
+      "string_rva": "0x5b9da",
+      "callback_rva": "0x479a8"
+    }
+  ],
+  "all_direct_B_BL_references_in_text_range": [
+    {
+      "rva": "0x16690",
+      "kind": "BL"
+    },
+    {
+      "rva": "0x46bf8",
+      "kind": "BL"
+    },
+    {
+      "rva": "0x46c0c",
+      "kind": "BL"
+    },
+    {
+      "rva": "0x46c20",
+      "kind": "BL"
+    },
+    {
+      "rva": "0x46c34",
+      "kind": "BL"
+    },
+    {
+      "rva": "0x46c48",
+      "kind": "BL"
+    },
+    {
+      "rva": "0x46c5c",
+      "kind": "BL"
+    },
+    {
+      "rva": "0x46c70",
+      "kind": "BL"
+    },
+    {
+      "rva": "0x46c84",
+      "kind": "BL"
+    },
+    {
+      "rva": "0x46c98",
+      "kind": "BL"
+    },
+    {
+      "rva": "0x46cac",
+      "kind": "BL"
+    },
+    {
+      "rva": "0x46cc0",
+      "kind": "BL"
+    },
+    {
+      "rva": "0x46cd4",
+      "kind": "BL"
+    },
+    {
+      "rva": "0x46ce8",
+      "kind": "BL"
+    },
+    {
+      "rva": "0x46cfc",
+      "kind": "BL"
+    },
+    {
+      "rva": "0x46d10",
+      "kind": "BL"
+    },
+    {
+      "rva": "0x46d24",
+      "kind": "BL"
+    }
+  ],
+  "direct_branch_scan_range": [
+    "0x1000",
+    "0x5d000"
+  ],
+  "boot_command_in_observed_registrations": false,
+  "fastboot_boot_support_confirmed": false,
+  "limitations": [
+    "No live installed ABL read-back comparison",
+    "Indirect calls, computed strings and alternate registration paths have not been exhaustively excluded",
+    "No firmware execution or device command testing",
+    "Observed absence is stronger than printable-string search but not a proof covering every possible live bootloader path"
+  ],
+  "derived_disassembly_provenance": "build/abl-analysis/disassembly-copy-provenance.json"
+}

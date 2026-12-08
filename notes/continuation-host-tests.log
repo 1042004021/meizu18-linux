@@ -1,0 +1,45 @@
+test_explicit_mock_environment_required (test_abl_emulation.EnvironmentTests.test_explicit_mock_environment_required) ... ok
+test_mock_getter_bounds (test_abl_emulation.EnvironmentTests.test_mock_getter_bounds) ... ok
+test_missing_identity_does_not_win_base_match (test_abl_emulation.OriginalMatcherTests.test_missing_identity_does_not_win_base_match) ... ok
+test_stock_base_can_win_without_exact_mask (test_abl_emulation.OriginalMatcherTests.test_stock_base_can_win_without_exact_mask) ... ok
+test_stock_overlay_can_win_without_msm_property (test_abl_emulation.OriginalMatcherTests.test_stock_overlay_can_win_without_msm_property) ... ok
+test_synthetic_pmic_count_does_not_establish_exact_mask (test_abl_emulation.OriginalMatcherTests.test_synthetic_pmic_count_does_not_establish_exact_mask) ... ok
+test_all_eight_noop_overlays_leave_mainline_unchanged (test_noop_dtbo.NoopTableTests.test_all_eight_noop_overlays_leave_mainline_unchanged) ... ok
+test_pack_roundtrip_preserves_entries (test_noop_dtbo.NoopTableTests.test_pack_roundtrip_preserves_entries) ... ok
+test_partition_size_bounds (test_noop_dtbo.NoopTableTests.test_partition_size_bounds) ... ok
+test_payload_overlap_and_table_overlap_rejected (test_noop_dtbo.NoopTableTests.test_payload_overlap_and_table_overlap_rejected) ... ok
+test_stock_partition_tail_is_not_table (test_noop_dtbo.NoopTableTests.test_stock_partition_tail_is_not_table) ... ok
+test_unknown_metadata_rejected (test_noop_dtbo.NoopTableTests.test_unknown_metadata_rejected) ... ok
+test_direct_branch_decode (test_tools.AblStaticTests.test_direct_branch_decode) ... ok
+test_disassembly_must_match_original_without_gaps (test_tools.AblStaticTests.test_disassembly_must_match_original_without_gaps) ... ok
+test_explicit_string_reference_decode (test_tools.AblStaticTests.test_explicit_string_reference_decode) ... ok
+test_selector_mask_decodes_explicit_mov_sequence (test_tools.AblStaticTests.test_selector_mask_decodes_explicit_mov_sequence) ... ok
+test_selector_mask_requires_all_required_bits (test_tools.AblStaticTests.test_selector_mask_requires_all_required_bits) ... ok
+test_candidate_pair_roundtrip_and_donor_fields (test_tools.BootV3Tests.test_candidate_pair_roundtrip_and_donor_fields) ... ok
+test_candidate_rejects_invalid_cmdline (test_tools.BootV3Tests.test_candidate_rejects_invalid_cmdline) ... ok
+test_reject_invalid_bundle_entries (test_tools.BootV3Tests.test_reject_invalid_bundle_entries) ... ok
+test_reject_truncated_payloads_and_empty_regions (test_tools.BootV3Tests.test_reject_truncated_payloads_and_empty_regions) ... ok
+test_reject_versions_and_bad_page_sizes (test_tools.BootV3Tests.test_reject_versions_and_bad_page_sizes) ... ok
+test_vendor_dtb_source_and_fixed_boot_page (test_tools.BootV3Tests.test_vendor_dtb_source_and_fixed_boot_page) ... ok
+test_missing_and_modular_are_not_builtin (test_tools.ConfigTests.test_missing_and_modular_are_not_builtin) ... ok
+test_actual_memory_lookup_with_omitted_unit_address (test_tools.DeviceTreeTests.test_actual_memory_lookup_with_omitted_unit_address) ... ok
+test_dtc_roundtrip (test_tools.DeviceTreeTests.test_dtc_roundtrip) ... ok
+test_reserved_range_coverage (test_tools.DeviceTreeTests.test_reserved_range_coverage) ... ok
+test_values (test_tools.DeviceTreeTests.test_values) ... ok
+test_integrity_missing_and_changed_files (test_tools.FirstBootMaterialTests.test_integrity_missing_and_changed_files) ... ok
+test_reject_outside_workspace (test_tools.FirstBootMaterialTests.test_reject_outside_workspace) ... ok
+test_reject_malformed_headers (test_tools.ImageTests.test_reject_malformed_headers) ... ok
+test_runtime_size_is_not_disk_size (test_tools.ImageTests.test_runtime_size_is_not_disk_size) ... ok
+test_actual_archive (test_tools.InitramfsTests.test_actual_archive) ... ok
+test_archive_alignment_modes_nodes_and_data (test_tools.InitramfsTests.test_archive_alignment_modes_nodes_and_data) ... ok
+test_static_elf_and_reject_interpreter (test_tools.InitramfsTests.test_static_elf_and_reject_interpreter) ... ok
+test_all_supported_operations (test_tools.PayloadTests.test_all_supported_operations) ... ok
+test_hash_failure_never_publishes_image (test_tools.PayloadTests.test_hash_failure_never_publishes_image) ... ok
+test_reject_malformed (test_tools.WireTests.test_reject_malformed) ... ok
+test_repeated_fields (test_tools.WireTests.test_repeated_fields) ... ok
+test_varints (test_tools.WireTests.test_varints) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 1.291s
+
+OK

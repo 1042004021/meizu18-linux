@@ -1,0 +1,5 @@
+Merged 3/3 base/overlay combinations for analysis only.
+overlay-01 ['0x3', '0x0'] {'compatible': ['snps,dwc3'], 'reg': ['0xa600000', '0xd93c'], 'maximum-speed': ['high-speed'], 'dr_mode': ['otg']}
+overlay-02 ['0x3', '0x0'] {'compatible': ['snps,dwc3'], 'reg': ['0xa600000', '0xd93c'], 'maximum-speed': ['high-speed'], 'dr_mode': ['otg']}
+overlay-07 ['0x3', '0x0'] {'compatible': ['snps,dwc3'], 'reg': ['0xa600000', '0xd93c'], 'maximum-speed': ['high-speed'], 'dr_mode': ['otg']}
+Distinct critical hardware maps (paths/handles may vary): 1

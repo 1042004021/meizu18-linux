@@ -1,0 +1,3 @@
+Merged 1/1 base/overlay combinations for analysis only.
+overlay-07 ['0x1', '0xf'] {'compatible': ['snps,dwc3'], 'reg': ['0xa600000', '0xd93c'], 'maximum-speed': ['high-speed'], 'dr_mode': ['otg']}
+Distinct critical hardware maps (paths/handles may vary): 1

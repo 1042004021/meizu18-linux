@@ -1,0 +1,351 @@
+{
+  "mode": "Host-only original bundle selector with real FDT lookups and mocked getters",
+  "source_sha256": "187ade1e95342cae4334b6a860e28b8761ed92bd121037af5c59a34007aa4f92",
+  "bundle": "build/dtb/sm8350-meizu-m2181-selector-msm-study.dtb",
+  "bundle_sha256": "0c4fc5614f22bafea581c89dca02eca80e56f662bb154c87da6ca7e39c49714f",
+  "hypothetical_environment": {
+    "soc_id": 415,
+    "soc_revision": 131073,
+    "foundry_id": 3,
+    "platform_type": 8,
+    "platform_subtype": 0,
+    "target_id": 65544,
+    "ddr_bits": 0,
+    "meizu_project_id": 1,
+    "meizu_hw_id": 15,
+    "pmic_models": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "pmic_revisions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "result": {
+    "selected_bundle_offset": 0,
+    "selected_index_global": 0,
+    "exact_match_flag": 0,
+    "scratch_context_restored": true,
+    "execution": {
+      "mocked_calls": {
+        "0x1c3a8": 1,
+        "0x1c3b8": 1,
+        "0x1c3c8": 1,
+        "0x31f40": 2,
+        "0x34b30": 7,
+        "boot-services-copy": 2
+      },
+      "log_formats": [],
+      "native_overlay_list_helpers_used": false,
+      "per_call_instruction_budget": 60000000,
+      "per_call_timeout_us": 90000000,
+      "allowed_execution_ranges": [
+        [
+          "0x31000",
+          "0x34c94"
+        ],
+        [
+          "0x365a0",
+          "0x36b00"
+        ],
+        [
+          "0x36f0c",
+          "0x3715c"
+        ],
+        [
+          "0x37474",
+          "0x374c4"
+        ],
+        [
+          "0x375b0",
+          "0x375c4"
+        ],
+        [
+          "0x3c7d8",
+          "0x4341c"
+        ],
+        [
+          "0x4341c",
+          "0x43500"
+        ],
+        [
+          "0x44bf4",
+          "0x45178"
+        ],
+        [
+          "0x45240",
+          "0x45508"
+        ],
+        [
+          "0x48458",
+          "0x48a04"
+        ],
+        [
+          "0x222d8",
+          "0x223c0"
+        ],
+        [
+          "0x20640",
+          "0x21728"
+        ],
+        [
+          "0x223c0",
+          "0x224e0"
+        ],
+        [
+          "0x43500",
+          "0x43524"
+        ],
+        [
+          "0x2f728",
+          "0x2faec"
+        ],
+        [
+          "0x21728",
+          "0x219b8"
+        ]
+      ],
+      "original_instruction_count": 87742,
+      "unique_original_instructions": 1077,
+      "executed_rvas_sha256_le32_sorted": "1d7a2176ac623c45a6cdba0a57caeec36082c050a0c85e788483b9bc13387903",
+      "original_executable_bytes_sha256": "14b123b7bf6eda1310bb42f5a6db6a1cd9f62217a294cd079e6599fa6c123e18",
+      "original_executable_bytes_modified": false
+    }
+  },
+  "limitations": [
+    "Not installed ABL read-back; hardware values are explicitly hypothetical",
+    "Synthetic scratch/context and mocked boot-service copy/debug/getters",
+    "Does not execute normal-boot caller, AVB, RAM fixups or Linux boot"
+  ],
+  "hardware_boot_ready": false,
+  "device_operations_performed": false,
+  "dtbo": {
+    "path": "build/dtbo-noop-study-04/dtbo-noop-study-only.img",
+    "sha256": "ad99f6a5966407d48036f60a6b1367fe9f96a7ba1e6f6a668563fedd2add7ad6",
+    "result": {
+      "selected_table_index": 7,
+      "selected_index_global": 7,
+      "scratch_context_restored": true,
+      "execution": {
+        "mocked_calls": {
+          "0x1c3a8": 1,
+          "0x1c3b8": 1,
+          "0x1c3c8": 1,
+          "0x1c3e8": 8,
+          "0x1c3f8": 8,
+          "0x1c408": 16,
+          "0x1c570": 8,
+          "0x31f40": 11,
+          "0x34b30": 55,
+          "0xd5a8": 8,
+          "0xd668": 8,
+          "boot-services-copy": 5
+        },
+        "log_formats": [],
+        "native_overlay_list_helpers_used": false,
+        "per_call_instruction_budget": 60000000,
+        "per_call_timeout_us": 90000000,
+        "allowed_execution_ranges": [
+          [
+            "0x31000",
+            "0x34c94"
+          ],
+          [
+            "0x365a0",
+            "0x36b00"
+          ],
+          [
+            "0x36f0c",
+            "0x3715c"
+          ],
+          [
+            "0x37474",
+            "0x374c4"
+          ],
+          [
+            "0x375b0",
+            "0x375c4"
+          ],
+          [
+            "0x3c7d8",
+            "0x4341c"
+          ],
+          [
+            "0x4341c",
+            "0x43500"
+          ],
+          [
+            "0x44bf4",
+            "0x45178"
+          ],
+          [
+            "0x45240",
+            "0x45508"
+          ],
+          [
+            "0x48458",
+            "0x48a04"
+          ],
+          [
+            "0x222d8",
+            "0x223c0"
+          ],
+          [
+            "0x20640",
+            "0x21728"
+          ],
+          [
+            "0x223c0",
+            "0x224e0"
+          ],
+          [
+            "0x43500",
+            "0x43524"
+          ],
+          [
+            "0x2f728",
+            "0x2faec"
+          ],
+          [
+            "0x21728",
+            "0x219b8"
+          ]
+        ],
+        "original_instruction_count": 494927,
+        "unique_original_instructions": 1310,
+        "executed_rvas_sha256_le32_sorted": "f10956b8f25e6263403a0b6b838c403ac8dc0956131979031553030bc3cc0933",
+        "original_executable_bytes_sha256": "14b123b7bf6eda1310bb42f5a6db6a1cd9f62217a294cd079e6599fa6c123e18",
+        "original_executable_bytes_modified": false
+      }
+    }
+  },
+  "merge": {
+    "path": "build/dtb/sm8350-meizu-m2181-selected-noop-native-study.dtb",
+    "sha256": "47c3907c22ce40b2f29732c9595f49cfd573052bb688e207e97ddcc21afd3986",
+    "nodes_properties_unchanged": true,
+    "reservations_unchanged": true,
+    "execution": {
+      "mocked_calls": {
+        "0x1c3a8": 1,
+        "0x1c3b8": 1,
+        "0x1c3c8": 1,
+        "0x1c3e8": 8,
+        "0x1c3f8": 8,
+        "0x1c408": 16,
+        "0x1c570": 8,
+        "0x31f40": 11,
+        "0x34b30": 56,
+        "0xc930": 1,
+        "0xc9a4": 1,
+        "0xc9c8": 1,
+        "0xd5a8": 8,
+        "0xd668": 8,
+        "boot-services-copy": 5
+      },
+      "log_formats": [],
+      "native_overlay_list_helpers_used": true,
+      "per_call_instruction_budget": 60000000,
+      "per_call_timeout_us": 90000000,
+      "allowed_execution_ranges": [
+        [
+          "0x31000",
+          "0x34c94"
+        ],
+        [
+          "0x365a0",
+          "0x36b00"
+        ],
+        [
+          "0x36f0c",
+          "0x3715c"
+        ],
+        [
+          "0x37474",
+          "0x374c4"
+        ],
+        [
+          "0x375b0",
+          "0x375c4"
+        ],
+        [
+          "0x3c7d8",
+          "0x4341c"
+        ],
+        [
+          "0x4341c",
+          "0x43500"
+        ],
+        [
+          "0x44bf4",
+          "0x45178"
+        ],
+        [
+          "0x45240",
+          "0x45508"
+        ],
+        [
+          "0x48458",
+          "0x48a04"
+        ],
+        [
+          "0x222d8",
+          "0x223c0"
+        ],
+        [
+          "0x20640",
+          "0x21728"
+        ],
+        [
+          "0x223c0",
+          "0x224e0"
+        ],
+        [
+          "0x43500",
+          "0x43524"
+        ],
+        [
+          "0x2f728",
+          "0x2faec"
+        ],
+        [
+          "0x21728",
+          "0x219b8"
+        ]
+      ],
+      "original_instruction_count": 33230579,
+      "unique_original_instructions": 5202,
+      "executed_rvas_sha256_le32_sorted": "ca729cfef7219c996b25a3e0fabc6fa088e96d000a5eb050c69f6fda9c089b7e",
+      "original_executable_bytes_sha256": "14b123b7bf6eda1310bb42f5a6db6a1cd9f62217a294cd079e6599fa6c123e18",
+      "original_executable_bytes_modified": false
+    }
+  }
+}

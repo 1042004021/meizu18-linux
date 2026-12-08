@@ -26,3 +26,7 @@ modules.order
 *.pem
 *.key
 *.tar*
+
+!/notes/
+!/notes/*.log
+!/notes/**/*.log
